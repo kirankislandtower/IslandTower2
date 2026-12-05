@@ -71,7 +71,7 @@ export default function AboutContent() {
     { lines: rtaCut > 0 ? [rta.slice(0, rtaCut), rta.slice(rtaCut + 1)] : [rta], indent: [0.55, 0], desc: t('rtaDesc'), img: '/images/approvals/rta-graded.jpg' },
     { lines: ['ISO', '9001'], indent: [0, 0.66], desc: t('iso9001Desc'), img: '/images/approvals/iso9001-uae.jpg', ltr: true },
     { lines: ['ISO', '14001'], indent: [0.36, 0], desc: t('iso14001Desc'), img: '/images/approvals/iso14001-uae.jpg', ltr: true },
-    { lines: ['ISO', '45001'], indent: [0, 0.5], desc: t('iso45001Desc'), img: '/images/approvals/iso45001-uae.jpg', ltr: true },
+    { lines: ['ISO', '45001'], indent: [0, 0.5], desc: t('iso45001Desc'), img: '/images/approvals/iso45001-work-at-height.jpg', ltr: true },
   ];
   const commitments = (['quality-system', 'hse', 'sustainability', 'technology'] as const).map((id, i) => {
     const key = ['quality', 'hse', 'sustainability', 'technology'][i];

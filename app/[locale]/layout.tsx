@@ -33,6 +33,8 @@ const serif = Newsreader({
   subsets: ["latin"],
   variable: "--font-serif",
   display: "swap",
+  fallback: ["Georgia", "Times New Roman", "serif"],
+  adjustFontFallback: false,
 });
 
 const interTightHeading = Inter_Tight({

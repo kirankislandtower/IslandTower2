@@ -50,7 +50,7 @@ export function Pill({ children, href, onClick, variant = 'outline' }: PillProps
 
 // Rises into place once, as the element enters the screen
 // Reveals with the scroll, bottom to top: a block comes onto the screen
-// faint, blurred and a little low, and sharpens and rises into place as it
+// faint and a little low, and sharpens and rises into place as it
 // is scrolled up, finishing about a third of the way up the screen. It
 // follows the scroll both ways. A delay starts it a touch later, so blocks
 // side by side still come in one after another.
@@ -65,10 +65,9 @@ export function Rise({ children, delay = 0, className = '', y = 24 }: { children
   });
   const opacity = useTransform(k, (t) => 0.3 + 0.7 * t);
   const ty = useTransform(k, (t) => (1 - t) * y);
-  const filter = useTransform(k, (t) => (t >= 0.999 ? 'none' : `blur(${(1 - t) * 4}px)`));
   if (reduce) return <div ref={ref} className={className}>{children}</div>;
   return (
-    <motion.div ref={ref} className={className} style={{ opacity, y: ty, filter }}>
+    <motion.div ref={ref} className={className} style={{ opacity, y: ty }}>
       {children}
     </motion.div>
   );

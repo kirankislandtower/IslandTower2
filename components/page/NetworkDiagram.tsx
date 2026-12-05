@@ -19,97 +19,171 @@ function rng(seed: number) {
 }
 
 const W = 640;
-const H = 360;
+const H = 380;
+const ICE = '#9cc9ee'; // chilled water
+const CREAM = '#f4f3ea';
+const RED = '#dc2626';
+const EASE: [number, number, number, number] = [0.65, 0, 0.35, 1];
+const OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-// A district cooling network as a still diagram: the central plant on the
-// left, the chilled water main running straight across from it, branches
-// leaving it alternately up and down at seeded intervals, an energy
-// transfer station (ETS) where each branch meets its building, the
-// buildings of seeded heights. Lines draw in once when it comes into view.
+type Win = { x: number; y: number; lit: boolean };
+type Branch = {
+  fx: number; // where it leaves the main
+  up: boolean;
+  ets: number; // y of the energy transfer station
+  base: number; // y where the building stands on its branch
+  bw: number;
+  bh: number;
+  windows: Win[];
+};
+
+// A district cooling network: the central plant on the left, the chilled
+// water main running across from it, branches leaving it alternately up
+// and down at seeded intervals, an energy transfer station (ETS) on each
+// branch, and a tower of seeded size at its end with a grid of windows.
 function build(seed: number) {
   const r = rng(seed);
-  const plant = { x: 56, y: H / 2 };
-  const startX = plant.x + 34;
-  const endX = W - 24;
-  const main: [number, number][] = [[startX, plant.y], [endX, plant.y]];
+  const plant = { x: 62, y: H / 2 };
+  const startX = plant.x + 38;
+  const endX = W - 22;
   const count = 7;
-  const step = (endX - startX - 60) / count;
-  const branches: { from: [number, number]; to: [number, number]; ets: [number, number]; bw: number; bh: number }[] = [];
+  const step = (endX - startX - 56) / count;
+  const branches: Branch[] = [];
   for (let k = 0; k < count; k++) {
     const up = k % 2 === 0;
-    const fx = startX + 60 + k * step + (r() - 0.5) * step * 0.35;
-    const len = 54 + r() * 40;
-    const ty = up ? plant.y - len : plant.y + len;
-    branches.push({
-      from: [fx, plant.y],
-      to: [fx, ty],
-      ets: [fx, up ? ty + 14 : ty - 14],
-      bw: 20 + Math.round(r() * 10),
-      bh: 18 + Math.round(r() * 34),
-    });
+    const fx = startX + 56 + k * step + (r() - 0.5) * step * 0.3;
+    const len = 52 + r() * 38;
+    const base = up ? plant.y - len : plant.y + len;
+    const bw = 24 + Math.round(r() * 12);
+    const bh = 30 + Math.round(r() * 48);
+    const top = up ? base - bh : base;
+    const windows: Win[] = [];
+    const cols = Math.max(2, Math.floor((bw - 6) / 7));
+    const rows = Math.max(2, Math.floor((bh - 8) / 8));
+    const left = fx - bw / 2 + (bw - (cols * 7 - 3)) / 2;
+    for (let row = 0; row < rows; row++) {
+      for (let c = 0; c < cols; c++) {
+        windows.push({ x: left + c * 7, y: top + 5 + row * 8, lit: r() > 0.42 });
+      }
+    }
+    branches.push({ fx, up, ets: up ? plant.y - 18 : plant.y + 18, base, bw, bh, windows });
   }
-  return { plant, main, branches };
+  return { plant, startX, endX, branches };
 }
 
+// The district cooling network on a dark card: the main draws in from the
+// plant, the branches follow, then chilled water keeps flowing along them
+// as moving pulses and each tower's windows light up as it is reached.
+// The names sit in a legend beneath, clear of every line.
 export default function NetworkDiagram({ labels, seed = 2003 }: { labels: Labels; seed?: number }) {
   const reduce = useReducedMotion();
-  const { plant, main, branches } = useMemo(() => build(seed), [seed]);
-  const d = `M${main.map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`).join(' L')}`;
+  const { plant, startX, endX, branches } = useMemo(() => build(seed), [seed]);
+  const view = { once: true, margin: '-15% 0px' } as const;
+
   const draw = (delay: number, dur = 1.2) =>
     reduce
       ? {}
-      : {
-          initial: { pathLength: 0 },
-          whileInView: { pathLength: 1 },
-          viewport: { once: true, margin: '-15% 0px' },
-          transition: { duration: dur, delay, ease: [0.65, 0, 0.35, 1] as [number, number, number, number] },
-        };
+      : { initial: { pathLength: 0 }, whileInView: { pathLength: 1 }, viewport: view, transition: { duration: dur, delay, ease: EASE } };
   const pop = (delay: number) =>
     reduce
       ? {}
+      : { initial: { opacity: 0, scale: 0.6 }, whileInView: { opacity: 1, scale: 1 }, viewport: view, transition: { duration: 0.55, delay, ease: OUT } };
+  const fade = (delay: number, to = 1) =>
+    reduce
+      ? { opacity: to }
+      : { initial: { opacity: 0 }, whileInView: { opacity: to }, viewport: view, transition: { duration: 0.6, delay, ease: OUT } };
+  // Pulses of water running along a path, started once it has drawn in
+  const flow = (delay: number, dur: number) =>
+    reduce
+      ? { style: { opacity: 0 } }
       : {
-          initial: { opacity: 0, scale: 0.6 },
-          whileInView: { opacity: 1, scale: 1 },
-          viewport: { once: true, margin: '-15% 0px' },
-          transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
+          initial: { opacity: 0, strokeDashoffset: 0 },
+          whileInView: { opacity: 1, strokeDashoffset: -40 },
+          viewport: view,
+          transition: {
+            opacity: { duration: 0.4, delay },
+            strokeDashoffset: { duration: dur, delay, ease: 'linear' as const, repeat: Infinity },
+          },
         };
-  const firstEts = branches[0];
-  const lastB = branches[branches.length - 1];
+
+  const mainD = `M${startX},${plant.y} L${endX},${plant.y}`;
+  const reach = (b: Branch) => 0.25 + ((b.fx - startX) / (endX - startX)) * 1.3; // when the main reaches a branch
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={`${labels.plant}, ${labels.mains}, ${labels.ets}, ${labels.buildings}`} direction="ltr">
-      {/* Branches to the buildings */}
-      {branches.map((b, i) => (
-        <motion.path key={`b${i}`} d={`M${b.from[0]},${b.from[1]} L${b.to[0]},${b.to[1]}`} fill="none" stroke="#1a1a17" strokeOpacity={0.35} strokeWidth={1.4} {...draw(0.9 + i * 0.07, 0.6)} />
-      ))}
-      {/* The main */}
-      <motion.path d={d} fill="none" stroke="#1a1a17" strokeWidth={3} strokeLinejoin="round" {...draw(0.15, 1.3)} />
+    <div className="relative overflow-hidden rounded-[18px] md:rounded-[22px] bg-[#1a1a17] text-[#f4f3ea] p-4 sm:p-6 md:p-8">
+      {/* A soft red glow behind the plant and a cool one across the network */}
+      <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(40% 55% at 10% 50%, rgba(220,38,38,0.16), transparent 70%), radial-gradient(60% 70% at 70% 50%, rgba(156,201,238,0.07), transparent 70%)' }} aria-hidden="true" />
 
-      {/* ETS at each connection, a building at each branch end */}
-      {branches.map((b, i) => (
-        <g key={`n${i}`}>
-          <motion.circle cx={b.ets[0]} cy={b.ets[1]} r={4.5} fill="#f4f3ea" stroke="#dc2626" strokeWidth={2} style={{ transformOrigin: `${b.ets[0]}px ${b.ets[1]}px` }} {...pop(1.3 + i * 0.07)} />
-          <motion.rect x={b.to[0] - b.bw / 2} y={b.to[1] < H / 2 ? b.to[1] - b.bh : b.to[1]} width={b.bw} height={b.bh} rx={2} fill="#e6e8dd" stroke="#1a1a17" strokeOpacity={0.5} strokeWidth={1.2} style={{ transformOrigin: `${b.to[0]}px ${b.to[1]}px` }} {...pop(1.4 + i * 0.07)} />
+      <svg viewBox={`0 0 ${W} ${H}`} className="relative w-full h-auto" role="img" aria-label={`${labels.plant}, ${labels.mains}, ${labels.ets}, ${labels.buildings}`} direction="ltr">
+        {/* Faint ground grid */}
+        <g stroke={CREAM} strokeOpacity={0.05} strokeWidth={1}>
+          {Array.from({ length: 11 }, (_, i) => <line key={`v${i}`} x1={i * 64} y1={0} x2={i * 64} y2={H} />)}
+          {Array.from({ length: 7 }, (_, i) => <line key={`h${i}`} x1={0} y1={i * 64} x2={W} y2={i * 64} />)}
         </g>
-      ))}
 
-      {/* The plant */}
-      <motion.g style={{ transformOrigin: `${plant.x}px ${plant.y}px` }} {...pop(0)}>
-        <rect x={plant.x - 34} y={plant.y - 30} width={68} height={60} rx={6} fill="#dc2626" />
-        <path d={`M${plant.x - 14},${plant.y + 8} q7,-14 14,0 t14,0 M${plant.x - 14},${plant.y - 6} q7,-14 14,0 t14,0`} fill="none" stroke="#fff" strokeWidth={2.2} strokeLinecap="round" />
-      </motion.g>
+        {/* Branches, then the water running up them */}
+        {branches.map((b, i) => {
+          const d = `M${b.fx},${plant.y} L${b.fx},${b.base}`;
+          return (
+            <g key={`b${i}`}>
+              <motion.path d={d} fill="none" stroke={ICE} strokeOpacity={0.35} strokeWidth={1.6} {...draw(reach(b), 0.5)} />
+              <motion.path d={d} fill="none" stroke={ICE} strokeWidth={1.8} strokeLinecap="round" strokeDasharray="3 17" {...flow(reach(b) + 0.5, 1.4)} />
+            </g>
+          );
+        })}
 
-      {/* Labels */}
-      <g className="font-mono" fill="#1a1a17" fontSize={12} letterSpacing="0.06em">
-        <motion.text x={plant.x - 34} y={plant.y + 52} {...pop(0.4)}>{labels.plant.toUpperCase()}</motion.text>
-        <motion.text x={branches[0].from[0] + 14} y={plant.y + 20} fillOpacity={0.7} {...pop(1.1)}>{labels.mains.toUpperCase()}</motion.text>
-        {firstEts && (
-          <motion.text x={firstEts.ets[0] + 10} y={firstEts.ets[1] + 4} fill="#dc2626" {...pop(1.6)}>{labels.ets}</motion.text>
-        )}
-        {lastB && (
-          <motion.text x={lastB.to[0] + lastB.bw / 2} y={lastB.to[1] < H / 2 ? lastB.to[1] - lastB.bh - 10 : lastB.to[1] + lastB.bh + 18} fillOpacity={0.7} textAnchor="end" {...pop(1.8)}>{labels.buildings.toUpperCase()}</motion.text>
-        )}
-      </g>
-    </svg>
+        {/* The main: a soft halo, the pipe, and the water running along it */}
+        <motion.path d={mainD} fill="none" stroke={ICE} strokeOpacity={0.18} strokeWidth={10} strokeLinecap="round" {...draw(0.25, 1.3)} />
+        <motion.path d={mainD} fill="none" stroke={ICE} strokeWidth={3} strokeLinecap="round" {...draw(0.25, 1.3)} />
+        <motion.path d={mainD} fill="none" stroke="#ffffff" strokeWidth={2.4} strokeLinecap="round" strokeDasharray="4 16" {...flow(1.5, 1.1)} />
+
+        {/* ETS on each branch, a tower at each end */}
+        {branches.map((b, i) => {
+          const t = reach(b);
+          const top = b.up ? b.base - b.bh : b.base;
+          return (
+            <g key={`n${i}`}>
+              <motion.g style={{ transformOrigin: `${b.fx}px ${b.ets}px` }} {...pop(t + 0.35)}>
+                <circle cx={b.fx} cy={b.ets} r={7.5} fill={RED} fillOpacity={0.18} />
+                <circle cx={b.fx} cy={b.ets} r={4.2} fill="#1a1a17" stroke={RED} strokeWidth={2} />
+              </motion.g>
+              <motion.g style={{ transformOrigin: `${b.fx}px ${b.base}px` }} {...pop(t + 0.45)}>
+                <rect x={b.fx - b.bw / 2} y={top} width={b.bw} height={b.bh} rx={2.5} fill="#24241f" stroke={CREAM} strokeOpacity={0.4} strokeWidth={1.1} />
+                {b.windows.map((w, k) => (
+                  <rect key={k} x={w.x} y={w.y} width={3.2} height={4} rx={0.6} fill={CREAM} fillOpacity={0.1} />
+                ))}
+              </motion.g>
+              {/* Windows lighting up once the chilled water arrives */}
+              <g>
+                {b.windows.filter((w) => w.lit).map((w, k) => (
+                  <motion.rect key={k} x={w.x} y={w.y} width={3.2} height={4} rx={0.6} fill={ICE} {...fade(t + 0.9 + (k % 5) * 0.08, 0.85)} />
+                ))}
+              </g>
+            </g>
+          );
+        })}
+
+        {/* The plant, breathing a little */}
+        <motion.g style={{ transformOrigin: `${plant.x}px ${plant.y}px` }} {...pop(0)}>
+          {!reduce && (
+            <motion.rect
+              x={plant.x - 46} y={plant.y - 42} width={92} height={84} rx={14} fill={RED}
+              animate={{ opacity: [0.1, 0.28, 0.1] }}
+              transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+            />
+          )}
+          <rect x={plant.x - 36} y={plant.y - 32} width={72} height={64} rx={9} fill={RED} />
+          <path d={`M${plant.x - 15},${plant.y + 8} q7.5,-14 15,0 t15,0 M${plant.x - 15},${plant.y - 7} q7.5,-14 15,0 t15,0`} fill="none" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" />
+        </motion.g>
+      </svg>
+
+      {/* What is what, clear of the lines */}
+      <ul className="relative mt-4 md:mt-6 pt-4 md:pt-5 border-t border-[#f4f3ea]/12 grid grid-cols-2 sm:flex sm:flex-wrap gap-x-7 gap-y-3 text-[10.5px] md:text-[11px] font-medium tracking-[0.1em] uppercase text-[#f4f3ea]/75">
+        <li className="flex items-center gap-2.5"><span className="w-3 h-3 rounded-[3px] bg-accent" aria-hidden="true" />{labels.plant}</li>
+        <li className="flex items-center gap-2.5"><span className="w-5 h-[3px] rounded-full" style={{ background: ICE, boxShadow: `0 0 8px ${ICE}` }} aria-hidden="true" />{labels.mains}</li>
+        <li className="flex items-center gap-2.5"><span className="w-3 h-3 rounded-full border-2 border-accent" aria-hidden="true" />{labels.ets}</li>
+        <li className="flex items-center gap-2.5"><span className="w-2.5 h-3.5 rounded-[2px] border border-[#f4f3ea]/50 bg-[#24241f]" aria-hidden="true" />{labels.buildings}</li>
+      </ul>
+    </div>
   );
 }

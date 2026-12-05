@@ -42,6 +42,11 @@ export default function EvHero({ onQuote }: { onQuote: () => void }) {
   // little (both directions); then the frame closes and the page releases.
   const trackRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] });
+  // As the banner scrolls away and the next section's line starts drawing
+  // (its top reaching 85% of the screen), this line fades out, so only one
+  // line shows at a time
+  const { scrollYProgress: leave } = useScroll({ target: trackRef, offset: ['end 0.95', 'end 0.8'] });
+  const lineOut = useTransform(leave, [0, 1], [1, 0]);
   const photoScale = useTransform(scrollYProgress, [0, VIDEO_END], [1.14, 1.02]);
   const photoY = useTransform(scrollYProgress, [0, VIDEO_END], ['-4%', '-4%']);
 
@@ -160,7 +165,9 @@ export default function EvHero({ onQuote }: { onQuote: () => void }) {
             >
               <ScrubLetters text={t('closeRight')} progress={scrollYProgress} from={WORDS_RIGHT[0]} to={WORDS_RIGHT[1]} />
             </motion.p>
-            <FlowLine d={flow} progress={pipeDraw} />
+            <motion.div className="absolute inset-0 pointer-events-none" style={{ opacity: lineOut }}>
+              <FlowLine d={flow} progress={pipeDraw} />
+            </motion.div>
           </>
         )}
 
@@ -171,10 +178,12 @@ export default function EvHero({ onQuote }: { onQuote: () => void }) {
           aria-hidden="true"
         />
 
-        <motion.div className="relative h-full px-[16px] md:px-8" style={reduce ? undefined : { opacity: textOpacity, pointerEvents: textEvents }}>
+        {/* Phones: headline, text and buttons stacked together near the foot, the
+            photo standing clear above; wider screens: placed freely */}
+        <motion.div className="relative h-full px-[16px] md:px-8 flex flex-col justify-end pb-[104px] md:block md:pb-0" style={reduce ? undefined : { opacity: textOpacity, pointerEvents: textEvents }}>
           {/* The headline, three staggered lines across the frame */}
           <motion.h1
-            className={`${SERIF} absolute inset-x-[16px] md:inset-x-8 top-[18svh] md:top-[16svh] flex flex-col text-[13vw] sm:text-[10vw] lg:text-[8.2vw] leading-[0.95]`}
+            className={`${SERIF} relative md:absolute md:inset-x-8 md:top-[16svh] flex flex-col text-[13vw] sm:text-[10vw] lg:text-[8.2vw] leading-[0.95]`}
             style={reduce ? undefined : { opacity: headOpacity }}
             aria-label={t('title')}
           >
@@ -191,7 +200,7 @@ export default function EvHero({ onQuote }: { onQuote: () => void }) {
           </motion.h1>
 
           {/* The explanation and the actions, bottom end */}
-          <motion.div {...enter(1.05)} className="absolute inset-x-[16px] md:inset-x-auto md:end-28 bottom-[96px] md:bottom-10 md:w-[min(34vw,440px)]">
+          <motion.div {...enter(1.05)} className="relative mt-7 md:mt-0 md:absolute md:end-28 md:bottom-10 md:w-[min(34vw,440px)]">
             <motion.div style={reduce ? undefined : { opacity: sideOpacity }}>
               <p className="text-[15px] md:text-[16px] leading-[1.5] font-medium text-[#f4f3ea]/90">{t('body')}</p>
               <div className="mt-5 flex flex-wrap items-center gap-4">

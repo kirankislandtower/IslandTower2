@@ -7,13 +7,13 @@ import { LetsTalk, PageShell, StoryCard, useQuote } from '@/components/page/kit'
 import ScatterHero from '@/components/page/ScatterHero';
 import GrowText, { LIGHT } from '@/components/page/GrowText';
 import ServiceIndex from '@/components/page/ServiceIndex';
-import NetworkDiagram from '@/components/page/NetworkDiagram';
+import DistrictStory from '@/components/page/DistrictStory';
 import { projects as allProjects, localizeProject, type Locale } from '@/lib/projects';
 
 // Services, district cooling first and MEP behind it:
 // the banner (the headline in three lines over a plant-room photograph),
 // one plain statement set large, district cooling as a numbered index with
-// a framed photograph beside it under a generated network diagram, MEP as
+// a framed photograph beside it after a scroll-told drawing of the network, MEP as
 // photo cards on dark ground, our own equipment carrying its figures, the
 // recent work, and the form.
 const RELATED_SLUGS = [
@@ -76,7 +76,7 @@ export default function ServicesContent() {
         line={t('subtitle')}
         linkLabel={t('heroScroll')}
         linkHref="#district-cooling"
-        image="/images/services-banner.jpg"
+        image="/images/services-banner-valves.jpg"
         compact
       />
 
@@ -93,14 +93,17 @@ export default function ServicesContent() {
 
       {/* District cooling: the network, then the services as an index */}
       <section id="district-cooling" className={`${GUTTER} pb-28 md:pb-44 scroll-mt-28`}>
-        <div className="border-t border-[#1a1a17]/12 pt-5 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-5">
-            <Heading label={t('dcEyebrow')} title={t('dcHeadline')} />
-          </div>
-          <div className="lg:col-span-7">
-            <NetworkDiagram labels={{ plant: t('netPlant'), mains: t('netMains'), ets: t('netEts'), buildings: t('netBuildings') }} />
-          </div>
-        </div>
+        {/* How district cooling works, told step by step with the scroll */}
+        <DistrictStory
+          label={t('dcEyebrow')}
+          title={t('dcHeadline')}
+          steps={[
+            { title: t('netPlant'), text: t('netStep1') },
+            { title: t('netMains'), text: t('netStep2') },
+            { title: t('netEts'), text: t('netStep3') },
+            { title: t('netBuildings'), text: t('netStep4') },
+          ]}
+        />
         <div className="mt-14 md:mt-20">
           <ServiceIndex items={dc} />
         </div>

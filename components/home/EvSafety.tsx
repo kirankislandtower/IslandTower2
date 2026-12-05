@@ -28,7 +28,7 @@ export default function EvSafety() {
 
       <div className="mt-16 md:mt-24 grid lg:grid-cols-2 gap-10 lg:gap-14 items-end">
         <Rise className="relative aspect-[5/4] overflow-hidden rounded-[10px] bg-black/30">
-          <Image src="/images/home/safety-briefing.jpg" alt={t('tag')} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <Image src="/images/home/site-walk-crew.jpg" alt={t('tag')} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           <span className="absolute bottom-4 start-4 px-2.5 py-1.5 rounded-[6px] bg-black/40 backdrop-blur-sm text-[10px] font-medium tracking-[0.08em] uppercase text-[#f4f3ea]">
             {t('tag')}
           </span>

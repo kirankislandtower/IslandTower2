@@ -19,37 +19,45 @@ export default function SectionIndicator() {
   const [moving, setMoving] = useState(false);
 
   useEffect(() => {
-    let frame = 0;
+    // Which tagged sections cross the middle line of the screen, watched by
+    // the browser (no layout reads while scrolling). The last one in page
+    // order wins, so a section laid over another takes over at once.
+    const all = Array.from(document.querySelectorAll<HTMLElement>('[data-section]'));
+    const crossing = new Set<HTMLElement>();
     const read = () => {
-      frame = 0;
-      const mid = window.innerHeight * 0.5;
-      // The last tagged section whose top has passed the middle line wins,
-      // so a section laid over another (the projects card) takes over at once.
       let key = 'home';
-      document.querySelectorAll<HTMLElement>('[data-section]').forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.top <= mid && r.bottom > mid) key = el.dataset.section || key;
-      });
+      for (const el of all) if (crossing.has(el)) key = el.dataset.section || key;
       setCurrent((prev) => (prev === key ? prev : key));
     };
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) crossing.add(e.target as HTMLElement);
+          else crossing.delete(e.target as HTMLElement);
+        }
+        read();
+      },
+      { rootMargin: '-50% 0px -50% 0px' },
+    );
+    all.forEach((el) => io.observe(el));
+
+    // Shown only while the page moves; state changes only when that flips
+    let moving = false;
     let idle = 0;
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(read);
-      setMoving(true);
+      if (!moving) { moving = true; setMoving(true); }
       window.clearTimeout(idle);
-      idle = window.setTimeout(() => setMoving(false), 1100);
+      idle = window.setTimeout(() => { moving = false; setMoving(false); }, 1100);
     };
-    read();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', read);
-    // The hero changes its key without scrolling the page; poll lightly for that
+    // The hero changes its key without scrolling the page; re-read the keys
+    // (attributes only, no layout) now and then for that
     const id = window.setInterval(read, 500);
     return () => {
+      io.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', read);
       window.clearInterval(id);
       window.clearTimeout(idle);
-      if (frame) cancelAnimationFrame(frame);
     };
   }, []);
 

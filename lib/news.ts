@@ -153,7 +153,7 @@ export const articles: Article[] = [
     category: { en: 'Water Treatment', ar: 'معالجة المياه' },
     date: '2026-06-18',
     readTime: { en: '5 min read', ar: 'قراءة 5 دقائق' },
-    image: '/images/news/water-treatment.jpg',
+    image: '/images/news/water-treatment-clarifiers.jpg',
     content: [
       {
         en: 'A new-build water treatment facility gets to design its process train from a blank site. A capacity expansion at an existing, operating facility does not have that luxury — every new clarifier basin, filtration line, or pump station has to tie into a process that cannot go offline for the length of a typical construction program.',

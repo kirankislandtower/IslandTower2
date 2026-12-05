@@ -429,7 +429,11 @@
     "netPlant": "Central plant",
     "netMains": "Chilled water main",
     "netEts": "ETS",
-    "netBuildings": "Buildings"
+    "netBuildings": "Buildings",
+    "netStep1": "Chillers at the central plant cool the water for a whole district.",
+    "netStep2": "We lay the insulated mains that carry it under the roads, joint by joint.",
+    "netStep3": "At each plot, an energy transfer station hands the cooling over to the building.",
+    "netStep4": "The building stays cool, and the warmer water runs back to the plant to be chilled again."
   },
   "ContactPage": {
     "eyebrow": "Contact",
