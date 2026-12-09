@@ -70,26 +70,30 @@ export default function EvHero({ onQuote }: { onQuote: () => void }) {
     return () => video.removeEventListener('timeupdate', onTime);
   }, []);
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] });
-  // As the banner scrolls away and the next section's line starts drawing
-  // (its top reaching 85% of the screen), this line fades out, so only one
-  // line shows at a time
-  const { scrollYProgress: leave } = useScroll({ target: trackRef, offset: ['end 0.95', 'end 0.8'] });
-  const lineOut = useTransform(leave, [0, 1], [1, 0]);
   const photoScale = useTransform(scrollYProgress, [0, VIDEO_END], [1.14, 1.02]);
   const photoY = useTransform(scrollYProgress, [0, VIDEO_END], ['0%', '0%']);
 
   // How far the card has closed (0 = full screen, 1 = card)
   const close = useTransform(scrollYProgress, (p) => clamp01((p - VIDEO_END) / (CARD_END - VIDEO_END)));
   const [wide, setWide] = useState(true);
+  // Phone stage size, to keep the card a landscape 4:3 like on desktop
+  const [phone, setPhone] = useState({ w: 393, h: 852 });
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 768px)');
-    const on = () => setWide(mq.matches);
+    const on = () => {
+      setWide(mq.matches);
+      setPhone({ w: window.innerWidth, h: Math.max(640, window.innerHeight) });
+    };
     on();
     mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
+    window.addEventListener('resize', on);
+    return () => { mq.removeEventListener('change', on); window.removeEventListener('resize', on); };
   }, []);
-  const insetX = wide ? 25 : 7;
-  const insetY = wide ? 22 : 27;
+  const insetX = wide ? 25 : 6;
+  // Phones: a wide card (88% across, 4:3) in the middle of the screen, the
+  // first words above it and the second below, as on desktop
+  const phoneInsetY = Math.min(36, Math.max(20, (1 - (phone.w * 0.88 * 0.75) / phone.h) * 50));
+  const insetY = wide ? 22 : phoneInsetY;
   const clip = useTransform(close, (v) => {
     const e = 1 - Math.pow(1 - v, 2);
     return `inset(${e * insetY}% ${e * insetX}% ${e * insetY}% ${e * insetX}% round ${e * 24}px)`;
@@ -100,7 +104,7 @@ export default function EvHero({ onQuote }: { onQuote: () => void }) {
   // A soft wash of colour comes up behind the card as it closes
   const wash = useTransform(close, [0.3, 0.9], [0, 1]);
   // The pipe drawing over it stays faint
-  const netOpacity = useTransform(close, [0.3, 0.9], [0, 0.25]);
+  const netOpacity = useTransform(close, [0.3, 0.9], [0, wide ? 0.25 : 0.35]);
   const textOpacity = useTransform(close, [0, 0.3], [1, 0]);
   const textEvents = useTransform(close, (v) => (v > 0.25 ? 'none' : 'auto'));
   // The headline rises a little and fades while the footage plays
@@ -126,9 +130,13 @@ export default function EvHero({ onQuote }: { onQuote: () => void }) {
     }
     return d;
   };
+  // Phones: from under the first words, down the side margin, then along
+  // beneath the card towards the second words
+  const ls = insetY - 4; // just under "From the plant"
+  const ly = 100 - insetY + 4.5; // just under the card
   const flow = wide
     ? c([13, 41, 13, 62, 16, 86, 34, 86, 60, 86, 72, 86, 82, 86, 88, 86, 88, 80])
-    : c([10, 19, 3, 30, 3, 66, 10, 80]);
+    : c([4, ls, 2.5, ls + (ly - ls) * 0.55, 5, ly, 22, ly, 50, ly, 66, ly, 80, ly]);
 
 
   const enter = (delay: number) => ({
@@ -243,21 +251,22 @@ export default function EvHero({ onQuote }: { onQuote: () => void }) {
           <>
             <motion.p
               className={`${SERIF} absolute text-[#1a1a17] pointer-events-none start-[16px] top-[11%] text-[12vw] md:start-[3%] md:top-[24%] md:w-[20vw] md:text-[clamp(44px,5.4vw,96px)] leading-[0.95]`}
-              style={{ x: leftX }}
+              style={{ x: leftX, top: wide ? undefined : `${insetY - 11}%` }}
               aria-hidden="true"
             >
               <ScrubLetters text={t('closeLeft')} progress={scrollYProgress} from={WORDS_LEFT[0]} to={WORDS_LEFT[1]} />
             </motion.p>
             <motion.p
               className={`${SERIF} absolute text-[#1a1a17] pointer-events-none end-[16px] bottom-[15%] text-[12vw] text-end md:end-[3%] md:bottom-[24%] md:w-[20vw] md:text-[clamp(44px,5.4vw,96px)] leading-[0.95]`}
-              style={{ x: rightX }}
+              style={{ x: rightX, bottom: wide ? undefined : `${insetY - 15}%` }}
               aria-hidden="true"
             >
               <ScrubLetters text={t('closeRight')} progress={scrollYProgress} from={WORDS_RIGHT[0]} to={WORDS_RIGHT[1]} />
             </motion.p>
-            <motion.div className="absolute inset-0 pointer-events-none" style={{ opacity: lineOut }}>
+            {/* The line stays drawn as the banner scrolls away */}
+            <div className="absolute inset-0 pointer-events-none">
               <FlowLine d={flow} progress={pipeDraw} />
-            </motion.div>
+            </div>
           </>
         )}
 

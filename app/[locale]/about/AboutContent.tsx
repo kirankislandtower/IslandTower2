@@ -33,11 +33,11 @@ const VALUE_IMG = [
 const FOUNDED_YEAR = 2003;
 
 const STRIP = [
-  { src: '/images/strip/excavators.jpg', key: 'strip1' },
+  { src: '/images/home/pipe-in-trench.jpg', key: 'strip1' },
   { src: '/images/strip/rebar.jpg', key: 'strip2', wide: true },
   { src: '/images/strip/crane-lift.jpg', key: 'strip3' },
   { src: '/images/strip/valves.jpg', key: 'strip4', wide: true },
-  { src: '/images/strip/water-line.jpg', key: 'strip5' },
+  { src: '/images/home/networks-trench.jpg', key: 'strip5' },
   { src: '/images/strip/inspection.jpg', key: 'strip6', wide: true },
 ] as const;
 
@@ -142,7 +142,8 @@ export default function AboutContent() {
         label={t('buildLabel')}
         title={t('buildTitle')}
         text={t('buildText')}
-        items={(['snow', 'drop', 'plug', 'building', 'shovel', 'road', 'wave', 'flask', 'bolt'] as const).map((icon, i) => ({ name: t(`disc${i + 1}`), icon }))}
+        // Island Tower's own scope only: district cooling, MEP and infrastructure
+        items={([[1, 'snow'], [2, 'drop'], [3, 'plug'], [4, 'building'], [6, 'road']] as const).map(([n, icon]) => ({ name: t(`disc${n}`), icon }))}
       />
 
       {/* What we stand for: pinned, stepping through the values one at a

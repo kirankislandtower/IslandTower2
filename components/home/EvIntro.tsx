@@ -1,9 +1,12 @@
 'use client';
 
+import { useRef } from 'react';
 import Image from 'next/image';
+import { useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { GUTTER, Label, Rise, SERIF } from './ui';
 import ScrollWords from '@/components/page/ScrollWords';
+import FlowLine from '@/components/page/FlowLine';
 
 // Who we are: one centred statement set large in the light serif,
 // filling in word by word with the scroll, then a row of client marks
@@ -12,9 +15,20 @@ const MARKS = ['empower', 'emicool', 'emaar', 'rta'];
 
 export default function EvIntro() {
   const t = useTranslations('Home2.intro');
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  // The line carries on down from the banner's red dot, round the statement
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.6'] });
+  const draw = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section data-section="who" className={`relative z-10 bg-[#f4f3ea] text-[#1a1a17] ${GUTTER} py-28 md:py-[120px]`}>
+    <section ref={ref} data-section="who" className={`relative z-10 bg-[#f4f3ea] text-[#1a1a17] ${GUTTER} py-28 md:py-[120px]`}>
+      {!reduce && (
+        <FlowLine
+          d="M81 0 C81 14 88 12 88 34 C88 60 12 46 12 74 C12 92 44 92 50 100"
+          progress={draw}
+        />
+      )}
       <div className="relative z-10 flex flex-col items-center text-center">
         <Rise><Label>{t('label')}</Label></Rise>
         <ScrollWords

@@ -14,9 +14,10 @@ const BODY = 'text-[#dad9d2]';
 const OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 // Phases along the pinned track (0 = section reaches the top, 1 = it leaves)
+// The card starts rising while the heading fades, so no screen is empty
 const INTRO_OUT: [number, number] = [0.035, 0.08];
-const RISE: [number, number] = [0.075, 0.19];
-const STEPS_FROM = 0.2;
+const RISE: [number, number] = [0.045, 0.15];
+const STEPS_FROM = 0.16;
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -91,7 +92,7 @@ export default function ApprovalSteps({ id, label, title, steps }: { id?: string
 
   return (
     <section id={id} className="relative bg-[#1a1a17] text-[#f4f3ea]">
-      <div ref={trackRef} className="relative" style={{ height: `${n * 125 + 220}svh` }}>
+      <div ref={trackRef} className="relative" style={{ height: `${n * 100 + 180}svh` }}>
         {/* --ft: where the card's top settles, --fh: its height, --lt: where
             the line starts under the label */}
         <div className="sticky top-0 h-[100svh] overflow-hidden [--ft:22svh] [--fh:36svh] [--lt:calc(13svh+24px)] md:[--ft:26svh] md:[--fh:58svh] md:[--lt:calc(11.5svh+26px)]">

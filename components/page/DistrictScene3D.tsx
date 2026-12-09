@@ -681,15 +681,18 @@ export default function DistrictScene3D({ p, labels, legend }: { p: MotionValue<
         setLegendOn([s2 >= 0.9, r4 >= 0.99, s4 > 0.85]);
       }
     };
-    // Prepare the materials off the main thread where the browser allows it,
-    // so the page does not freeze for a moment when the scene first shows
+    // Prepare the materials while the browser is idle (the scene mounts long
+    // before it is scrolled to), so the page does not stall when it first
+    // shows. compileAsync is avoided: in three 0.160 it throws on some programs.
     let disposed = false;
-    const start = () => { if (!disposed) raf = requestAnimationFrame(frame); };
-    if (typeof renderer.compileAsync === 'function') {
-      renderer.compileAsync(scene, camera).then(start, start);
-    } else {
-      start();
-    }
+    const start = () => {
+      if (disposed) return;
+      try { renderer.compile(scene, camera); } catch { /* the first render compiles instead */ }
+      raf = requestAnimationFrame(frame);
+    };
+    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    if (ric) ric(start, { timeout: 1500 });
+    else window.setTimeout(start, 200);
 
     return () => {
       disposed = true;

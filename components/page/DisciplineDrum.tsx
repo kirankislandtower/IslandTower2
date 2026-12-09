@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import Image from 'next/image';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { EASE } from '@/components/home/ui';
 import GrowText, { LIGHT } from '@/components/page/GrowText';
@@ -30,7 +31,6 @@ export default function DisciplineDrum({ label, title, text, items }: { label: s
   const n = items.length;
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   const pos = useTransform(scrollYProgress, [0.05, 0.95], [0, n - 1], { clamp: true });
-  const spin = useTransform(scrollYProgress, [0, 1], [0, 90]);
   const [active, setActive] = useState(0);
   useMotionValueEvent(pos, 'change', (v) => {
     const i = Math.round(v);
@@ -56,7 +56,7 @@ export default function DisciplineDrum({ label, title, text, items }: { label: s
     <section ref={ref} className="relative bg-[#1a1a17]" style={{ height: `${n * 30 + 100}svh` }}>
       <div className="sticky top-0 h-[100svh] p-2 md:p-3 pt-[76px] md:pt-[92px]">
         <div className="relative h-full overflow-hidden rounded-[18px] md:rounded-[28px] bg-[#f4f3ea] text-[#1a1a17]">
-          <Rings spin={spin} />
+          <Mark progress={scrollYProgress} />
           <div className="relative h-full grid grid-rows-[auto_1fr] md:grid-rows-1 md:grid-cols-[1.15fr_1fr] gap-4 md:gap-12 px-6 sm:px-10 lg:px-0 py-10 md:py-0">
             <div className="md:self-center lg:ps-[18%]">
               <Intro label={label} title={title} text={text} />
@@ -115,17 +115,17 @@ function Item({ it, i, pos, on }: { it: Discipline; i: number; pos: MotionValue<
 }
 
 // Fine concentric rings in the lower corner, turning with the page
-function Rings({ spin }: { spin: MotionValue<number> }) {
+// The company mark, large and faint at the card's lower start corner,
+// rising a little as the trades roll past
+function Mark({ progress }: { progress: MotionValue<number> }) {
+  const y = useTransform(progress, [0, 1], ['10%', '-4%']);
   return (
-    <motion.svg
-      viewBox="0 0 200 200"
-      className="absolute -bottom-[18%] -start-[8%] w-[46vw] max-w-[420px] min-w-[220px] text-[#1a1a17]/[0.09] pointer-events-none"
-      style={{ rotate: spin }}
+    <motion.div
+      className="absolute bottom-[10%] md:bottom-[12%] start-[-2%] md:start-[3%] h-[58%] md:h-[72%] aspect-[770/925] pointer-events-none"
+      style={{ y }}
       aria-hidden="true"
     >
-      {Array.from({ length: 26 }, (_, k) => (
-        <ellipse key={k} cx="100" cy="100" rx={96 - k * 3.4} ry={(96 - k * 3.4) * (0.94 - k * 0.004)} fill="none" stroke="currentColor" strokeWidth="0.8" />
-      ))}
-    </motion.svg>
+      <Image src="/images/logo/island-tower-mark.png" alt="" fill sizes="(min-width: 768px) 520px, 320px" className="object-contain object-bottom opacity-[0.09]" />
+    </motion.div>
   );
 }
