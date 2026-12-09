@@ -7,7 +7,6 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { projects as allProjects, localizeProject, type Locale } from '@/lib/projects';
 import { GUTTER, Label, Rise, ArrowCircle, SERIF } from './ui';
-import GrowText from '@/components/page/GrowText';
 
 // Landmark projects as a row of tall photo cards: client in the top corner,
 // the project and a link at the foot. On larger screens the section holds
@@ -100,7 +99,7 @@ export default function EvProjects() {
         <div className="border-t border-[#1a1a17]/12 pt-5 flex flex-wrap items-end justify-between gap-6">
           <div>
             <Rise><Label>{t('label')}</Label></Rise>
-            <Rise delay={0.06}><h2 className={`${SERIF} mt-6 text-[32px] md:text-[48px] leading-[1.12] max-w-[16ch]`}><GrowText text={t('title')} /></h2></Rise>
+            <Rise delay={0.06}><h2 className={`${SERIF} mt-6 text-[32px] md:text-[48px] leading-[1.12] max-w-[16ch]`}>{t('title')}</h2></Rise>
           </div>
           {/* How far along the row is, in place of the arrows while it is pinned */}
           {pin && (

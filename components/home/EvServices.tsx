@@ -6,7 +6,6 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { GUTTER, Rise, ArrowCircle, SERIF } from './ui';
-import GrowText from '@/components/page/GrowText';
 
 // What we do: the section pins and the service cards slide sideways as the
 // page is scrolled down, with a progress bar under them. The pin lasts
@@ -91,7 +90,7 @@ export default function EvServices() {
       <div className={`${pinned ? 'sticky top-0 h-[100svh] min-h-[600px]' : ''} flex flex-col justify-center overflow-hidden pt-24 pb-10 md:pb-14`}>
         <div className={`${GUTTER} flex items-end justify-between gap-6`}>
           <Rise>
-            <h2 className={`${SERIF} text-[34px] md:text-[48px] leading-[1.1]`}><GrowText text={t('title')} /></h2>
+            <h2 className={`${SERIF} text-[34px] md:text-[48px] leading-[1.1]`}>{t('title')}</h2>
           </Rise>
         </div>
 

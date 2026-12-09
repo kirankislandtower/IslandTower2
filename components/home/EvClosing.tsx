@@ -6,7 +6,6 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { GUTTER, Label, Pill, Rise, SERIF } from './ui';
-import GrowText from '@/components/page/GrowText';
 
 // The close: one full-bleed site photograph carrying the last question and
 // the two actions. The footer waits behind it, held to the bottom of the
@@ -34,7 +33,7 @@ export default function EvClosing({ onQuote }: { onQuote: () => void }) {
 
       <div className={`relative ${GUTTER} pt-28 md:pt-40 pb-28 md:pb-44`}>
         <Rise><Label light>{t('label')}</Label></Rise>
-        <Rise delay={0.06}><h2 className={`${SERIF} mt-6 text-[34px] md:text-[48px] leading-[1.12] max-w-[18ch]`}><GrowText text={t('title')} /></h2></Rise>
+        <Rise delay={0.06}><h2 className={`${SERIF} mt-6 text-[34px] md:text-[48px] leading-[1.12] max-w-[18ch]`}>{t('title')}</h2></Rise>
         <Rise delay={0.12} className="mt-7 flex flex-wrap gap-2.5">
           <Pill onClick={onQuote} variant="accent">{t('primary')}</Pill>
           <Pill href="/contact" variant="ghost-light">{t('secondary')}</Pill>

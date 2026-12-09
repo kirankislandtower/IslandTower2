@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { articles, localizeArticle, type Locale } from '@/lib/news';
-import { GUTTER, Label, Pill, Rise, SERIF } from './ui';
+import { GUTTER, Label, Pill, Rise, SERIF, Drift } from './ui';
 
 // Insights: the newest article under a tall arched photograph on the start
 // side; the next three as ruled rows on the end side, each with its day set
@@ -32,7 +32,7 @@ export default function EvInsights() {
         <Rise className="lg:col-span-5">
           <Link href={`/news/${lead.slug}`} className="group block focus-ring rounded-[16px]">
             <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[16px] bg-[#e7e5da]">
-              <Image src={lead.image} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]" />
+              <Drift><Image src={lead.image} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]" /></Drift>
             </div>
             <span className="mt-6 inline-flex items-center gap-2.5 text-[11px] font-medium tracking-[0.08em] uppercase text-[#3f403c]">
               <span className="w-[5px] h-[5px] rounded-full bg-accent" aria-hidden="true" />

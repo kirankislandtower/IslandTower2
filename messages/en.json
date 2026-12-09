@@ -232,7 +232,8 @@
     "categoryFlushing": "Flushing",
     "client": "Client",
     "landmarksEyebrow": "Landmark projects",
-    "landmarksHeadline": "Airports, palaces and whole communities."
+    "landmarksHeadline": "Airports, palaces and whole communities.",
+    "featured": "Largest contract"
   },
   "ProjectDetail": {
     "allProjects": "All Projects",

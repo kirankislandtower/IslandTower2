@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
-import { EASE, Pill, SERIF } from './ui';
-import GrowText from '@/components/page/GrowText';
+import { EASE, Pill, SERIF, SOFT_EASE } from './ui';
 import FlowLine from '@/components/page/FlowLine';
 
 // The first screen: the film full bleed, the headline centred over it in two
@@ -290,7 +289,15 @@ export default function EvHero({ onQuote }: { onQuote: () => void }) {
           >
             {lines.map((l, i) => (
               <span key={i} className="block md:whitespace-nowrap" aria-hidden="true">
-                <GrowText text={l} onView={false} delay={0.25 + i * 0.25} stagger={0.03} />
+                {/* Each line glides up and fades in on load */}
+                <motion.span
+                  className="inline-block"
+                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: '0.45em' }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 1.3, delay: 0.3 + i * 0.16, ease: SOFT_EASE }}
+                >
+                  {l}
+                </motion.span>
               </span>
             ))}
           </motion.h1>
@@ -350,40 +357,14 @@ export default function EvHero({ onQuote }: { onQuote: () => void }) {
 // progress, each letter in turn goes from faint and thin to full weight and
 // settles up into place (back again when scrolling up). Arabic builds word
 // by word so its letters stay joined.
+// The line fades up as one piece as the card closes (scroll-linked), the
+// same soft way text arrives on the rest of the page
 function ScrubLetters({ text, progress, from, to }: { text: string; progress: MotionValue<number>; from: number; to: number }) {
-  const byWord = /[\u0600-\u06FF]/.test(text);
-  const words = text.split(/(\s+)/);
-  const count = byWord ? words.filter((w) => w.trim()).length : text.replace(/\s/g, '').length;
-  // Each letter takes six steps to build, so the last one finishes at `to`
-  const span = (to - from) / Math.max(1, count + 5);
-  let k = 0;
-  const char = (ch: string, key: string) => {
-    const i = k++;
-    return <ScrubChar key={key} ch={ch} progress={progress} a={from + i * span} b={from + i * span + span * 6} />;
-  };
-  return (
-    <>
-      {words.map((w, wi) =>
-        !w.trim() ? (
-          <span key={wi}>{w}</span>
-        ) : byWord ? (
-          char(w, String(wi))
-        ) : (
-          // Letters of one word stay together so lines only break between words
-          <span key={wi} className="inline-block whitespace-nowrap">{Array.from(w).map((ch, ci) => char(ch, `${wi}-${ci}`))}</span>
-        ),
-      )}
-    </>
-  );
-}
-
-function ScrubChar({ ch, progress, a, b }: { ch: string; progress: MotionValue<number>; a: number; b: number }) {
-  // How far this letter has built: 0 before its turn, 1 once built (and it
-  // stays solid after that). Invisible until its turn, so nothing shows on
-  // the first screen.
-  const k = (v: number) => Math.min(1, Math.max(0, (v - a) / (b - a)));
-  const opacity = useTransform(progress, (v) => (v < a ? 0 : 0.06 + 0.94 * k(v)));
-  const fontWeight = useTransform(progress, (v) => 200 + 180 * k(v));
-  const y = useTransform(progress, (v) => `${0.3 * (1 - k(v))}em`);
-  return <motion.span className="inline-block" style={{ opacity, fontWeight, y }}>{ch}</motion.span>;
+  const mid = from + (to - from) * 0.7;
+  // Plain functions, so the value is worked out here on every scroll and
+  // holds at 1 once the line has arrived
+  const k = (v: number) => Math.min(1, Math.max(0, (v - from) / (mid - from)));
+  const opacity = useTransform(progress, (v) => k(v));
+  const y = useTransform(progress, (v) => (1 - (1 - Math.pow(1 - k(v), 3))) * 36);
+  return <motion.span className="inline-block" style={{ opacity, y }}>{text}</motion.span>;
 }

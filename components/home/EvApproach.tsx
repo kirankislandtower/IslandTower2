@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { GUTTER, Label, Pill, Rise, SERIF } from './ui';
-import GrowText from '@/components/page/GrowText';
 
 // How we work: a tall site photograph on the left, the idea on the right,
 // with its two proof points straight under it.
@@ -34,7 +33,7 @@ export default function EvApproach() {
           <div className="border-t border-[#1a1a17]/12 pt-5">
             <Rise><Label>{t('label')}</Label></Rise>
             <Rise delay={0.06}>
-              <h2 className={`${SERIF} mt-6 text-[32px] md:text-[40px] leading-[1.15] max-w-[16ch]`}><GrowText text={t('title')} /></h2>
+              <h2 className={`${SERIF} mt-6 text-[32px] md:text-[40px] leading-[1.15] max-w-[16ch]`}>{t('title')}</h2>
             </Rise>
             <Rise delay={0.12}>
               <p className="mt-6 text-[15px] md:text-[16px] leading-[1.6] font-medium text-[#1a1a17]/85 max-w-[46ch]">{t('body')}</p>

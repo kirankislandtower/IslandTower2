@@ -15,6 +15,7 @@ import EvClosing from '@/components/home/EvClosing';
 import QuoteModal from '@/components/QuoteModal';
 import SectionIndicator from '@/components/SectionIndicator';
 import SectionReveal from '@/components/page/SectionReveal';
+import { SoftReveal } from '@/components/home/ui';
 
 // Home page, in the order a client asks: who you are, what you do, who
 // trusts you, how you work, what you deliver, how safely, where you have
@@ -24,6 +25,7 @@ export default function Home() {
   const openQuote = () => setQuoteOpen(true);
 
   return (
+    <SoftReveal>
     <main className="bg-[#f4f3ea]">
       <HomeNav />
       <EvHero onQuote={openQuote} />
@@ -31,8 +33,12 @@ export default function Home() {
       <EvServices />
       <EvClients />
       <EvApproach />
-      <EvDeliver />
-      <EvSafety />
+      {/* The pair that stacks: Deliver stays pinned only inside this box,
+          while Safety slides up over it */}
+      <div className="relative">
+        <EvDeliver />
+        <EvSafety />
+      </div>
       <div className="h-24 md:h-36 bg-[#f4f3ea]" aria-hidden="true" />
       <EvProjects />
       <EvInsights />
@@ -41,5 +47,6 @@ export default function Home() {
       <SectionReveal />
       <QuoteModal open={quoteOpen} onClose={() => setQuoteOpen(false)} />
     </main>
+    </SoftReveal>
   );
 }
