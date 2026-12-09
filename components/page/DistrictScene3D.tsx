@@ -157,10 +157,17 @@ export default function DistrictScene3D({ p, labels, legend }: { p: MotionValue<
     const el = canvas.current;
     if (!host || !el) return;
 
-    const renderer = new THREE.WebGLRenderer({ canvas: el, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+    // Phones and small tablets get a lighter scene: lower resolution, no
+    // edge smoothing, a smaller plain shadow and 30 frames a second, so the
+    // page keeps scrolling smoothly around it
+    const lite =
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.innerWidth < 768 ||
+      (navigator.hardwareConcurrency || 8) <= 4;
+    const renderer = new THREE.WebGLRenderer({ canvas: el, antialias: !lite, alpha: true, powerPreference: lite ? 'default' : 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, lite ? 1.5 : 1.75));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = lite ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.9;
@@ -177,7 +184,7 @@ export default function DistrictScene3D({ p, labels, legend }: { p: MotionValue<
     const sun = new THREE.DirectionalLight(0xfff1dc, 2.1);
     sun.position.set(-6, 10, 7);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.mapSize.set(lite ? 1024 : 2048, lite ? 1024 : 2048);
     sun.shadow.radius = 4;
     Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 7, bottom: -5, near: 1, far: 30 });
     sun.shadow.bias = -0.0008;
@@ -583,6 +590,8 @@ export default function DistrictScene3D({ p, labels, legend }: { p: MotionValue<
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       if (!visible) { last = now; return; }
+      // 30 fps on lite devices
+      if (lite && now - last < 30) return;
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       flow += dt;
@@ -672,9 +681,18 @@ export default function DistrictScene3D({ p, labels, legend }: { p: MotionValue<
         setLegendOn([s2 >= 0.9, r4 >= 0.99, s4 > 0.85]);
       }
     };
-    raf = requestAnimationFrame(frame);
+    // Prepare the materials off the main thread where the browser allows it,
+    // so the page does not freeze for a moment when the scene first shows
+    let disposed = false;
+    const start = () => { if (!disposed) raf = requestAnimationFrame(frame); };
+    if (typeof renderer.compileAsync === 'function') {
+      renderer.compileAsync(scene, camera).then(start, start);
+    } else {
+      start();
+    }
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
