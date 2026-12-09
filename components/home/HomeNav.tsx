@@ -21,6 +21,12 @@ const NARROW = 600;
 // values on the right, and the page behind softened.
 const PAGE_LINKS = ['/services', '/projects', '/careers', '/contact'] as const;
 const MEGA_PROJECTS = ['jumeirah-village-south-district-cooling', 'dubai-beachfront-chilled-water-network'];
+// The clearest site photo of each kind of work, for the menu cards only
+// (the project pages keep their own cover photos)
+const MEGA_IMAGE: Record<string, string> = {
+  'jumeirah-village-south-district-cooling': '/images/site/large-diameter-pipe-install.jpg',
+  'dubai-beachfront-chilled-water-network': '/images/site/pump-filtration-room.jpg',
+};
 
 export default function HomeNav() {
   const t = useTranslations('Home2.nav');
@@ -225,7 +231,7 @@ export default function HomeNav() {
                       {featured.map((f, i) => (
                         <motion.div key={f.slug} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.06, duration: 0.5, ease: EASE }}>
                           <Link href={`/projects/${f.slug}`} onClick={() => setMega(false)} className="group relative block aspect-[5/4] max-h-[52vh] w-full overflow-hidden rounded-[10px] bg-[#1a1a17] text-[#f4f3ea] focus-ring">
-                            <Image src={f.image} alt="" fill sizes="35vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
+                            <Image src={MEGA_IMAGE[f.slug] ?? f.image} alt="" fill sizes="35vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/35" aria-hidden="true" />
                             {f.client && <span className="absolute top-5 start-5 text-[24px] font-medium tracking-[-0.01em]">{f.client}</span>}
                             <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4">

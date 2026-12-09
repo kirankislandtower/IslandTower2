@@ -51,7 +51,6 @@ export default function AboutContent() {
   });
   const years = new Date().getFullYear() - FOUNDED_YEAR;
 
-
   const stats = [
     { value: `${years}+`, label: t('stat1') },
     { value: '200+', label: t('stat2') },

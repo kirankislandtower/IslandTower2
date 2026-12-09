@@ -2,18 +2,17 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
 import { EASE, Pill, SERIF } from './ui';
 import GrowText from '@/components/page/GrowText';
 import FlowLine from '@/components/page/FlowLine';
 
-// The first screen: the photograph full bleed, the headline set very large in
-// the light serif across it in three staggered lines (building letter by
-// letter on load), the explanation and the two actions at the bottom end,
-// and a scroll cue. As the
-// page moves and the photograph draws back, the headline's lines drift apart
-// sideways and fade, then the rest fades, leaving the photograph.
+// The first screen: the film full bleed, the headline centred over it in two
+// lines of the light serif (building letter by letter on load), one line of
+// explanation and the two actions under it, and a scroll cue at the foot. As
+// the page moves and the film draws back, the headline rises and fades, then
+// the rest fades, leaving the film.
 // Then the frame closes into a rounded card
 // in the middle while the ground turns cream and two lines slide in either
 // side of it (from the plant ... to the building), flowing lines drawing
@@ -41,6 +40,35 @@ export default function EvHero({ onQuote }: { onQuote: () => void }) {
   // through the first part slowly draws the photograph back and lifts it a
   // little (both directions); then the frame closes and the page releases.
   const trackRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  // Play the film only while the banner is on screen
+  useEffect(() => {
+    const track = trackRef.current;
+    const video = videoRef.current;
+    if (!track || !video) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    });
+    io.observe(track);
+    return () => io.disconnect();
+  }, []);
+  // Which service the film is showing, to name it in the corner: the film
+  // runs Dubai, a pipe (district cooling), a plant hall (MEP), road works
+  // (infrastructure), then Dubai again; each name changes at the middle of
+  // the fade into its shot
+  const [shot, setShot] = useState(0);
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const onTime = () => {
+      const t = video.currentTime;
+      const next = t >= 4 && t < 8 ? 1 : t >= 8 && t < 12 ? 2 : t >= 12 && t < 16 ? 3 : 0;
+      setShot((prev) => (prev === next ? prev : next));
+    };
+    video.addEventListener('timeupdate', onTime);
+    return () => video.removeEventListener('timeupdate', onTime);
+  }, []);
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] });
   // As the banner scrolls away and the next section's line starts drawing
   // (its top reaching 85% of the screen), this line fades out, so only one
@@ -48,7 +76,7 @@ export default function EvHero({ onQuote }: { onQuote: () => void }) {
   const { scrollYProgress: leave } = useScroll({ target: trackRef, offset: ['end 0.95', 'end 0.8'] });
   const lineOut = useTransform(leave, [0, 1], [1, 0]);
   const photoScale = useTransform(scrollYProgress, [0, VIDEO_END], [1.14, 1.02]);
-  const photoY = useTransform(scrollYProgress, [0, VIDEO_END], ['-4%', '-4%']);
+  const photoY = useTransform(scrollYProgress, [0, VIDEO_END], ['0%', '0%']);
 
   // How far the card has closed (0 = full screen, 1 = card)
   const close = useTransform(scrollYProgress, (p) => clamp01((p - VIDEO_END) / (CARD_END - VIDEO_END)));
@@ -69,13 +97,15 @@ export default function EvHero({ onQuote }: { onQuote: () => void }) {
   const footageScale = useTransform(close, [0, 1], [1, 0.9]);
   const groundColor = useTransform(close, [0, 0.6], ['#1a1a17', '#f4f3ea']);
   const tint = useTransform(close, [0, 0.7], [1, 0]);
+  // A soft wash of colour comes up behind the card as it closes
+  const wash = useTransform(close, [0.3, 0.9], [0, 1]);
+  // The pipe drawing over it stays faint
+  const netOpacity = useTransform(close, [0.3, 0.9], [0, 0.25]);
   const textOpacity = useTransform(close, [0, 0.3], [1, 0]);
   const textEvents = useTransform(close, (v) => (v > 0.25 ? 'none' : 'auto'));
-  // The headline's lines drift apart and fade while the footage plays
+  // The headline rises a little and fades while the footage plays
   const drift = useTransform(scrollYProgress, (p) => clamp01(p / (VIDEO_END * 0.55)));
-  const lineX0 = useTransform(drift, (v) => `${-v * 10}vw`);
-  const lineX1 = useTransform(drift, (v) => `${v * 12}vw`);
-  const lineX2 = useTransform(drift, (v) => `${-v * 8}vw`);
+  const headY = useTransform(drift, (v) => `${-v * 6}vh`);
   const headOpacity = useTransform(drift, [0, 0.8], [1, 0]);
   const sideOpacity = useTransform(scrollYProgress, (p) => 1 - clamp01((p - VIDEO_END * 0.25) / (VIDEO_END * 0.35)));
   // The two lines either side of the card slide in as it closes
@@ -107,16 +137,18 @@ export default function EvHero({ onQuote }: { onQuote: () => void }) {
     transition: { duration: 1, delay, ease: EASE },
   });
 
-  // The headline in three lines of roughly equal length
-  const words = t('title').split(' ');
-  const total = t('title').length;
-  const lines: string[] = ['', '', ''];
-  let count = 0;
-  words.forEach((w) => {
-    const i = Math.min(2, Math.floor((count / total) * 3));
-    lines[i] = lines[i] ? `${lines[i]} ${w}` : w;
-    count += w.length + 1;
-  });
+  // The headline in two lines: split after the comma when there is one,
+  // otherwise at the word nearest the middle
+  const title = t('title');
+  const comma = title.search(/[,،]\s/);
+  let lines: string[];
+  if (comma > 0) lines = [title.slice(0, comma + 1), title.slice(comma + 2)];
+  else {
+    const words = title.split(' ');
+    let n = 0, cut = 1;
+    for (let i = 0; i < words.length; i++) { n += words[i].length + 1; if (n >= title.length / 2) { cut = i + 1; break; } }
+    lines = [words.slice(0, cut).join(' '), words.slice(cut).join(' ')];
+  }
 
 
   return (
@@ -129,22 +161,80 @@ export default function EvHero({ onQuote }: { onQuote: () => void }) {
         className="sticky top-0 h-[100svh] min-h-[640px] w-full overflow-hidden text-[#f4f3ea]"
         style={reduce ? undefined : { backgroundColor: groundColor }}
       >
+        {/* The colour wash behind the card: soft rose and coral in the brand's
+            red on the left, sky blue (from the Burj's sky) top right, a glow of
+            the logo red behind the card, fading to cream at the foot */}
+        {!reduce && (
+          <motion.div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              opacity: wash,
+              background: [
+                'linear-gradient(180deg, rgba(244,243,234,0) 70%, #f4f3ea 100%)',
+                'radial-gradient(ellipse 45% 42% at 50% 50%, rgba(220,38,38,0.1), rgba(220,38,38,0) 70%)',
+                'radial-gradient(ellipse 60% 70% at 88% 12%, rgba(118,168,222,0.38), rgba(118,168,222,0) 70%)',
+                'radial-gradient(ellipse 55% 65% at 8% 80%, rgba(238,160,138,0.38), rgba(238,160,138,0) 70%)',
+                'radial-gradient(ellipse 50% 50% at 20% 10%, rgba(240,180,166,0.42), rgba(244,196,184,0) 70%)',
+              ].join(', '),
+            }}
+            aria-hidden="true"
+          />
+        )}
+
+        {/* A faint drawing of a district cooling network over the wash: two
+            mains on smooth curves (supply solid, return dashed), branches to
+            buildings, valves, and the plants marked in the brand red; fading
+            out at the screen's edges */}
+        {!reduce && (
+          <motion.div
+            className="absolute inset-0 pointer-events-none bg-no-repeat bg-cover bg-center"
+            style={{
+              opacity: netOpacity,
+              backgroundImage: 'url(/images/patterns/network.svg)',
+              maskImage: 'linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)',
+              WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)',
+            }}
+            aria-hidden="true"
+          />
+        )}
+
         {/* The photograph, drawn back slowly by the scroll, inside the frame
             that closes into a card */}
         <motion.div className="absolute inset-0 overflow-hidden" style={reduce ? undefined : { clipPath: clip }}>
           <motion.div className="absolute inset-0" style={reduce ? undefined : { scale: footageScale }}>
             <motion.div className="absolute inset-x-0 top-0 -bottom-[5%]" style={reduce ? undefined : { scale: photoScale, y: photoY, transformOrigin: '50% 0%' }}>
+              {/* The first frame of the film as a picture, shown straight away
+                  and kept on its own when motion is reduced */}
               <Image
-                src="/images/home-banner-dubai-clear.jpg"
+                src="/images/hero-poster.jpg"
                 alt=""
                 fill
                 priority
                 sizes="100vw"
-                className="object-cover object-[center_0%]"
+                className="object-cover"
               />
+              {/* The film: Dubai, a pipe going into the ground, a joint being
+                  welded, a plant room, and Dubai again at night. Muted, looped,
+                  a lighter cut on phones; paused once the banner is passed */}
+              {!reduce && (
+                <video
+                  ref={videoRef}
+                  className="absolute inset-0 h-full w-full object-cover"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  poster="/images/hero-poster.jpg"
+                  aria-hidden="true"
+                >
+                  <source src="/videos/hero-720.mp4" type="video/mp4" media="(max-width: 767px)" />
+                  <source src="/videos/hero-1080.mp4" type="video/mp4" />
+                </video>
+              )}
             </motion.div>
           </motion.div>
-          <motion.div className="absolute inset-0 bg-[#1a1a17]/40" style={reduce ? undefined : { opacity: tint }} aria-hidden="true" />
+          <motion.div className="absolute inset-0 bg-[#1a1a17]/20" style={reduce ? undefined : { opacity: tint }} aria-hidden="true" />
         </motion.div>
 
         {/* Two lines set large either side of the card as it closes (above
@@ -171,61 +261,72 @@ export default function EvHero({ onQuote }: { onQuote: () => void }) {
           </>
         )}
 
-        {/* A soft shade so the type reads over any frame */}
+        {/* A shade so the centred type reads over any frame: darker through
+            the middle and at the foot */}
         <motion.div
           className="absolute inset-0 pointer-events-none"
-          style={{ background: 'linear-gradient(180deg, rgba(26,26,23,0.25) 0%, rgba(26,26,23,0) 30%, rgba(26,26,23,0) 55%, rgba(26,26,23,0.55) 100%)', opacity: reduce ? 1 : textOpacity }}
+          style={{ background: 'radial-gradient(ellipse 62% 50% at 50% 54%, rgba(16,16,14,0.58) 0%, rgba(16,16,14,0.2) 60%, rgba(16,16,14,0) 85%), linear-gradient(180deg, rgba(16,16,14,0.25) 0%, rgba(16,16,14,0) 28%, rgba(16,16,14,0) 62%, rgba(16,16,14,0.45) 100%)', opacity: reduce ? 1 : textOpacity }}
           aria-hidden="true"
         />
 
-        {/* Phones: headline, text and buttons stacked together near the foot, the
-            photo standing clear above; wider screens: placed freely */}
-        <motion.div className="relative h-full px-[16px] md:px-8 flex flex-col justify-end pb-[104px] md:block md:pb-0" style={reduce ? undefined : { opacity: textOpacity, pointerEvents: textEvents }}>
-          {/* The headline, three staggered lines across the frame */}
+        {/* Headline, one line of explanation and the two actions, centred */}
+        <motion.div
+          className="relative h-full px-[20px] md:px-8 pt-20 flex flex-col items-center justify-center text-center"
+          style={reduce ? undefined : { opacity: textOpacity, pointerEvents: textEvents }}
+        >
           <motion.h1
-            className={`${SERIF} relative md:absolute md:inset-x-8 md:top-[16svh] flex flex-col text-[13vw] sm:text-[10vw] lg:text-[8.2vw] leading-[0.95]`}
-            style={reduce ? undefined : { opacity: headOpacity }}
+            className={`${SERIF} flex flex-col items-center text-[11.5vw] sm:text-[8.4vw] lg:text-[6.6vw] leading-[0.98] [text-shadow:0_2px_30px_rgba(0,0,0,0.45)]`}
+            style={reduce ? undefined : { opacity: headOpacity, y: headY }}
             aria-label={t('title')}
           >
             {lines.map((l, i) => (
-              <motion.span
-                key={i}
-                className={`block whitespace-nowrap ${['', 'ps-[12%] md:ps-[22%]', 'ps-[4%] md:ps-[9%]'][i] ?? ''}`}
-                style={reduce ? undefined : { x: [lineX0, lineX1, lineX2][i] }}
-                aria-hidden="true"
-              >
-                <GrowText text={l} onView={false} delay={0.25 + i * 0.22} stagger={0.035} />
-              </motion.span>
+              <span key={i} className="block md:whitespace-nowrap" aria-hidden="true">
+                <GrowText text={l} onView={false} delay={0.25 + i * 0.25} stagger={0.03} />
+              </span>
             ))}
           </motion.h1>
 
-          {/* The explanation and the actions, bottom end */}
-          <motion.div {...enter(1.05)} className="relative mt-7 md:mt-0 md:absolute md:end-28 md:bottom-10 md:w-[min(34vw,440px)]">
-            <motion.div style={reduce ? undefined : { opacity: sideOpacity }}>
-              <p className="text-[15px] md:text-[16px] leading-[1.5] font-medium text-[#f4f3ea]/90">{t('body')}</p>
-              <div className="mt-5 flex flex-wrap items-center gap-4">
+          <motion.div {...enter(1.05)} className="mt-7 md:mt-9 flex flex-col items-center">
+            <motion.div style={reduce ? undefined : { opacity: sideOpacity }} className="flex flex-col items-center">
+              <p className="text-[15px] md:text-[17px] leading-[1.55] font-medium text-[#f4f3ea] max-w-[52ch] [text-shadow:0_1px_14px_rgba(0,0,0,0.7)]">{t('body')}</p>
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                 <Pill href="/projects" variant="accent">{t('primary')}</Pill>
-                <button type="button" onClick={onQuote} className="group inline-flex items-center gap-3 h-[44px] text-[14px] cursor-pointer focus-ring">
-                  <span className="flex -space-x-2 rtl:space-x-reverse" aria-hidden="true">
-                    <span className="relative w-7 h-7 rounded-full overflow-hidden ring-2 ring-[#1a1a17]/40">
-                      <Image src="/images/projects/hse-safety-briefing-difc.jpg" alt="" fill sizes="28px" className="object-cover" />
-                    </span>
-                    <span className="relative w-7 h-7 rounded-full overflow-hidden ring-2 ring-[#1a1a17]/40">
-                      <Image src="/images/projects/weld-inspection-tecom.jpg" alt="" fill sizes="28px" className="object-cover" />
-                    </span>
-                  </span>
-                  <span className="group-hover:text-accent transition-colors">{t('secondary')}</span>
-                </button>
+                <Pill onClick={onQuote} variant="ghost-light">{t('secondary')}</Pill>
               </div>
             </motion.div>
           </motion.div>
 
-          {/* Scroll cue, bottom left in both languages (the WhatsApp button
-              holds the bottom right), its line hanging from the end of the word */}
-          <motion.div {...enter(1.2)} className="hidden md:flex absolute left-24 bottom-0 flex-col items-end gap-3">
-            <motion.div style={reduce ? undefined : { opacity: sideOpacity }} className="flex flex-col items-end gap-3">
+          {/* The service the film is showing, named in the bottom corner */}
+          {!reduce && (
+            <motion.div
+              className="absolute start-[20px] bottom-6 md:start-8 md:bottom-9 pointer-events-none"
+              style={{ opacity: sideOpacity }}
+              aria-hidden="true"
+            >
+              <AnimatePresence mode="wait">
+                {shot > 0 && (
+                  <motion.span
+                    key={shot}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.5, ease: EASE }}
+                    className="inline-flex items-center gap-2.5 h-9 px-3.5 rounded-full bg-black/35 backdrop-blur-md border border-white/15 text-[12px] md:text-[13px] font-medium text-[#f4f3ea]"
+                  >
+                    <span className="w-[6px] h-[6px] rounded-full bg-accent" />
+                    <span className="text-[#f4f3ea]/60 tabular-nums" dir="ltr">0{shot} / 03</span>
+                    {t(`shot${shot}` as 'shot1')}
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          )}
+
+          {/* Scroll cue, centred at the foot */}
+          <motion.div {...enter(1.2)} className="hidden md:flex absolute left-1/2 -translate-x-1/2 bottom-0 flex-col items-center gap-3">
+            <motion.div style={reduce ? undefined : { opacity: sideOpacity }} className="flex flex-col items-center gap-3">
               <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#f4f3ea]/85">{a('heroScroll')}</span>
-              <span className="relative block w-px h-[9svh] mr-[0.14em] text-[11px] bg-[#f4f3ea]/30 overflow-hidden" aria-hidden="true">
+              <span className="relative block w-px h-[8svh] bg-[#f4f3ea]/30 overflow-hidden" aria-hidden="true">
                 <span className="absolute inset-x-0 top-0 h-1/2 bg-[#f4f3ea] animate-[scrollcue_2.2s_ease-in-out_infinite]" />
               </span>
             </motion.div>

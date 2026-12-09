@@ -66,7 +66,7 @@ export default function SectionIndicator() {
   return (
     // Hidden when the page is still, and in the footer where it would sit on the big name
     <div
-      className={`fixed bottom-5 left-[22px] md:bottom-7 md:left-8 z-40 pointer-events-none mix-blend-difference text-white transition-opacity duration-500 ${!moving || current === 'contact' || current === 'home' ? 'opacity-0' : 'opacity-100'}`}
+      className={`hidden md:block fixed bottom-5 left-[22px] md:bottom-7 md:left-8 z-40 pointer-events-none mix-blend-difference text-white transition-opacity duration-500 ${!moving || current === 'contact' || current === 'home' ? 'opacity-0' : 'opacity-100'}`}
       aria-live="polite"
       aria-hidden={!moving || current === 'contact' || current === 'home' || undefined}
     >

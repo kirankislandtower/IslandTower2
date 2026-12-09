@@ -6,7 +6,7 @@ import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } f
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { projects as allProjects, localizeProject, type Locale } from '@/lib/projects';
-import { GUTTER, SERIF, Label, Rise, ArrowCircle } from './ui';
+import { GUTTER, Label, Rise, ArrowCircle, SERIF } from './ui';
 import GrowText from '@/components/page/GrowText';
 
 // Landmark projects as a row of tall photo cards: client in the top corner,

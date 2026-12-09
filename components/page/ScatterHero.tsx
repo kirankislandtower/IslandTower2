@@ -45,21 +45,33 @@ export default function ScatterHero({
     'self-end me-[2%] md:me-[7%]',
     'self-start ms-[6%] md:ms-[12%]',
   ];
-  const ink = 'text-[#c4dcf0]';
+  const ink = 'text-[#f4f3ea] [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]';
 
   return (
     <section ref={ref} className="relative h-[100svh] min-h-[620px] w-full bg-[#1a1a17] p-2 md:p-3">
       <div className="relative h-full w-full overflow-hidden rounded-[14px] md:rounded-[20px] text-[#f4f3ea]">
         <motion.div className="absolute inset-0" style={{ scale: mediaScale }}>
-          {image ? (
-            <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: imagePosition }} />
-          ) : (
-            <video autoPlay muted loop playsInline poster={poster} className="absolute inset-0 w-full h-full object-cover" aria-hidden="true">
-              <source src={video} type="video/mp4" />
+          {/* The picture shows straight away; a film, when given, plays over
+              it (a lighter cut on phones) unless motion is reduced */}
+          {(image || poster) && (
+            <Image src={(image || poster) as string} alt="" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: imagePosition }} />
+          )}
+          {video && !reduce && (
+            <video autoPlay muted loop playsInline preload="auto" poster={poster || image} className="absolute inset-0 w-full h-full object-cover" aria-hidden="true">
+              {video.endsWith('.mp4') ? (
+                <source src={video} type="video/mp4" />
+              ) : (
+                <>
+                  <source src={`${video}-720.mp4`} type="video/mp4" media="(max-width: 767px)" />
+                  <source src={`${video}-1080.mp4`} type="video/mp4" />
+                </>
+              )}
             </video>
           )}
         </motion.div>
-        <div className="absolute inset-0 bg-[#1a1a17]/45" aria-hidden="true" />
+        <div className="absolute inset-0 bg-[#1a1a17]/50" aria-hidden="true" />
+        {/* Extra shade behind the small paragraph, bottom end */}
+        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 45% 40% at 78% 80%, rgba(16,16,14,0.45), rgba(16,16,14,0) 70%)' }} aria-hidden="true" />
 
         <h1 className={`${SERIF} ${ink} relative h-full flex flex-col justify-between px-4 md:px-8 pt-[15svh] pb-[31svh] md:pt-[15svh] md:pb-[9svh] ${compact ? 'text-[11.5vw] sm:text-[10vw] lg:text-[8vw]' : 'text-[19vw] sm:text-[15vw] lg:text-[11.5vw]'} leading-[0.95] tracking-[-0.03em]`}>
           {lines.map((l, i) => (

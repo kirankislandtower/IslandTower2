@@ -43,6 +43,12 @@ const legacyRedirects = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  images: {
+    // This machine has no sharp, and the dev fallback resizer hangs on some
+    // photos (blank frames). Locally the already-compressed files are served
+    // as they are; Vercel resizes them with its own sharp in production.
+    unoptimized: process.env.NODE_ENV === 'development',
+  },
   async redirects() {
     return legacyRedirects.map(([source, destination]) => ({
       source,

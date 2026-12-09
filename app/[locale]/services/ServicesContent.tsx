@@ -76,12 +76,15 @@ export default function ServicesContent() {
         line={t('subtitle')}
         linkLabel={t('heroScroll')}
         linkHref="#district-cooling"
-        image="/images/services-banner-valves.jpg"
+        // The film: an excavator digging, a pipe lifted into place, road
+        // works from the air; the first frame shows until it plays
+        image="/images/services-poster.jpg"
+        video="/videos/services"
         compact
       />
 
       {/* One plain statement, set large, and the one action */}
-      <section className={`${GUTTER} py-28 md:py-44`}>
+      <section className={`${GUTTER} pt-28 md:pt-44 pb-10 md:pb-14`}>
         <div className="mx-auto max-w-[900px] text-center flex flex-col items-center">
           <Rise><Label>{t('eyebrow')}</Label></Rise>
           <p className={`${LIGHT} mt-7 text-[30px] sm:text-[40px] md:text-[clamp(40px,3.6vw,58px)] leading-[1.08] max-w-[22ch]`}>
@@ -103,6 +106,7 @@ export default function ServicesContent() {
             { title: t('netEts'), text: t('netStep3') },
             { title: t('netBuildings'), text: t('netStep4') },
           ]}
+          legend={{ out: t('netOut'), back: t('netBack'), scope: t('netScope') }}
         />
         <div className="mt-14 md:mt-20">
           <ServiceIndex items={dc} />

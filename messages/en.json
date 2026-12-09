@@ -165,7 +165,7 @@
     "statement2": "Built right,\nthe first time",
     "foundYear": "2003",
     "foundNote": "Since then: chilled water networks, building services and road works across the UAE.",
-    "c1v": "20+",
+    "c1v": "23+",
     "c1l": "Years in district cooling",
     "c2v": "9",
     "c2l": "Live contracts right now",
@@ -385,7 +385,7 @@
   "ServicesPage": {
     "eyebrow": "Services",
     "title": "District cooling first. Full MEP behind it.",
-    "subtitle": "Everything a chilled water network needs, from the right of way to the energy transfer station, and the building services that connect to it.",
+    "subtitle": "Chilled water networks under the road, MEP services inside the building, and the infrastructure works that connect them, built and handed over by one team.",
     "s1Title": "District Cooling & Chilled Water Networks",
     "s1Desc": "Pioneers of the chilled water flushing industry in the UAE, we design, install, and commission district cooling piping networks and chilled water systems — including temporary cooling plants for interim capacity during construction or upgrades. Our own flushing fleet runs pumps up to 1,600 m³/hr and HDPE welding equipment up to 450mm diameter, verified by ultrasonic flow testing on pipes up to 1,400mm.",
     "s2Title": "Power Distribution & Switchgear",
@@ -424,7 +424,7 @@
     "equip3": "Ultrasonic flow testing, up to this pipe size",
     "relatedHeadline": "Recent district cooling work",
     "allProjects": "All projects",
-    "heroBig": "district cooling|first, full MEP|behind it.",
+    "heroBig": "What we build,|from the road|to the roof.",
     "heroScroll": "Scroll",
     "netPlant": "Central plant",
     "netMains": "Chilled water main",
@@ -433,7 +433,10 @@
     "netStep1": "Chillers at the central plant cool the water for a whole district.",
     "netStep2": "We lay the insulated mains that carry it under the roads, joint by joint.",
     "netStep3": "At each plot, an energy transfer station hands the cooling over to the building.",
-    "netStep4": "The building stays cool, and the warmer water runs back to the plant to be chilled again."
+    "netStep4": "The building stays cool, and the warmer water runs back to the plant to be chilled again.",
+    "netOut": "Chilled water out",
+    "netBack": "Warmer water back",
+    "netScope": "Island Tower: plant to building"
   },
   "ContactPage": {
     "eyebrow": "Contact",
@@ -612,7 +615,10 @@
       "est": "Est. 2003",
       "place": "Dubai, UAE",
       "closeLeft": "From the plant",
-      "closeRight": "to the building"
+      "closeRight": "to the building",
+      "shot1": "District cooling networks",
+      "shot2": "MEP services",
+      "shot3": "Infrastructure works"
     },
     "intro": {
       "label": "Who we are",
@@ -632,7 +638,10 @@
       "s3Text": "RTA-approved digging, valve chambers, drainage and utility works."
     },
     "clients": {
-      "label": "Companies we work with and for"
+      "label": "Companies we work with and for",
+      "title": "Trusted by the developers and authorities building the UAE",
+      "text": "District cooling providers, master developers and the authorities who approve the work, many of them clients for over a decade.",
+      "more": "See the projects"
     },
     "approach": {
       "label": "How we work",
@@ -665,7 +674,7 @@
       "n3": "Live contracts",
       "v3": "9",
       "n4": "Years in district cooling",
-      "v4": "20+"
+      "v4": "23+"
     },
     "safety": {
       "title": "Certified on paper. Enforced on site.",
@@ -674,7 +683,7 @@
       "p2": "Clear plans, tested work and a clean handover your engineers can sign off with confidence.",
       "cta": "About the company",
       "tag": "Site safety briefing",
-      "st1v": "20+",
+      "st1v": "23+",
       "st1l": "Years in district cooling",
       "st2v": "9",
       "st2l": "Live contracts right now",

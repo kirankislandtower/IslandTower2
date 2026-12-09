@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { GUTTER, SERIF, EASE, Label, Pill, Rise } from './ui';
+import { GUTTER, EASE, Label, Pill, Rise, SERIF } from './ui';
 import GrowText from '@/components/page/GrowText';
 
 // What we deliver: an accordion of the four things we build, with the
@@ -42,7 +42,7 @@ export default function EvDeliver() {
                   type="button"
                   onClick={() => setOpen(i)}
                   aria-expanded={isOpen}
-                  className={`w-full text-start py-4 text-[16px] font-bold cursor-pointer transition-colors focus-ring ${isOpen ? 'text-[#1a1a17]' : 'text-[#1a1a17]/45 hover:text-[#1a1a17]/80'}`}
+                  className={`w-full text-start py-4 text-[16px] font-bold cursor-pointer transition-colors focus-ring ${isOpen ? 'text-[#1a1a17]' : 'text-[#1a1a17]/70 hover:text-[#1a1a17]'}`}
                 >
                   {t(`${it.k}Title`)}
                 </button>

@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { GUTTER, SERIF, Rise, ArrowCircle } from './ui';
+import { GUTTER, Rise, ArrowCircle, SERIF } from './ui';
 import GrowText from '@/components/page/GrowText';
 
 // What we do: the section pins and the service cards slide sideways as the

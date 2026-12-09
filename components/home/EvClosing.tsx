@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { GUTTER, SERIF, Label, Pill, Rise } from './ui';
+import { GUTTER, Label, Pill, Rise, SERIF } from './ui';
 import GrowText from '@/components/page/GrowText';
 
 // The close: one full-bleed site photograph carrying the last question and
