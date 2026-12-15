@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Island Tower 3D building prototype</title>
+<meta name="claude:search" content="A dark, scroll-driven 3D homepage prototype for an infrastructure and MEP contractor. As you scroll, a glowing wireframe building lights up its electrical, air conditioning and chilled water systems, then the camera pulls out to the roads, underground pipe network and cooling plant, and ends with a low fly-through along a road with car light trails. It resembles an award-style WebGL website hero with light lines and a reflective floor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04060a;--ink:#eef1f4;--mute:#aab3be;--red:#ff4040;--el:#ffc23d;--hv:#45dcff;--cs:#4b95ff;--cr:#ff5050;--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y}
+.shade{position:fixed;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,rgba(4,6,10,.88) 0%,rgba(4,6,10,.55) 30%,rgba(4,6,10,0) 52%)}
+.nogl .shade{background:radial-gradient(circle at 70% 40%,#102033,#04060a 70%)}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,56px);background:linear-gradient(180deg,rgba(4,6,10,.8),rgba(4,6,10,0))}
+header img{height:30px;width:auto;display:block}
+header nav{display:flex;gap:28px;font-size:14px;font-weight:500}
+header nav a{text-decoration:none;color:#d7dde4}
+header nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.4);color:#fff;background:transparent;cursor:pointer}
+.btn:hover{border-color:#fff}
+.btn.red{background:#e0262e;border-color:#e0262e}
+.btn.red:hover{background:#c41d24}
+.btn:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+main{position:relative;z-index:2}
+.s{min-height:135vh;padding:0 clamp(16px,5vw,72px);display:flex;align-items:flex-start}
+.panel{position:sticky;top:22vh;max-width:500px;padding:28px 0 48px}
+.hero .panel{top:20vh}
+h1,h2{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(40px,5.6vw,76px);line-height:1.02}
+h2{font-size:clamp(32px,3.8vw,52px);line-height:1.05}
+.panel p{color:#c7ced6;font-size:17px;margin:18px 0 0}
+.tag{display:flex;align-items:center;gap:10px;color:var(--mute)!important;font-size:14px!important;margin:0 0 16px!important;font-weight:500}
+.tag i{width:10px;height:10px;border-radius:50%;background:var(--c,#fff);box-shadow:0 0 12px var(--c,#fff);display:inline-block}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hint{position:absolute;left:clamp(16px,5vw,72px);bottom:28px;font-size:14px;color:var(--mute);margin:0}
+.hero{position:relative;min-height:120vh}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:#dfe4ea}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px;font-size:14px;color:#cfd5dc}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:18px;height:2px;background:var(--c);box-shadow:0 0 8px var(--c);display:inline-block}
+.chain{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
+.chain li{padding:12px 8px 0 0;font-size:14px;color:#dfe4ea;border-top:2px solid transparent;margin-top:-1px}
+.chain li:first-child{border-color:#e0262e}
+.chain b{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:26px}
+.nums b{display:block;font-family:'Inter Tight',sans-serif;font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.nums span{font-size:14px;color:var(--mute)}
+.proj{list-style:none;padding:0;margin:22px 0 0}
+.proj li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.proj li:last-child{border-bottom:1px solid var(--line)}
+.proj strong{font-weight:600;font-size:16px}
+.proj em{font-style:normal;color:var(--mute);font-size:14px;grid-column:1}
+.proj span{grid-row:1;grid-column:2;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:16px;white-space:nowrap}
+.rail{position:fixed;right:clamp(12px,2vw,28px);top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:6px}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:28px;text-decoration:none;font-size:13px;color:transparent}
+.rail a::after{content:'';width:8px;height:8px;border-radius:50%;border:1px solid rgba(255,255,255,.55)}
+.rail a:hover,.rail a.on{color:#dfe4ea}
+.rail a.on::after{background:#e0262e;border-color:#e0262e}
+.lbl{position:fixed;left:0;top:0;z-index:3;pointer-events:none;font-size:13px;font-weight:500;color:#e9eef3;white-space:nowrap;padding:4px 10px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(4,6,10,.7);opacity:0;will-change:transform}
+footer{position:relative;z-index:2;padding:40px clamp(16px,5vw,72px);border-top:1px solid var(--line);background:#04060a;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:var(--mute)}
+.note{font-size:13px!important;color:#8e98a4!important}
+@media(max-width:760px){
+ header nav{display:none}
+ .shade{background:linear-gradient(0deg,rgba(4,6,10,.92) 0%,rgba(4,6,10,.6) 45%,rgba(4,6,10,0) 70%)}
+ .s{min-height:125vh;align-items:flex-end}
+ .panel{top:auto;bottom:0;position:sticky;padding-bottom:36px}
+ .hero .panel{top:auto}
+ .rail{display:none}
+ .chain{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="shade"></div>
+<header>
+<a href="#top"><img alt="Island Tower Electromechanical Works" src="data:image/png;base64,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"></a>
+<nav aria-label="Main"><a href="#services">Services</a><a href="#road">Infrastructure</a><a href="#projects">Projects</a><a href="#quote">Contact</a></nav>
+<a class="btn red" href="#quote">Get a quote</a>
+</header>
+<main id="story">
+
+<section class="s hero" id="top" data-name="Home">
+<div class="panel">
+<p class="tag"><i style="--c:#e0262e"></i>Infrastructure and MEP contractor, Dubai</p>
+<h1>Underground infrastructure, built right since 2003</h1>
+<p>We build the chilled water networks, valve chambers and utility lines under UAE roads, and connect them into the plant rooms of the buildings they serve.</p>
+<div class="cta"><a class="btn red" href="#quote">Get a quote</a><a class="btn" href="#projects">View projects</a></div>
+</div>
+<p class="hint">Scroll to look inside the building</p>
+</section>
+
+<section class="s" id="intro" data-name="Who we are">
+<div class="panel">
+<p class="tag"><i style="--c:#9fb4c8"></i>Who we are</p>
+<h2>An infrastructure contractor first</h2>
+<p>Since 2003 we have dug, laid and commissioned the networks under UAE roads that cool whole communities, with one team accountable for every step.</p>
+<div class="chips"><span>Empower</span><span>Emicool</span><span>Emaar</span><span>RTA</span></div>
+</div>
+</section>
+
+<section class="s" id="services" data-name="Electrical">
+<div class="panel">
+<p class="tag"><i style="--c:var(--el)"></i>Inside the building</p>
+<h2>Electrical works</h2>
+<p>Power from the main switch room up the riser and out to every floor, installed by our own MEP teams and maintained after handover.</p>
+</div>
+</section>
+
+<section class="s" id="hvac" data-name="Air conditioning">
+<div class="panel">
+<p class="tag"><i style="--c:var(--hv)"></i>Inside the building</p>
+<h2>Air conditioning and mechanical works</h2>
+<p>Air handling on the roof, ducts down the shaft and onto each floor. Air conditioning, mechanical and electrical works, maintained after handover.</p>
+</div>
+</section>
+
+<section class="s" id="ets" data-name="Building connection">
+<div class="panel">
+<p class="tag"><i style="--c:var(--cs)"></i>Building connections (ETS)</p>
+<h2>Chilled water, into every floor</h2>
+<p>We install and upgrade energy transfer stations, and add branches to live networks without shutting them down.</p>
+<div class="legend"><span style="--c:var(--cs)"><i></i>Supply</span><span style="--c:var(--cr)"><i></i>Return</span></div>
+</div>
+</section>
+
+<section class="s" id="road" data-name="Under the road">
+<div class="panel">
+<p class="tag"><i style="--c:#e0262e"></i>Under the road</p>
+<h2>Infrastructure works</h2>
+<p>RTA-approved excavation, valve chambers, road crossings and utility works. We are approved to work under Dubai’s public roads.</p>
+</div>
+</section>
+
+<section class="s" id="network" data-name="Network">
+<div class="panel">
+<p class="tag"><i style="--c:var(--cs)"></i>District cooling</p>
+<h2>One team, from the plant to the building</h2>
+<ul class="chain"><li><b>Step 1</b>Plant</li><li><b>Step 2</b>Under the road</li><li><b>Step 3</b>Network</li><li><b>Step 4</b>Cleaning</li><li><b>Step 5</b>Connection</li></ul>
+<div class="nums">
+<div><b>1,200 mm</b><span>Largest mains we lay</span></div>
+<div><b>1,600 m³/hr</b><span>Flushing capacity</span></div>
+<div><b>23+</b><span>Years in district cooling</span></div>
+<div><b>9</b><span>Live contracts right now</span></div>
+</div>
+</div>
+</section>
+
+<section class="s" id="projects" data-name="Projects">
+<div class="panel">
+<p class="tag"><i style="--c:#ffffff"></i>Landmark projects</p>
+<h2>The networks behind UAE landmarks</h2>
+<ul class="proj">
+<li><strong>Jumeirah Village South District Cooling</strong><em>Empower</em><span>AED 45M</span></li>
+<li><strong>JVT District Cooling Phase 3</strong><em>Empower</em><span>AED 20M</span></li>
+<li><strong>Dubai Beachfront Chilled Water Network</strong><em>Emaar</em><span>AED 18.39M</span></li>
+<li><strong>Al Shindagha Corridor Chilled Water</strong><em>RTA</em><span>AED 4M</span></li>
+</ul>
+<div class="cta"><a class="btn" href="#projects">All projects</a></div>
+</div>
+</section>
+
+<section class="s" id="quote" data-name="Contact">
+<div class="panel">
+<p class="tag"><i style="--c:#e0262e"></i>Let’s work together</p>
+<h2>Planning a cooling network or building works?</h2>
+<p>Certified on paper, enforced on site: ISO 9001, 14001 and 45001, and every team member can stop work when safety standards are not met.</p>
+<div class="cta"><a class="btn red" href="#quote">Get a quote</a><a class="btn" href="#quote">Contact us</a></div>
+<p class="note">Flat 217, Damascus Street, Dubai, UAE</p>
+</div>
+</section>
+
+</main>
+<footer><span>Island Tower Electromechanical Works LLC</span><span>Prototype for review, Dec 2026. The building and network are illustrations, not a real project.</span></footer>
+<nav class="rail" aria-label="Sections" id="rail"></nav>
+<div id="labels"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const secs=[...document.querySelectorAll('main .s')];
+const rail=document.getElementById('rail');
+rail.innerHTML=secs.map(s=>`<a href="#${s.id}">${s.dataset.name}</a>`).join('');
+const links=[...rail.children];
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}},{rootMargin:'-45% 0px -45% 0px'});
+secs.forEach(s=>io.observe(s));
+
+const ok=window.THREE&&window.gsap&&window.ScrollTrigger;
+let gl=null;
+if(ok){try{const c=document.createElement('canvas');gl=c.getContext('webgl')||c.getContext('experimental-webgl')}catch(e){gl=null}}
+if(!ok||!gl){document.body.classList.add('nogl')}else{init()}
+
+function init(){
+const T=THREE;
+gsap.registerPlugin(ScrollTrigger);
+const mobile=matchMedia('(max-width: 760px)').matches;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lite=mobile||(navigator.hardwareConcurrency||8)<=4;
+const canvas=document.getElementById('gl');
+const renderer=new T.WebGLRenderer({canvas,antialias:!lite,powerPreference:'high-performance'});
+const pr=Math.min(window.devicePixelRatio||1,lite?1.25:1.75);
+renderer.setPixelRatio(pr);
+const scene=new T.Scene();
+scene.background=new T.Color(0x04060a);
+scene.fog=new T.FogExp2(0x04060a,0.0042);
+const camera=new T.PerspectiveCamera(40,1,0.5,1400);
+
+const world=new T.Group(), mirror=new T.Group(), under=new T.Group();
+mirror.scale.y=-1;
+scene.add(mirror,under,world);
+const layers={};
+
+function part(key,color,base,pts,cols,lo,mir){
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(pts,3));
+  if(cols)geo.setAttribute('color',new T.Float32BufferAttribute(cols,3));
+  const mk=()=>new T.LineBasicMaterial({color:cols?0xffffff:color,vertexColors:!!cols,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false});
+  const m=mk(), ln=new T.LineSegments(geo,m);
+  ln.renderOrder=lo?0:2; ln.frustumCulled=false;
+  (lo?under:world).add(ln);
+  const L={geo,m,base,count:pts.length/3,mm:null};
+  if(mir&&!lo){const mm=mk(),l2=new T.LineSegments(geo,mm);l2.renderOrder=0;l2.frustumCulled=false;mirror.add(l2);L.mm=mm}
+  (layers[key]=layers[key]||[]).push(L);
+  return L;
+}
+function layer(key,color,base,pts,opt={}){
+  const hi=[],lo=[],hc=[],lc=[];
+  for(let i=0;i<pts.length;i+=6){
+    const below=pts[i+1]<-0.01&&pts[i+4]<-0.01;
+    (below?lo:hi).push(...pts.slice(i,i+6));
+    if(opt.colors)(below?lc:hc).push(...opt.colors.slice(i,i+6));
+  }
+  let r=null;
+  if(lo.length)r=part(key,color,base,lo,opt.colors?lc:null,true,false);
+  if(hi.length)r=part(key,color,base,hi,opt.colors?hc:null,false,opt.mirror);
+  return r;
+}
+const seg=(P,a,b)=>P.push(a[0],a[1],a[2],b[0],b[1],b[2]);
+function box(P,x0,y0,z0,x1,y1,z1){
+  const c=[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]];
+  [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([a,b])=>seg(P,c[a],c[b]));
+}
+function rect(P,y,hx,hz,cx=0,cz=0){
+  seg(P,[cx-hx,y,cz-hz],[cx+hx,y,cz-hz]);seg(P,[cx+hx,y,cz-hz],[cx+hx,y,cz+hz]);
+  seg(P,[cx+hx,y,cz+hz],[cx-hx,y,cz+hz]);seg(P,[cx-hx,y,cz+hz],[cx-hx,y,cz-hz]);
+}
+function path(P,pts){for(let i=0;i<pts.length-1;i++)seg(P,pts[i],pts[i+1])}
+function circle(P,cx,y,cz,r,n=20){for(let i=0;i<n;i++){const a=i/n*Math.PI*2,b=(i+1)/n*Math.PI*2;seg(P,[cx+Math.cos(a)*r,y,cz+Math.sin(a)*r],[cx+Math.cos(b)*r,y,cz+Math.sin(b)*r])}}
+
+// ---- building
+const N=lite?11:15, FH=3.4, POD=3, TOP=N*FH;
+const fp=i=>i<POD?[18,13]:[12,8];
+const S1=[],F1=[];
+for(let i=0;i<N;i++){
+  const [hx,hz]=fp(i), y0=i*FH, y1=y0+FH;
+  const xs=i<POD?[-18,-6,6,18]:[-12,-4,4,12], zs=i<POD?[-13,0,13]:[-8,8];
+  if(i===0)rect(S1,0,hx,hz);
+  xs.forEach(x=>zs.forEach(z=>seg(S1,[x,y0,z],[x,y1,z])));
+  [[-3,-3],[3,-3],[3,3],[-3,3]].forEach(([x,z])=>seg(S1,[x,y0,z],[x,y1,z]));
+  rect(S1,y1,3,3);
+  if(i===POD-1){rect(S1,y1,18,13);rect(S1,y1,12,8)}else rect(S1,y1,hx,hz);
+  for(let x=-hx+2;x<hx;x+=2){seg(F1,[x,y0,-hz],[x,y1,-hz]);seg(F1,[x,y0,hz],[x,y1,hz])}
+  for(let z=-hz+2;z<hz;z+=2){seg(F1,[-hx,y0,z],[-hx,y1,z]);seg(F1,[hx,y0,z],[hx,y1,z])}
+}
+rect(S1,TOP+2.6,12,8);[[-12,-8],[12,-8],[12,8],[-12,8]].forEach(([x,z])=>seg(S1,[x,TOP,z],[x,TOP+2.6,z]));
+const lStruct=layer('struct',0xa9c1d6,0.55,S1,{mirror:true});
+const lFac=layer('struct',0x6d89a6,0.22,F1,{mirror:true});
+const B1=[];
+rect(B1,-5,18,13);
+[-18,-6,6,18].forEach(x=>[-13,0,13].forEach(z=>seg(B1,[x,-5,z],[x,0,z])));
+[[-3,-3],[3,-3],[3,3],[-3,3]].forEach(([x,z])=>seg(B1,[x,-5,z],[x,0,z]));
+layer('base',0x8aa4bd,0.45,B1);
+
+// ---- electrical
+const E=[];
+box(E,-15,-5,-11,-9,-2,-6);
+path(E,[[-9,-2.5,-8],[-2.5,-2.5,-8],[-2.5,-2.5,3.5]]);
+for(let i=-1;i<N;i++){
+  const y0=i<0?-5:i*FH, y1=i<0?0:(i+1)*FH, y=y0+(i<0?3.6:3.0);
+  seg(E,[-2.5,y0,3.5],[-2.5,y1,3.5]);seg(E,[-1.9,y0,3.5],[-1.9,y1,3.5]);
+  if(i<0)continue;
+  const [hx,hz]=fp(i), rx=hx-2.6, rz=hz-2.4;
+  seg(E,[-2.2,y,3.5],[-2.2,y,rz]);
+  rect(E,y,rx,rz);
+  for(let x=-rx+3;x<rx;x+=4){seg(E,[x,y,rz],[x,y,hz-0.6]);seg(E,[x,y,hz-0.6],[x,y-0.7,hz-0.6]);seg(E,[x,y,-rz],[x,y,-hz+0.6]);seg(E,[x,y,-hz+0.6],[x,y-0.7,-hz+0.6])}
+}
+layer('el',0xffc23d,0.95,E);
+
+// ---- hvac (top down)
+const H=[];
+box(H,-9,TOP,-6,-2,TOP+2.4,-1.5);box(H,2,TOP,-6,9,TOP+2.4,-1.5);
+path(H,[[-2,TOP+1.2,-3.7],[3.9,TOP+1.2,-3.7]]);
+for(let i=N-1;i>=0;i--){
+  const y0=i*FH, y1=y0+FH, yc=y0+2.9;
+  [[3.2,-4.4],[4.6,-4.4],[4.6,-3.4],[3.2,-3.4]].forEach(([x,z])=>seg(H,[x,y0,z],[x,y1,z]));
+  const [hx,hz]=fp(i), ex=hx-1.5;
+  for(const dz of [-4.9,-4.1])for(const dy of [0,0.45])seg(H,[-ex,yc+dy,dz],[ex,yc+dy,dz]);
+  for(let x=-ex;x<=ex;x+=3)rect(H,yc,0.01,0.4,x,-4.5);
+  for(let x=-ex+2;x<ex;x+=5){
+    seg(H,[x,yc,-4.9],[x,yc,-hz+1.2]);seg(H,[x,yc,-hz+1.2],[x,yc-0.5,-hz+1.2]);
+    seg(H,[x,yc,-4.1],[x,yc,hz-1.2]);seg(H,[x,yc,hz-1.2],[x,yc-0.5,hz-1.2]);
+  }
+}
+layer('hv',0x45dcff,0.9,H);
+
+// ---- chilled water: lateral from the road, ETS, risers, floors
+function chw(off,col){
+  const C=[];
+  path(C,[[10+off,-6.5,30],[10+off,-6.5,14],[10+off,-3.2,14],[10+off,-3.2,6]]);
+  if(off===0)box(C,2,-5,2,10,-1.5,8);
+  const rx=3.8+off*0.75;
+  path(C,[[10,-3.2+off,5],[rx,-3.2+off,5],[rx,-3.2+off,3.8]]);
+  seg(C,[rx,-3.2+off,3.8],[rx,0,3.8]);
+  for(let i=0;i<N;i++){
+    const y0=i*FH, y1=y0+FH, y=y0+2.4+off*0.5;
+    seg(C,[rx,y0,3.8],[rx,y1,3.8]);
+    const [hx,hz]=fp(i), ex=hx-2, zz=hz-2.2+off;
+    seg(C,[rx,y,3.8],[rx,y,zz]);seg(C,[-ex,y,zz],[ex,y,zz]);
+    for(let x=-ex+1;x<ex;x+=4){seg(C,[x,y,zz],[x,y,hz-0.8]);box(C,x-0.5,y-0.3,hz-0.9,x+0.5,y+0.1,hz-0.6)}
+  }
+  return C;
+}
+layer('ch',0x4b95ff,0.95,chw(0));
+layer('ch',0xff5050,0.85,chw(0.8));
+
+// ---- roads
+const R=[-75,-30,30,75], RL=170;
+const RD=[];
+R.forEach(z=>{for(const o of [-4.5,4.5])seg(RD,[-RL,0.02,z+o],[RL,0.02,z+o]);for(let x=-RL;x<RL;x+=8)seg(RD,[x,0.02,z],[x+3.5,0.02,z])});
+R.forEach(x=>{for(const o of [-4.5,4.5])seg(RD,[x+o,0.02,-RL],[x+o,0.02,RL]);for(let z=-RL;z<RL;z+=8)seg(RD,[x,0.02,z],[x,0.02,z+3.5])});
+layer('roads',0x6f8296,0.5,RD);
+
+// ---- underground network (draws outward from the plant)
+const PL=[-110,-112];
+function net(off){
+  const C=[], y=-6.5-off*0.6;
+  const main=[[PL[0]+off,y,PL[1]+10],[PL[0]+off,y,-75+off],[-30+off,y,-75+off],[-30+off,y,30+off],[60,y,30+off]];
+  path(C,main);
+  path(C,[[-30+off,y,-30+off],[75,y,-30+off]]);
+  path(C,[[30+off,y,30+off],[30+off,y,80]]);
+  path(C,[[-30+off,y,-75+off],[-30+off,y,-140]]);
+  return C;
+}
+layer('net',0x4b95ff,0.95,net(0));
+layer('net',0xff5050,0.85,net(0.9));
+const VC=[];
+[[-30,-75],[-30,-30],[-30,30],[30,30],[PL[0],-75]].forEach(([x,z])=>{box(VC,x-2.2,-9,z-2.2,x+3,-3,z+3);seg(VC,[x+0.4,-3,z+0.4],[x+0.4,0,z+0.4])});
+layer('vc',0xffffff,0.6,VC);
+
+// ---- plant
+const PP=[];
+box(PP,PL[0]-16,0,PL[1]-10,PL[0]+16,11,PL[1]+10);
+for(let x=PL[0]-12;x<=PL[0]+12;x+=8){circle(PP,x,11,PL[1]-4,2.6,lite?12:20);circle(PP,x,14,PL[1]-4,2.1,lite?12:20);for(let a=0;a<4;a++){const t=a*Math.PI/2;seg(PP,[x+Math.cos(t)*2.6,11,PL[1]-4+Math.sin(t)*2.6],[x+Math.cos(t)*2.1,14,PL[1]-4+Math.sin(t)*2.1])}}
+for(let x=PL[0]-14;x<PL[0]+16;x+=3)seg(PP,[x,0,PL[1]+10],[x,11,PL[1]+10]);
+layer('plant',0x9cc4ff,0.7,PP,{mirror:true});
+
+// ---- ground
+const gmat=new T.MeshBasicMaterial({color:0x04060a,transparent:true,opacity:.8,depthWrite:false});
+const ground=new T.Mesh(new T.PlaneGeometry(900,900),gmat);
+ground.rotation.x=-Math.PI/2;ground.renderOrder=1;scene.add(ground);
+
+// ---- cars with light trails
+const lanes=[];
+R.forEach(z=>{lanes.push({ax:'x',c:z+2.2,d:1},{ax:'x',c:z-2.2,d:-1})});
+R.forEach(x=>{lanes.push({ax:'z',c:x-2.2,d:1},{ax:'z',c:x+2.2,d:-1})});
+const NC=lite?48:140, cars=[];
+const cp=new Float32Array(NC*6), cc=new Float32Array(NC*6);
+for(let i=0;i<NC;i++){
+  const l=lanes[i%lanes.length], white=l.d>0;
+  cars.push({l,t:Math.random()*2*RL-RL,v:18+Math.random()*22,len:4+Math.random()*5});
+  const h=white?[1,.95,.85]:[1,.18,.16], tl=white?[.12,.14,.18]:[.25,.03,.03];
+  cc.set([...h,...tl],i*6);
+}
+const lCars=layer('cars',0xffffff,1,Array.from(cp),{colors:Array.from(cc),mirror:true});
+const carPos=lCars.geo.attributes.position;
+function moveCars(dt){
+  for(let i=0;i<NC;i++){
+    const c=cars[i], l=c.l;
+    c.t+=c.v*dt*l.d;
+    if(c.t>RL)c.t-=2*RL; if(c.t<-RL)c.t+=2*RL;
+    const a=c.t, b=c.t-c.len*l.d, k=i*6;
+    if(l.ax==='x'){carPos.array.set([a,.35,l.c,b,.35,l.c],k)}else{carPos.array.set([l.c,.35,a,l.c,.35,b],k)}
+  }
+  carPos.needsUpdate=true;
+}
+moveCars(0);
+
+// ---- labels
+const LB=[
+  ['District cooling plant',[PL[0],17,PL[1]],'plantL'],
+  ['Chilled water mains, up to 1,200 mm',[-30,-6.5,-50],'netL'],
+  ['Valve chamber',[-30,-3,30],'roadL'],
+  ['Road crossing',[30,-6,30],'roadL'],
+  ['Building connection (ETS)',[6,-1.5,5],'chL']
+];
+const lbWrap=document.getElementById('labels');
+lbWrap.innerHTML=LB.map(l=>`<div class="lbl">${l[0]}</div>`).join('');
+const lbEls=[...lbWrap.children];
+const v3=new T.Vector3();
+
+// ---- post-processing
+let composer=null;
+const useBloom=!(mobile&&(navigator.hardwareConcurrency||8)<=4)&&T.EffectComposer&&T.UnrealBloomPass;
+if(useBloom){
+  composer=new T.EffectComposer(renderer);
+  composer.setPixelRatio(lite?1:pr);
+  composer.addPass(new T.RenderPass(scene,camera));
+  composer.addPass(new T.UnrealBloomPass(new T.Vector2(512,512),lite?0.9:1.05,0.55,0.0));
+}
+
+// ---- scroll story
+const K=[
+ {c:[64,26,80],t:[0,24,0],st:1,base:0,el:0,elA:0,hv:0,hvA:0,ch:0,chA:0,roads:.45,cars:.55,refl:.9,gr:.82,net:0,netA:0,plant:0,vc:0,plantL:0,netL:0,roadL:0,chL:0},
+ {c:[-70,34,72],t:[0,22,0],st:1,roads:.55,cars:.8},
+ {c:[48,28,56],t:[0,24,0],st:.5,base:.5,el:1,elA:1,cars:.4},
+ {c:[-50,54,54],t:[0,30,0],elA:.22,hv:1,hvA:1},
+ {c:[34,5,42],t:[4,2,4],elA:.18,hvA:.18,ch:1,chA:1,base:1,gr:.42,refl:.25,chL:1},
+ {c:[95,80,125],t:[0,-4,0],st:.45,elA:.3,hvA:.3,chA:.6,roads:1,cars:.9,gr:.4,refl:0,net:.45,netA:1,vc:1,roadL:1,chL:0},
+ {c:[-10,165,165],t:[-45,-6,-30],net:1,plant:1,plantL:1,netL:1,roadL:0,st:.35,base:.3},
+ {c:[118,3,33.6],t:[0,20,0],st:1,base:0,elA:.75,hvA:.75,chA:.6,net:1,netA:.25,vc:.2,plant:1,plantL:0,netL:0,gr:.8,refl:.9,cars:1},
+ {c:[30,2.6,33.6],t:[-8,22,-2]}
+];
+const S={};
+Object.keys(K[0]).forEach(k=>{S[k]=Array.isArray(K[0][k])?[...K[0][k]]:K[0][k]});
+const flat=o=>{const r={};for(const k in o){if(Array.isArray(o[k])){r[k+'0']=o[k][0];r[k+'1']=o[k][1];r[k+'2']=o[k][2]}else r[k]=o[k]}return r};
+const F=flat(K[0]);
+const tl=gsap.timeline({defaults:{ease:'power2.inOut',duration:1},scrollTrigger:{trigger:'#story',start:'top top',end:'bottom bottom',scrub:lite?.6:1.1}});
+for(let i=1;i<K.length;i++)tl.to(F,flat(K[i]));
+const intro={v:reduce?1:0};
+if(!reduce)gsap.to(intro,{v:1,duration:3.2,ease:'power2.out',delay:.2});
+
+function vis(key,alpha,draw){
+  (layers[key]||[]).forEach(L=>{
+    L.m.opacity=L.base*alpha;
+    if(L.mm)L.mm.opacity=L.base*alpha*.28*F.refl;
+    const d=Math.max(0,Math.min(1,draw));
+    L.geo.setDrawRange(0,Math.floor(L.count*d/2)*2);
+    L.m.visible=alpha>0.003&&d>0; if(L.mm)L.mm.visible=L.m.visible&&F.refl>0.01;
+  });
+}
+
+let mx=0,my=0,px=0,py=0;
+if(!reduce&&!mobile)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
+
+let W=0,Hh=0;
+function size(){
+  W=innerWidth;Hh=innerHeight;
+  renderer.setSize(W,Hh,false);
+  if(composer)composer.setSize(W,Hh);
+  camera.aspect=W/Hh;
+  if(!mobile)camera.setViewOffset(W,Hh,-W*.17,0,W,Hh);else camera.setViewOffset(W,Hh,0,Hh*.2,W,Hh);
+  camera.updateProjectionMatrix();
+}
+size();addEventListener('resize',size);
+
+const tgt=new T.Vector3(), pos=new T.Vector3();
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  px+=(mx-px)*.04;py+=(my-py)*.04;
+  const k=camera.aspect<1?1.6:1;
+  tgt.set(F.t0,F.t1,F.t2);
+  pos.set(F.c0,F.c1,F.c2).sub(tgt).multiplyScalar(k).add(tgt);
+  pos.x+=px*5;pos.y+=-py*3;
+  camera.position.copy(pos);camera.lookAt(tgt);
+  const iv=intro.v;
+  vis('struct',F.st,iv);vis('base',F.base,1);
+  vis('el',F.elA,F.el);vis('hv',F.hvA,F.hv);vis('ch',F.chA,F.ch);
+  vis('roads',F.roads,Math.min(1,iv*1.4));vis('cars',F.cars*iv,1);
+  vis('net',F.netA,F.net);vis('vc',F.vc,1);vis('plant',F.plant,F.plant);
+  gmat.opacity=F.gr;
+  if(!reduce)moveCars(dt);
+  for(let i=0;i<LB.length;i++){
+    const a=F[LB[i][2]]||0, el=lbEls[i];
+    if(a<.02){el.style.opacity=0;continue}
+    v3.set(...LB[i][1]).project(camera);
+    if(v3.z>1){el.style.opacity=0;continue}
+    el.style.opacity=a;
+    el.style.transform=`translate(${(v3.x*.5+.5)*W}px,${(-v3.y*.5+.5)*Hh}px) translate(-50%,-140%)`;
+  }
+  composer?composer.render():renderer.render(scene,camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
