@@ -13,6 +13,8 @@ export interface Project {
   description: LocalizedText;
   image: string;
   gallery: string[];
+  /** core = the major network and infrastructure contracts; other = smaller works */
+  tier: 'core' | 'other';
   client?: string;
   consultant?: string;
   contractValue?: LocalizedText;
@@ -28,6 +30,7 @@ export interface LocalizedProject {
   description: string;
   image: string;
   gallery: string[];
+  tier: 'core' | 'other';
   client?: string;
   consultant?: string;
   contractValue?: string;
@@ -44,6 +47,7 @@ export function localizeProject(project: Project, locale: Locale): LocalizedProj
     description: project.description[locale],
     image: project.image,
     gallery: project.gallery,
+    tier: project.tier,
     client: project.client,
     consultant: project.consultant,
     contractValue: project.contractValue?.[locale],
@@ -68,9 +72,9 @@ export const projects: Project[] = [
     },
     image: '/images/site/underground-pipe-trench.jpg',
     gallery: [
-      '/images/projects/fabrication-piping-skid.jpg',
-      '/images/projects/chilled-water-pump-replacement.jpg',
+      '/images/site/rebar-formwork-crew.jpg',
     ],
+    tier: 'core',
     client: 'Empower',
     consultant: 'DAR Al-Handasah Consultants',
     contractValue: { en: 'AED 45 Million', ar: '45 مليون درهم إماراتي' },
@@ -92,10 +96,8 @@ export const projects: Project[] = [
       ar: 'إنشاء غرف الصمامات وتركيب أنابيب مياه مبردة بقطر 1200 مم للمرحلة الثالثة من شبكة التبريد المركزي لقرية جميرا المثلث.',
     },
     image: '/images/projects/jvt-tank-installation.jpg',
-    gallery: [
-      '/images/projects/chilled-water-pump-replacement.jpg',
-      '/images/projects/dragonmart-corridor-cabling.jpg',
-    ],
+    gallery: [],
+    tier: 'core',
     client: 'Empower',
     consultant: 'Jouzy Consultant Engineers',
     contractValue: { en: 'AED 20 Million', ar: '20 مليون درهم إماراتي' },
@@ -114,10 +116,8 @@ export const projects: Project[] = [
       ar: 'توريد وتمديد واختبار وتشغيل شبكة المياه المبردة لمشروع دبي بيتش فرونت التابع لإعمار.',
     },
     image: '/images/site/utility-tunnel-corridor.jpg',
-    gallery: [
-      '/images/projects/chilled-water-flushing-works.jpg',
-      '/images/projects/electrical-panel-works.jpg',
-    ],
+    gallery: [],
+    tier: 'core',
     client: 'Emaar',
     consultant: 'Allied Consultant Ltd',
     contractValue: { en: 'AED 18.39 Million', ar: '18.39 مليون درهم إماراتي' },
@@ -135,12 +135,13 @@ export const projects: Project[] = [
       en: 'Chilled water network installation spanning five major Dubai developments — Dubai International Academic City, Dubai Land Residence Complex, DIFC, Dubai Science Park, and Tecom-A.',
       ar: 'تركيب شبكة مياه مبردة تمتد عبر خمس مناطق تطوير رئيسية في دبي — مدينة دبي الأكاديمية الدولية، ومجمع دبي للاستثمار السكني، ومركز دبي المالي العالمي، وحديقة دبي للعلوم، وتيكوم-A.',
     },
-    image: '/images/projects/hse-safety-briefing-difc.jpg',
+    image: '/images/projects/difc-trial-pit-excavation.jpg',
     gallery: [
       '/images/projects/weld-inspection-tecom.jpg',
       '/images/projects/tecom-mechanical-room.jpg',
-      '/images/projects/difc-trial-pit-excavation.jpg',
+      '/images/projects/hse-safety-briefing-difc.jpg',
     ],
+    tier: 'core',
     client: 'Empower',
     consultant: 'Khatib & Alami',
     contractValue: { en: 'AED 15 Million', ar: '15 مليون درهم إماراتي' },
@@ -163,6 +164,7 @@ export const projects: Project[] = [
       '/images/projects/dragonmart-electrical-panel.jpg',
       '/images/projects/dragonmart-corridor-cabling.jpg',
     ],
+    tier: 'core',
     client: 'Empower',
     consultant: 'Empower',
     contractValue: { en: 'AED 14.6 Million', ar: '14.6 مليون درهم إماراتي' },
@@ -180,10 +182,9 @@ export const projects: Project[] = [
       en: 'Steam piping installation and commissioning, up to 900mm in diameter, for Cleveland Clinic Abu Dhabi.',
       ar: 'تركيب وتشغيل أنابيب البخار بأقطار تصل إلى 900 مم لمستشفى كليفلاند كلينك أبوظبي.',
     },
-    image: '/images/site/rooftop-cooling-equipment.jpg',
-    gallery: [
-      '/images/projects/weld-inspection-tecom.jpg',
-    ],
+    image: '/images/site/mep-corridor-interior.jpg',
+    gallery: [],
+    tier: 'core',
     client: 'Mubadala',
     consultant: 'AECOM / JACOBS',
     contractValue: { en: 'AED 5.2 Million', ar: '5.2 مليون درهم إماراتي' },
@@ -203,9 +204,10 @@ export const projects: Project[] = [
     },
     image: '/images/projects/rta-shindagha-valve-chamber.jpg',
     gallery: [
-      '/images/projects/shindagha-valve-chamber-formwork.jpg',
       '/images/projects/shindagha-pipe-trench-shoring.jpg',
+      '/images/projects/shindagha-valve-chamber-formwork.jpg',
     ],
+    tier: 'core',
     client: 'RTA',
     consultant: 'Parsons',
     contractValue: { en: 'AED 4 Million', ar: '4 ملايين درهم إماراتي' },
@@ -224,10 +226,8 @@ export const projects: Project[] = [
       ar: 'أعمال تركيب غرفة محطة الهواء النقي لمبنى المطار C3 في دبي.',
     },
     image: '/images/site/tunnel-piping-run.jpg',
-    gallery: [
-      '/images/site/mep-corridor-interior.jpg',
-      '/images/projects/difc-trial-pit-excavation.jpg',
-    ],
+    gallery: [],
+    tier: 'other',
     client: 'DAAC',
     consultant: 'DAR / ADPi',
     contractValue: { en: 'AED 800,000', ar: '800,000 درهم إماراتي' },
@@ -245,11 +245,9 @@ export const projects: Project[] = [
       en: 'ETS room installation and associated chilled water piping works for DAMAC\'s Vantage Tower.',
       ar: 'تركيب غرفة ETS وأعمال أنابيب المياه المبردة المرتبطة بها لبرج فانتاج التابع لداماك.',
     },
-    image: '/images/site/vantage-rooftop-piping.jpg',
-    gallery: [
-      '/images/site/rebar-formwork-crew.jpg',
-      '/images/projects/saadiyat-chiller-units.jpg',
-    ],
+    image: '/images/site/rooftop-piping-install.jpg',
+    gallery: [],
+    tier: 'other',
     client: 'DAMAC',
     consultant: 'Engineering Consortium',
     contractValue: { en: 'AED 150,000', ar: '150,000 درهم إماراتي' },
@@ -267,12 +265,13 @@ export const projects: Project[] = [
       en: 'Fabrication and installation of industrial process piping, including insulated pipe runs, valve assemblies, and pressure vessels, at the Green Field facility in Dubai.',
       ar: 'تصنيع وتركيب أنابيب العمليات الصناعية، بما يشمل خطوط الأنابيب المعزولة، ومجموعات الصمامات، وأوعية الضغط، في منشأة جرين فيلد بدبي.',
     },
-    image: '/images/projects/fabrication-piping-skid.jpg',
+    image: '/images/projects/green-field-plant-piping.jpg',
     gallery: [
       '/images/projects/green-field-piping-insulation.jpg',
       '/images/projects/green-field-storage-tank.jpg',
-      '/images/projects/green-field-plant-piping.jpg',
+      '/images/projects/fabrication-piping-skid.jpg',
     ],
+    tier: 'other',
     scope: {
       en: 'Fabrication, installation, and testing of industrial process piping systems — including insulated pipework, valve assemblies, and pressure vessels — for the Green Field facility.',
       ar: 'تصنيع وتركيب واختبار أنظمة أنابيب العمليات الصناعية — بما يشمل الأنابيب المعزولة، ومجموعات الصمامات، وأوعية الضغط — لمنشأة جرين فيلد.',
@@ -287,12 +286,13 @@ export const projects: Project[] = [
       en: 'Rooftop chilled water flushing works for a development on Saadiyat Island, Abu Dhabi.',
       ar: 'أعمال غسيل المياه المبردة على سطح مبنى ضمن مشروع تطوير في جزيرة السعديات، أبوظبي.',
     },
-    image: '/images/projects/chilled-water-flushing-works.jpg',
+    image: '/images/projects/saadiyat-flushing-equipment.jpg',
     gallery: [
-      '/images/projects/saadiyat-flushing-equipment.jpg',
       '/images/projects/saadiyat-pump-skid.jpg',
       '/images/projects/saadiyat-chiller-units.jpg',
+      '/images/projects/chilled-water-flushing-works.jpg',
     ],
+    tier: 'other',
     scope: {
       en: 'Chilled water flushing and treatment works for rooftop plant equipment at a Saadiyat Island development.',
       ar: 'أعمال غسيل ومعالجة المياه المبردة لمعدات المحطة على سطح المبنى في مشروع بجزيرة السعديات.',
@@ -308,11 +308,8 @@ export const projects: Project[] = [
       ar: 'استبدال مضخات المياه المبردة وأعمال الأنابيب المعزولة المرتبطة بها داخل غرفة محطة قائمة.',
     },
     image: '/images/projects/chilled-water-pump-replacement.jpg',
-    gallery: [
-      '/images/projects/pump-replacement-motor-install.jpg',
-      '/images/projects/pump-replacement-ductwork.jpg',
-      '/images/projects/pump-replacement-plant-room.jpg',
-    ],
+    gallery: [],
+    tier: 'other',
     scope: {
       en: 'Removal and replacement of chilled water pumps, motors, and associated insulated piping within an operational plant room, minimizing disruption to ongoing building operations.',
       ar: 'إزالة واستبدال مضخات المياه المبردة والمحركات وأعمال الأنابيب المعزولة المرتبطة بها داخل غرفة محطة تشغيلية، مع تقليل التأثير على عمليات المبنى الجارية.',
@@ -330,11 +327,9 @@ export const projects: Project[] = [
       en: 'Chilled water network installation delivered directly for Abu Dhabi Airport over a two-year contract.',
       ar: 'تركيب شبكة المياه المبردة بشكل مباشر لمطار أبوظبي على مدى عقد استمر عامين.',
     },
-    image: '/images/site/underground-pipe-trench.jpg',
-    gallery: [
-      '/images/site/mep-corridor-interior.jpg',
-      '/images/site/pump-filtration-room.jpg',
-    ],
+    image: '/images/site/excavation-team-trench.jpg',
+    gallery: [],
+    tier: 'core',
     client: 'Abu Dhabi Airport',
     scope: {
       en: 'Installation and commissioning of the chilled water network (CHWN) serving the airport building, from October 2010 to October 2012.',
@@ -354,10 +349,8 @@ export const projects: Project[] = [
       ar: 'أعمال تركيب شبكة المياه المبردة وتصنيع الأنابيب واللحام والتنظيف المنفذة للقصر الرئاسي في أبوظبي على مراحل تعاقدية متعددة.',
     },
     image: '/images/site/steel-structure-piping.jpg',
-    gallery: [
-      '/images/projects/electrical-panel-works.jpg',
-      '/images/site/excavation-team-trench.jpg',
-    ],
+    gallery: [],
+    tier: 'core',
     client: 'Presidential Palace',
     consultant: 'Drake & Scull International',
     scope: {
@@ -377,11 +370,9 @@ export const projects: Project[] = [
       en: "Chilled water piping system flushing for the Midfield Terminal Building, now Zayed International Airport, delivered as part of the main contractor's construction team.",
       ar: 'تنظيف شبكة أنابيب المياه المبردة لمبنى ميدفيلد الطرفي، المعروف حالياً بمطار زايد الدولي، ضمن فريق المقاول الرئيسي للمشروع.',
     },
-    image: '/images/site/scaffolding-piping-install.jpg',
-    gallery: [
-      '/images/site/rebar-formwork-crew.jpg',
-      '/images/projects/weld-inspection-tecom.jpg',
-    ],
+    image: '/images/site/rooftop-cooling-equipment.jpg',
+    gallery: [],
+    tier: 'core',
     client: 'TCA JV (Arabtec / CCC / TAV)',
     scope: {
       en: 'Flushing of the chilled water piping system for the Midfield Terminal Building general contract, approved for full compliance with project specifications.',

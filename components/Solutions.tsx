@@ -10,7 +10,7 @@ import { Link } from '@/i18n/navigation';
 // underneath, hung from a thin rule.
 const ITEMS = [
   { key: 'item1', photo: '/images/site/rooftop-piping-install.jpg' },
-  { key: 'item2', photo: '/images/site/fire-piping-plant-room.jpg' },
+  { key: 'item2', photo: '/images/site/mep-corridor-interior.jpg' },
   { key: 'item3', photo: '/images/projects/chilled-water-pump-replacement.jpg' },
   { key: 'item4', photo: '/images/projects/fabrication-piping-skid.jpg' },
   { key: 'item5', photo: '/images/projects/tecom-mechanical-room.jpg' },

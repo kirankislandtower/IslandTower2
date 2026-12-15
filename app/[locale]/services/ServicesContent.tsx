@@ -45,10 +45,10 @@ export default function ServicesContent() {
   const locale = useLocale() as Locale;
 
   const dc = [
+    { title: t('dc4Title'), desc: t('dc4Desc'), img: '/images/projects/shindagha-pipe-trench-shoring.jpg' },
     { title: t('s1Title'), desc: t('s1Desc'), img: '/images/projects/jvt-tank-installation.jpg' },
     { title: t('dc2Title'), desc: t('dc2Desc'), img: '/images/projects/saadiyat-flushing-equipment.jpg' },
     { title: t('dc3Title'), desc: t('dc3Desc'), img: '/images/projects/tecom-mechanical-room.jpg' },
-    { title: t('dc4Title'), desc: t('dc4Desc'), img: '/images/projects/shindagha-valve-chamber-formwork.jpg' },
     { title: t('dc5Title'), desc: t('dc5Desc'), img: '/images/site/rooftop-cooling-equipment.jpg' },
     { title: t('dc6Title'), desc: t('dc6Desc'), img: '/images/projects/weld-inspection-tecom.jpg' },
   ];

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
@@ -8,15 +8,15 @@ import { Link } from '@/i18n/navigation';
 import { ArrowCircle, Drift, EASE, GUTTER, Label, Rise, SERIF, SoftReveal } from '@/components/home/ui';
 import { BigQuote, PageShell, TitleHero } from '@/components/page/kit';
 import { projects as allProjects, localizeProject, type LocalizedProject, type Locale } from '@/lib/projects';
+import { sitePhotos, siteVideos } from '@/lib/media';
 
-// Projects as an editorial gallery: centred title with the clients' marks,
-// the largest contract shown wide, a quiet row of filters with counts, then
-// the work in asymmetric pairs (one wide picture, one tall one set lower,
-// swapping sides each row), each with its number, title, client and value
-// set cleanly under the picture. Pictures drift with the scroll; text fades
-// up softly as it arrives.
-const CATEGORY_KEYS = ['all', 'District Cooling', 'Flushing', 'MEP Engineering', 'Infrastructure'] as const;
-const MARKS = ['empower', 'emicool', 'emaar', 'rta', 'nakheel', 'dubai-municipality'];
+// Projects, in the order Sir asked for: our core projects (the largest
+// contract shown wide, then the rest in asymmetric pairs), our other
+// projects as a compact grid, a gallery of our own site photographs that
+// opens each one larger, and a videos section that appears once company
+// films are added to lib/media.ts. A row of anchors under the title jumps
+// between the four parts.
+const MARKS = ['empower', 'emicool', 'emaar', 'rta', 'dubai-municipality'];
 
 export default function ProjectsContent() {
   const t = useTranslations('ProjectsPage');
@@ -24,24 +24,23 @@ export default function ProjectsContent() {
   const d = useTranslations('ProjectDetail');
   const a = useTranslations('AboutPage');
   const locale = useLocale() as Locale;
-  const [cat, setCat] = useState<(typeof CATEGORY_KEYS)[number]>('all');
+  const [open, setOpen] = useState<number | null>(null);
 
   const all = useMemo(() => allProjects.map((x) => localizeProject(x, locale)), [locale]);
-  const count = (k: (typeof CATEGORY_KEYS)[number]) => (k === 'all' ? all.length : all.filter((x) => x.categoryKey === k).length);
-  const list = useMemo(() => all.filter((x) => cat === 'all' || x.categoryKey === cat), [all, cat]);
-  // The largest contract leads when everything is shown
-  const featured = cat === 'all' ? list[0] : undefined;
-  const rest = featured ? list.slice(1) : list;
+  const core = all.filter((x) => x.tier === 'core');
+  const other = all.filter((x) => x.tier === 'other');
+  // The largest contract leads the core projects
+  const featured = core[0];
+  const rest = core.slice(1);
   const rows: LocalizedProject[][] = [];
   for (let i = 0; i < rest.length; i += 2) rows.push(rest.slice(i, i + 2));
 
-  const label: Record<(typeof CATEGORY_KEYS)[number], string> = {
-    all: t('categoryAll'),
-    'District Cooling': t('categoryDistrictCooling'),
-    Flushing: t('categoryFlushing'),
-    'MEP Engineering': t('categoryMep'),
-    Infrastructure: t('categoryInfrastructure'),
-  };
+  const sections = [
+    { id: 'core', label: t('navCore'), count: core.length },
+    { id: 'other', label: t('navOther'), count: other.length },
+    { id: 'photos', label: t('navPhotos'), count: sitePhotos.length },
+    ...(siteVideos.length ? [{ id: 'videos', label: t('navVideos'), count: siteVideos.length }] : []),
+  ];
 
   return (
     <SoftReveal>
@@ -56,68 +55,213 @@ export default function ProjectsContent() {
           </ul>
         </TitleHero>
 
-        <section className={`${GUTTER} pb-28 md:pb-44`}>
-          {featured && <Featured x={featured} badge={t('featured')} valueLabel={d('contractValue')} cta={p('readCase')} />}
+        {/* Jump links to each part of the page */}
+        <nav aria-label={t('navLabel')} className={`${GUTTER} sticky top-[84px] md:top-[96px] z-20 pointer-events-none`}>
+          <ul className="pointer-events-auto mx-auto w-fit max-w-full flex gap-1 p-1 rounded-full bg-[#f4f3ea]/85 backdrop-blur-md border border-[#1a1a17]/10 overflow-x-auto no-scrollbar">
+            {sections.map((s) => (
+              <li key={s.id} className="shrink-0">
+                <a href={`#${s.id}`} className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-[13px] md:text-[14px] font-medium text-[#1a1a17]/70 hover:text-[#1a1a17] hover:bg-[#1a1a17]/[0.06] transition-colors focus-ring">
+                  {s.label}
+                  <sup className="text-[10px] tabular-nums text-[#1a1a17]/45">{String(s.count).padStart(2, '0')}</sup>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-          {/* Filters: plain words with their counts, the chosen one underlined */}
-          <Rise className={`${featured ? 'mt-20 md:mt-28' : ''} border-t border-[#1a1a17]/12 pt-6 flex gap-x-7 md:gap-x-10 gap-y-3 overflow-x-auto no-scrollbar`}>
-            {CATEGORY_KEYS.map((k) => {
-              const on = cat === k;
+        {/* Our core projects */}
+        <section id="core" className={`${GUTTER} scroll-mt-[150px] pt-14 md:pt-20 pb-24 md:pb-36`}>
+          <SectionHead label={t('coreLabel')} title={t('coreTitle')} text={t('coreText')} />
+          {featured && <Featured x={featured} badge={t('featured')} valueLabel={d('contractValue')} cta={p('readCase')} />}
+          <div className="mt-14 md:mt-20 flex flex-col gap-14 md:gap-20">
+            {rows.map((row, r) => {
+              const flip = r % 2 === 1;
               return (
-                <button
-                  key={k}
-                  type="button"
-                  onClick={() => setCat(k)}
-                  aria-pressed={on}
-                  className={`group shrink-0 relative pb-2 text-[15px] md:text-[17px] font-medium cursor-pointer focus-ring transition-colors ${on ? 'text-[#1a1a17]' : 'text-[#1a1a17]/45 hover:text-[#1a1a17]/80'}`}
-                >
-                  {label[k]}
-                  <sup className="ms-1 text-[11px] tabular-nums">{String(count(k)).padStart(2, '0')}</sup>
-                  <span className={`absolute inset-x-0 bottom-0 h-px bg-accent origin-left rtl:origin-right transition-transform duration-500 ${on ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-50'}`} />
-                </button>
+                <div key={row[0].slug} className="grid md:grid-cols-12 gap-x-6 lg:gap-x-10 gap-y-16 items-start">
+                  {row.map((x, i) => {
+                    const wide = flip ? i === 1 : i === 0;
+                    const n = 2 + r * 2 + i;
+                    return (
+                      <div key={x.slug} className={wide ? 'md:col-span-7' : `md:col-span-5 ${row.length > 1 ? 'md:mt-20' : ''}`}>
+                        <Rise>
+                          <Card x={x} n={n} tall={!wide} valueLabel={d('contractValue')} />
+                        </Rise>
+                      </div>
+                    );
+                  })}
+                </div>
               );
             })}
-          </Rise>
-
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={cat}
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.6, ease: EASE }}
-              className="mt-12 md:mt-16 flex flex-col gap-14 md:gap-20"
-            >
-              {rows.map((row, r) => {
-                const flip = r % 2 === 1;
-                return (
-                  <div key={row[0].slug} className="grid md:grid-cols-12 gap-x-6 lg:gap-x-10 gap-y-16 items-start">
-                    {row.map((x, i) => {
-                      const wide = flip ? i === 1 : i === 0;
-                      const n = (featured ? 2 : 1) + r * 2 + i;
-                      return (
-                        <div
-                          key={x.slug}
-                          className={wide ? 'md:col-span-7' : `md:col-span-5 ${row.length > 1 ? 'md:mt-20' : ''}`}
-                        >
-                          <Rise>
-                            <Card x={x} n={n} tall={!wide} valueLabel={d('contractValue')} />
-                          </Rise>
-                        </div>
-                      );
-                    })}
-                  </div>
-                );
-              })}
-            </motion.div>
-          </AnimatePresence>
-          {list.length === 0 && <p className="py-16 text-center text-[15px] font-medium text-[#1a1a17]/60">{t('noProjects')}</p>}
+          </div>
         </section>
+
+        {/* Our other projects */}
+        <section id="other" className="scroll-mt-[150px] bg-[#e9e8dd]">
+          <div className={`${GUTTER} py-20 md:py-28`}>
+            <SectionHead label={t('otherLabel')} title={t('otherTitle')} text={t('otherText')} />
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
+              {other.map((x, i) => (
+                <li key={x.slug}>
+                  <Rise delay={(i % 3) * 0.06}>
+                    <SmallCard x={x} />
+                  </Rise>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Photos from our own sites */}
+        <section id="photos" className={`${GUTTER} scroll-mt-[150px] py-24 md:py-36`}>
+          <SectionHead label={t('photosLabel')} title={t('photosTitle')} text={t('photosText')} />
+          <ul className="grid grid-cols-2 md:grid-cols-4 auto-rows-[150px] sm:auto-rows-[200px] lg:auto-rows-[240px] grid-flow-dense gap-3 md:gap-4">
+            {sitePhotos.map((ph, i) => (
+              <li
+                key={ph.src}
+                className={ph.shape === 'wide' ? 'col-span-2' : ph.shape === 'tall' ? 'row-span-2' : ''}
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpen(i)}
+                  aria-label={`${t('openPhoto')}: ${ph.caption[locale]}`}
+                  className="group relative block w-full h-full overflow-hidden rounded-[10px] md:rounded-[14px] bg-[#1a1a17]/10 cursor-zoom-in focus-ring"
+                >
+                  <Image src={ph.src} alt={ph.caption[locale]} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
+                  <span className="absolute inset-x-0 bottom-0 p-3 md:p-4 bg-gradient-to-t from-black/70 to-transparent text-start text-[12px] md:text-[13px] font-medium leading-snug text-[#f4f3ea] opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity">
+                    {ph.caption[locale]}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Videos, shown once company films are added */}
+        {siteVideos.length > 0 && (
+          <section id="videos" className={`${GUTTER} scroll-mt-[150px] pb-24 md:pb-36`}>
+            <SectionHead label={t('videosLabel')} title={t('videosTitle')} text={t('videosText')} />
+            <ul className="grid md:grid-cols-2 gap-6">
+              {siteVideos.map((v) => (
+                <li key={v.src}>
+                  <video controls preload="none" poster={v.poster} className="w-full aspect-video rounded-[12px] bg-[#1a1a17] object-cover">
+                    <source src={v.src} type="video/mp4" />
+                  </video>
+                  <p className="mt-3 text-[14px] font-medium text-[#1a1a17]/75">{v.title[locale]}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <div className="border-t border-[#1a1a17]/12 mx-[18px] md:mx-6 lg:mx-8" />
         <BigQuote label={p('fromChairman')} quote={a('chairmanMotto')} name={a('chairmanName')} role={`${a('chairmanTitle')} · ${a('chairmanOrg')}`} img="/images/team/sasikumar-chairman.png" />
+
+        <Lightbox
+          index={open}
+          onClose={() => setOpen(null)}
+          onStep={(dir) => setOpen((i) => (i === null ? i : (i + dir + sitePhotos.length) % sitePhotos.length))}
+          closeLabel={t('closePhoto')}
+          prevLabel={t('prevPhoto')}
+          nextLabel={t('nextPhoto')}
+          locale={locale}
+        />
       </PageShell>
     </SoftReveal>
+  );
+}
+
+// Dotted label, serif title and one line of text over each part
+function SectionHead({ label, title, text }: { label: string; title: string; text: string }) {
+  return (
+    <div className="mb-10 md:mb-14 grid md:grid-cols-12 gap-x-6 gap-y-5 items-end">
+      <div className="md:col-span-7">
+        <Rise><Label>{label}</Label></Rise>
+        <Rise delay={0.06}>
+          <h2 className={`${SERIF} mt-5 text-[32px] md:text-[46px] leading-[1.08] text-balance`}>{title}</h2>
+        </Rise>
+      </div>
+      <Rise delay={0.1} className="md:col-span-5">
+        <p className="text-[15px] md:text-[16px] leading-[1.55] font-medium text-[#1a1a17]/70 max-w-[46ch]">{text}</p>
+      </Rise>
+    </div>
+  );
+}
+
+// A smaller project: picture, category, title and client
+function SmallCard({ x }: { x: LocalizedProject }) {
+  return (
+    <Link href={`/projects/${x.slug}`} className="group block focus-ring rounded-[12px]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] md:rounded-[12px] bg-[#1a1a17]/10">
+        <Image src={x.image} alt={x.title} fill sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
+      </div>
+      <div className="mt-4 flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <span className="text-[11px] tracking-[0.08em] uppercase font-medium text-[#1a1a17]/55">{x.category}</span>
+          <h3 className="mt-1.5 text-[18px] md:text-[19px] leading-[1.3] font-medium tracking-[-0.01em]">{x.title}</h3>
+          {x.client && <p className="mt-1 text-[13px] font-medium text-[#1a1a17]/60">{x.client}</p>}
+        </div>
+        <ArrowCircle className="shrink-0 mt-1 bg-[#1a1a17] text-[#f4f3ea] transition-colors duration-300 group-hover:bg-accent" />
+      </div>
+    </Link>
+  );
+}
+
+// Full-screen view of one site photograph, with previous and next
+function Lightbox({
+  index, onClose, onStep, closeLabel, prevLabel, nextLabel, locale,
+}: { index: number | null; onClose: () => void; onStep: (dir: 1 | -1) => void; closeLabel: string; prevLabel: string; nextLabel: string; locale: Locale }) {
+  const shown = index !== null;
+  useEffect(() => {
+    if (!shown) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowRight') onStep(locale === 'ar' ? -1 : 1);
+      if (e.key === 'ArrowLeft') onStep(locale === 'ar' ? 1 : -1);
+    };
+    window.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [shown, onClose, onStep, locale]);
+  const ph = index !== null ? sitePhotos[index] : null;
+  const BTN = 'w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus-ring';
+  return (
+    <AnimatePresence>
+      {ph && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label={ph.caption[locale]}
+          className="fixed inset-0 z-[90] bg-[#0f0f0d]/95 flex flex-col"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3, ease: EASE }}
+          onClick={onClose}
+        >
+          <div className="flex justify-end p-4 md:p-6">
+            <button type="button" onClick={onClose} aria-label={closeLabel} className={BTN}>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+            </button>
+          </div>
+          <div className="relative flex-1 mx-4 md:mx-20" onClick={(e) => e.stopPropagation()}>
+            <Image key={ph.src} src={ph.src} alt={ph.caption[locale]} fill sizes="100vw" className="object-contain" />
+          </div>
+          <div className="flex items-center justify-between gap-4 p-4 md:p-6" onClick={(e) => e.stopPropagation()}>
+            <button type="button" onClick={() => onStep(-1)} aria-label={prevLabel} className={BTN}>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="rtl:rotate-180"><path d="M10 3L5 8l5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+            <p className="text-center text-[14px] font-medium text-white/85">{ph.caption[locale]}</p>
+            <button type="button" onClick={() => onStep(1)} aria-label={nextLabel} className={BTN}>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="rtl:rotate-180"><path d="M6 3l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 

@@ -41,26 +41,26 @@ export const industries: Industry[] = [
   {
     slug: 'infrastructure',
     title: { en: 'Infrastructure', ar: 'البنية التحتية' },
-    headline: { en: 'Chilled water networks under the UAE\'s roads', ar: 'شبكات المياه المبردة تحت طرق الإمارات' },
-    image: '/images/site/underground-pipe-trench.jpg',
+    headline: { en: 'The networks under the UAE\'s roads', ar: 'الشبكات تحت طرق الإمارات' },
+    image: '/images/projects/shindagha-pipe-trench-shoring.jpg',
     overview: {
-      en: 'From site-wide utilities to logistics hubs and transport-adjacent facilities, we deliver the underlying infrastructure that large-scale developments and government projects depend on — coordinated across multiple contractors and phased to keep neighboring operations running.',
-      ar: 'من المرافق على مستوى الموقع إلى المراكز اللوجستية والمنشآت المجاورة لقطاعات النقل، ننفذ البنية التحتية الأساسية التي تعتمد عليها المشاريع الكبرى والحكومية — بتنسيق عبر عدة مقاولين وعلى مراحل تضمن استمرار العمليات المجاورة دون انقطاع.',
+      en: 'Infrastructure is where our work starts. We excavate, shore and build valve chambers inside Dubai\'s right of way, lay and commission large diameter chilled water mains, and reinstate the road behind us, approved by the RTA and working alongside traffic, other utilities and live networks.',
+      ar: 'البنية التحتية هي نقطة انطلاق عملنا. نحفر وندعّم الخنادق ونبني غرف الصمامات ضمن حرم الطرق في دبي، ونمدّد خطوط المياه المبردة كبيرة القطر ونشغّلها، ثم نعيد تأهيل الطريق خلفنا، باعتماد هيئة الطرق والمواصلات وبالتنسيق مع حركة المرور والمرافق الأخرى والشبكات العاملة.',
     },
     capabilities: [
-      { en: 'Chilled water network infrastructure for the Al Shindagha Corridor, delivered for RTA', ar: 'بنية تحتية لشبكة المياه المبردة لممر الشندغة، منفذة لهيئة الطرق والمواصلات' },
-      { en: 'Site-wide power, water, and drainage networks', ar: 'شبكات الكهرباء والمياه والصرف على مستوى الموقع' },
-      { en: 'Utility coordination across multi-contractor sites', ar: 'تنسيق المرافق عبر المواقع متعددة المقاولين' },
-      { en: 'Earthworks, roads, and site development', ar: 'أعمال الحفر والطرق وتطوير المواقع' },
-      { en: 'Phased delivery around live operational constraints', ar: 'التسليم على مراحل وفق قيود التشغيل القائمة' },
+      { en: 'RTA-approved excavation, trench shoring and road reinstatement', ar: 'الحفر ودعم الخنادق وإعادة تأهيل الطرق باعتماد هيئة الطرق' },
+      { en: 'Valve chamber construction for district cooling networks', ar: 'إنشاء غرف الصمامات لشبكات التبريد المركزي' },
+      { en: 'Chilled water mains up to 1,400 mm in diameter', ar: 'خطوط مياه مبردة بأقطار تصل إلى 1400 مم' },
+      { en: 'Trial pits and utility detection before digging', ar: 'الحفر الاستكشافية وتحديد المرافق قبل الحفر' },
+      { en: 'Work around live networks, traffic and other utilities', ar: 'العمل بجوار الشبكات العاملة وحركة المرور والمرافق الأخرى' },
     ],
-    relatedProjectSlugs: ['al-shindagha-corridor-chilled-water'],
+    relatedProjectSlugs: ['al-shindagha-corridor-chilled-water', 'jumeirah-village-south-district-cooling', 'dubai-multi-district-chilled-water-network', 'dubai-beachfront-chilled-water-network'],
   },
   {
     slug: 'energy-power',
     title: { en: 'Energy & Power', ar: 'الطاقة والكهرباء' },
     headline: { en: 'Electromechanical works for power facilities', ar: 'أعمال كهروميكانيكية لمنشآت الطاقة' },
-    image: '/images/site/fire-piping-plant-room.jpg',
+    image: '/images/projects/dragonmart-electrical-panel.jpg',
     overview: {
       en: "We deliver electro-mechanical works for power generation and distribution facilities, from switchgear installation and high-voltage cabling through to commissioning — built to the safety and testing standards that energized infrastructure demands.",
       ar: 'ننفذ الأعمال الكهروميكانيكية لمنشآت توليد وتوزيع الطاقة، من تركيب لوحات التحكم والكابلات عالية الجهد وحتى التشغيل التجريبي — وفق معايير السلامة والاختبار التي تتطلبها البنية التحتية المكهربة.',
@@ -114,8 +114,8 @@ export const industries: Industry[] = [
     headline: { en: 'Chilled water networks for whole communities', ar: 'شبكات المياه المبردة لمجتمعات سكنية كاملة' },
     image: '/images/site/rebar-formwork-crew.jpg',
     overview: {
-      en: 'We handle the full mechanical, electrical, and plumbing scope for residential towers and communities, coordinating floor-by-floor through BIM so occupied floors can hand over while upper levels are still in fit-out.',
-      ar: 'نتولى النطاق الكامل للأعمال الميكانيكية والكهربائية والصحية للأبراج والمجمعات السكنية، بتنسيق طابق بطابق عبر نمذجة معلومات البناء (BIM) بما يتيح تسليم الطوابق المشغولة بينما لا تزال الطوابق العليا قيد التجهيز.',
+      en: 'We handle the full mechanical and electrical scope for residential towers and communities, coordinating floor-by-floor through BIM so occupied floors can hand over while upper levels are still in fit-out.',
+      ar: 'نتولى النطاق الكامل للأعمال الميكانيكية والكهربائية للأبراج والمجمعات السكنية، بتنسيق طابق بطابق عبر نمذجة معلومات البناء (BIM) بما يتيح تسليم الطوابق المشغولة بينما لا تزال الطوابق العليا قيد التجهيز.',
     },
     capabilities: [
       { en: 'MEP works delivered for Vantage Tower, DAMAC', ar: 'أعمال كهروميكانيكية منفذة لبرج فانتاج، داماك' },

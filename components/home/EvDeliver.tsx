@@ -10,10 +10,10 @@ import { GUTTER, EASE, Label, Pill, Rise, SERIF, Drift, useStackUnder } from './
 // photograph for the open one on the right, and a frosted card of our real
 // numbers laid over it.
 const ITEMS = [
-  { k: 'i1', img: '/images/home/pipe-in-trench.jpg' },
-  { k: 'i2', img: '/images/home/flushing-pumps.jpg' },
-  { k: 'i3', img: '/images/home/ets-valves.jpg' },
-  { k: 'i4', img: '/images/home/maintenance.jpg' },
+  { k: 'i1', img: '/images/site/underground-pipe-trench.jpg' },
+  { k: 'i2', img: '/images/projects/saadiyat-flushing-equipment.jpg' },
+  { k: 'i3', img: '/images/site/steel-structure-piping.jpg' },
+  { k: 'i4', img: '/images/projects/chilled-water-pump-replacement.jpg' },
 ] as const;
 
 export default function EvDeliver() {

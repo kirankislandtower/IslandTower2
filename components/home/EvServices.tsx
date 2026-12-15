@@ -11,9 +11,9 @@ import { GUTTER, Rise, ArrowCircle, SERIF } from './ui';
 // page is scrolled down, with a progress bar under them. The pin lasts
 // exactly as long as the row needs to travel, then releases.
 const CARDS = [
-  { k: 's1', href: '/services#district-cooling', img: '/images/home/networks-trench.jpg' },
-  { k: 's2', href: '/services#mep', img: '/images/home/mep-plant-room.jpg' },
-  { k: 's3', href: '/industries/infrastructure', img: '/images/home/roadworks.jpg' },
+  { k: 's1', href: '/industries/infrastructure', img: '/images/projects/shindagha-pipe-trench-shoring.jpg' },
+  { k: 's2', href: '/services#district-cooling', img: '/images/site/large-diameter-pipe-install.jpg' },
+  { k: 's3', href: '/services#mep', img: '/images/projects/tecom-mechanical-room.jpg' },
 ] as const;
 
 export default function EvServices() {

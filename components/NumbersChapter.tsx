@@ -24,7 +24,7 @@ const PHOTOS = [
   '/images/projects/tecom-mechanical-room.jpg',
   '/images/projects/chilled-water-pump-replacement.jpg',
   '/images/site/scaffolding-piping-install.jpg',
-  '/images/site/fire-piping-plant-room.jpg',
+  '/images/site/mep-corridor-interior.jpg',
   '/images/site/large-diameter-pipe-install.jpg',
   '/images/projects/shindagha-pipe-trench-shoring.jpg',
   '/images/projects/green-field-plant-piping.jpg',

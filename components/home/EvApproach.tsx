@@ -22,7 +22,7 @@ export default function EvApproach() {
       <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
         <div ref={ref} className="relative aspect-[5/6] lg:aspect-[5/5.2] overflow-hidden rounded-[10px] bg-[#e7e5da]">
           <motion.div className="absolute inset-[-7%_0]" style={{ y: imgY }}>
-            <Image src="/images/home/plant-room.jpg" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            <Image src="/images/projects/rta-shindagha-valve-chamber.jpg" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </motion.div>
           <span className="absolute bottom-4 start-4 px-2.5 py-1.5 rounded-[6px] bg-black/35 backdrop-blur-sm text-[10px] font-medium tracking-[0.08em] uppercase text-[#f4f3ea]">
             {t('tag')}

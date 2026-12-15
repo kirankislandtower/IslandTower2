@@ -33,12 +33,12 @@ const VALUE_IMG = [
 const FOUNDED_YEAR = 2003;
 
 const STRIP = [
-  { src: '/images/home/pipe-in-trench.jpg', key: 'strip1' },
-  { src: '/images/strip/rebar.jpg', key: 'strip2', wide: true },
-  { src: '/images/strip/crane-lift.jpg', key: 'strip3' },
-  { src: '/images/strip/valves.jpg', key: 'strip4', wide: true },
-  { src: '/images/home/networks-trench.jpg', key: 'strip5' },
-  { src: '/images/strip/inspection.jpg', key: 'strip6', wide: true },
+  { src: '/images/projects/difc-trial-pit-excavation.jpg', key: 'strip1' },
+  { src: '/images/site/rebar-formwork-crew.jpg', key: 'strip2', wide: true },
+  { src: '/images/projects/jvt-tank-installation.jpg', key: 'strip3' },
+  { src: '/images/projects/rta-shindagha-valve-chamber.jpg', key: 'strip4', wide: true },
+  { src: '/images/site/large-diameter-pipe-install.jpg', key: 'strip5' },
+  { src: '/images/projects/weld-inspection-tecom.jpg', key: 'strip6', wide: true },
 ] as const;
 
 export default function AboutContent() {
