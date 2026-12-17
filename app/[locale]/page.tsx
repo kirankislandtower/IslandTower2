@@ -4,7 +4,6 @@ import { useState } from 'react';
 import EraNav from '@/components/era/EraNav';
 import Opening from '@/components/era/Opening';
 import EraHero from '@/components/era/EraHero';
-import EraThrough from '@/components/era/EraThrough';
 import { EraEngineering, EraIntro } from '@/components/era/EraStory';
 import { EraProjects, EraSite } from '@/components/era/EraWork';
 import { EraClosing, EraEntry } from '@/components/era/EraClose';
@@ -14,6 +13,7 @@ import EvDeliver from '@/components/home/EvDeliver';
 import EvSafety from '@/components/home/EvSafety';
 import EvInsights from '@/components/home/EvInsights';
 import QuoteModal from '@/components/QuoteModal';
+import Stack from '@/components/era/Stack';
 
 export default function Home() {
   const [quoteOpen, setQuoteOpen] = useState(false);
@@ -24,21 +24,25 @@ export default function Home() {
       <Opening />
       <EraNav onQuote={openQuote} />
       <EraHero />
-      <EraThrough />
+      {/* A few moments where a section pins and the next slides over it */}
       <EraIntro />
       <EvClients />
       <EvApproach />
-      <EraEngineering />
-      {/* Limit the delivery panel's sticky scroll to its safety handoff. */}
-      <div className="relative bg-background">
-        <EvDeliver />
-        <EvSafety />
-      </div>
+      <Stack>
+        <EraEngineering />
+        {/* Limit the delivery panel's sticky scroll to its safety handoff. */}
+        <div className="relative bg-background">
+          <EvDeliver />
+          <EvSafety />
+        </div>
+      </Stack>
       <EraProjects />
       <EraSite />
       <EraEntry />
-      <EvInsights />
-      <EraClosing onQuote={openQuote} />
+      <Stack>
+        <EvInsights />
+        <EraClosing onQuote={openQuote} />
+      </Stack>
       <QuoteModal open={quoteOpen} onClose={() => setQuoteOpen(false)} />
     </main>
   );

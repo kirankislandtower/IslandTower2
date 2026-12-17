@@ -191,6 +191,10 @@ export default async function LocaleLayout({
       className={`${interTight.variable} ${serif.variable}`}
     >
       <head>
+        {/* Without JavaScript, scroll reveals never run: show their text */}
+        <noscript>
+          <style>{'[style*=opacity\\:0]{opacity:1!important;transform:none!important}'}</style>
+        </noscript>
         <script
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger

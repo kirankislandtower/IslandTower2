@@ -25,8 +25,18 @@ export default function EraHero() {
   // Once the sticky scene releases, the cream edge travels at page speed.
   // Offset the film and skyline separately inside the clipped viewport.
   const { scrollYProgress: exit } = useScroll({ target: track, offset: ['end end', 'end start'] });
-  const filmY = useTransform(exit, [0, 1], ['0%', '65%']);
-  const cityY = useTransform(exit, [0, 1], ['0%', '32%']);
+  // The background drifts a little slower than the headline as the next
+  // section rises; gentler on phones, off under reduced motion (below)
+  const depth = useRef(1);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const set = () => { depth.current = mq.matches ? 0.5 : 1; };
+    set();
+    mq.addEventListener('change', set);
+    return () => mq.removeEventListener('change', set);
+  }, []);
+  const filmY = useTransform(exit, (v) => `${v * 35 * depth.current}%`);
+  const cityY = useTransform(exit, (v) => `${v * 18 * depth.current}%`);
   const veil = useTransform(scrollYProgress, [0, 0.65, 1], [0.34, 0.52, 0.4]);
   const arabic = useLocale() === 'ar';
   const video = useRef<HTMLVideoElement>(null);
