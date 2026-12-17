@@ -1,25 +1,25 @@
 'use client';
 
+import { FRAME as GUTTER } from '@/components/era/kit';
+
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { ArrowCircle, GUTTER, Label, Rise, SERIF } from '@/components/home/ui';
-import { CARD, LetsTalk, PageShell, TitleHero } from '@/components/page/kit';
+import { Drift, ArrowCircle, Label, Rise, SERIF } from '@/components/home/ui';
+import { LetsTalk, PageShell, TitleHero } from '@/components/page/kit';
 
-// Contact, as the reference's: centred title, two small cards for the two
-// inboxes, the office beside a large photograph, then the form.
 const MAP = 'https://www.google.com/maps/search/?api=1&query=Island+Tower+Electromechanical+Works+Damascus+Street+Dubai';
 
 function Inbox({ label, value, href, text, icon }: { label: string; value: string; href: string; text: string; icon: React.ReactNode }) {
   return (
-    <a href={href} className={`group flex flex-col justify-between min-h-[200px] rounded-[10px] ${CARD} p-5 focus-ring`}>
+    <a href={href} className={`group flex flex-col justify-between border-t border-foreground/25 py-5 focus-ring`}>
       <div className="flex items-start justify-between gap-4">
         <div>
           <Label>{label}</Label>
-          <p className="mt-4 text-[18px] font-medium tracking-[-0.01em] group-hover:text-accent transition-colors break-all" dir="ltr">{value}</p>
+          <p className="mt-4 text-[18px] font-medium tracking-[-0.01em] group-hover:text-accent transition-colors [overflow-wrap:anywhere]" dir="ltr">{value}</p>
         </div>
-        <span className="shrink-0 w-9 h-9 rounded-[8px] bg-accent text-white flex items-center justify-center" aria-hidden="true">{icon}</span>
+        <span className="shrink-0 w-9 h-9 rounded-full border border-foreground/30 group-hover:bg-foreground group-hover:text-white transition-colors flex items-center justify-center" aria-hidden="true">{icon}</span>
       </div>
-      <p className="mt-8 text-[13px] leading-[1.5] font-medium text-[#1a1a17]/65 max-w-[30ch]">{text}</p>
+      <p className="mt-8 text-[13px] leading-[1.5] font-medium text-foreground/65 max-w-[30ch]">{text}</p>
     </a>
   );
 }
@@ -30,10 +30,10 @@ export default function ContactContent() {
 
   return (
     <PageShell>
-      <TitleHero label={t('eyebrow')} title={t('title')} sub={t('subtitle')} />
+      <TitleHero image="/images/values/innovation.jpg" label={t('eyebrow')} title={t('title')} sub={t('subtitle')} />
 
       <section className={`${GUTTER} pb-28 md:pb-44`}>
-        <Rise className="grid sm:grid-cols-3 gap-3 max-w-[960px] mx-auto">
+        <Rise className="grid lg:grid-cols-3 gap-6">
           <Inbox
             label={p('generalLabel')} value="info@islandtoweruae.ae" href="mailto:info@islandtoweruae.ae" text={p('generalText')}
             icon={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>}
@@ -53,20 +53,22 @@ export default function ContactContent() {
       <section className={`${GUTTER} pb-28 md:pb-44`}>
         <div className="grid lg:grid-cols-[0.75fr_1.25fr] gap-3 min-h-[520px]">
           <Rise className="h-full">
-            <div className="relative h-full min-h-[420px] rounded-[10px] overflow-hidden bg-[#1a1a17]">
-              <Image src="/images/site/rebar-formwork-crew.jpg" alt="" fill sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover opacity-30" />
-              <div className="relative h-full flex flex-col justify-between p-6 text-[#f4f3ea]">
+            <div className="relative h-full min-h-[420px] rounded-[10px] overflow-hidden bg-foreground">
+              <Drift amount={6}>
+                <Image src="/images/site/rebar-formwork-crew.jpg" alt="" fill sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover opacity-30" />
+              </Drift>
+              <div className="relative h-full flex flex-col justify-between p-6 text-card">
                 <div>
                   <Label light>{p('hqLabel')}</Label>
                   <h2 className={`${SERIF} mt-6 text-[26px] md:text-[30px] leading-[1.2] max-w-[18ch]`}>{p('hqTitle')}</h2>
                 </div>
                 <div className="flex flex-col gap-6">
                   <div>
-                    <p className="text-[11px] tracking-[0.08em] uppercase font-medium text-[#f4f3ea]/60">{t('headOffice')} · {t('dubaiCity')}</p>
+                    <p className="text-[11px] tracking-[0.08em] uppercase font-medium text-card/60">{t('headOffice')} · {t('dubaiCity')}</p>
                     <p className="mt-2 text-[18px] leading-[1.35] font-medium max-w-[26ch]">{t('dubaiLine')}</p>
                   </div>
                   <div>
-                    <p className="text-[11px] tracking-[0.08em] uppercase font-medium text-[#f4f3ea]/60">{t('regionalOffice')}</p>
+                    <p className="text-[11px] tracking-[0.08em] uppercase font-medium text-card/60">{t('regionalOffice')}</p>
                     <p className="mt-2 text-[16px] font-medium">{t('riyadhLine')}</p>
                   </div>
                   <a href={MAP} target="_blank" rel="noopener noreferrer" className="group inline-flex w-fit items-center gap-2 text-[13px] font-medium focus-ring">
@@ -78,7 +80,9 @@ export default function ContactContent() {
           </Rise>
           <Rise delay={0.06} className="h-full">
             <div className="relative h-full min-h-[320px] rounded-[10px] overflow-hidden">
-              <Image src="/images/site/utility-tunnel-corridor.jpg" alt="" fill sizes="(min-width: 1024px) 62vw, 100vw" className="object-cover" />
+              <Drift amount={12}>
+                <Image src="/images/site/utility-tunnel-corridor.jpg" alt="" fill sizes="(min-width: 1024px) 62vw, 100vw" className="object-cover" />
+              </Drift>
             </div>
           </Rise>
         </div>

@@ -2,7 +2,8 @@
 
 import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
+import { useReducedMotion } from '../lx/kit';
 import { EASE, Label, SERIF } from '@/components/home/ui';
 
 export type Step = { title: string; desc: string; img: string };
@@ -30,7 +31,7 @@ export default function ValuesStepper({ label, title, steps }: { label: string; 
           {steps.map((s) => (
             <li key={s.title}>
               <h3 className="text-[16px] font-semibold">{s.title}</h3>
-              <p className="mt-1 text-[15px] leading-[1.55] font-medium text-[#1a1a17]/70">{s.desc}</p>
+              <p className="mt-1 text-[15px] leading-[1.55] font-medium text-foreground/70">{s.desc}</p>
             </li>
           ))}
         </ul>
@@ -49,8 +50,8 @@ export default function ValuesStepper({ label, title, steps }: { label: string; 
             {steps.map((s, i) => {
               const on = i === active;
               return (
-                <li key={s.title} className="border-t border-[#1a1a17]/12 last:border-b">
-                  <div className={`flex items-baseline gap-4 py-2.5 md:py-3.5 transition-colors duration-500 ${on ? 'text-[#1a1a17]' : 'text-[#1a1a17]/30'}`}>
+                <li key={s.title} className="border-t border-foreground/[0.12] last:border-b">
+                  <div className={`flex items-baseline gap-4 py-2.5 md:py-3.5 transition-colors duration-500 ${on ? 'text-foreground' : 'text-foreground/30'}`}>
                     <span className="w-6 shrink-0 text-[12px] font-medium tabular-nums" dir="ltr">{String(i + 1).padStart(2, '0')}</span>
                     <h3 className="text-[18px] md:text-[22px] font-medium tracking-[-0.01em]">{s.title}</h3>
                   </div>
@@ -62,7 +63,7 @@ export default function ValuesStepper({ label, title, steps }: { label: string; 
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.45, ease: EASE }}
-                        className="overflow-hidden ps-10 text-[14px] md:text-[15px] leading-[1.55] font-medium text-[#1a1a17]/70 max-w-[48ch]"
+                        className="overflow-hidden ps-10 text-[14px] md:text-[15px] leading-[1.55] font-medium text-foreground/70 max-w-[48ch]"
                       >
                         <span className="block pb-3 md:pb-4">{s.desc}</span>
                       </motion.p>
@@ -75,7 +76,7 @@ export default function ValuesStepper({ label, title, steps }: { label: string; 
         </div>
 
         {/* The photograph for the current value */}
-        <div className="relative order-1 lg:order-2 min-h-[22svh] lg:min-h-0 overflow-hidden rounded-[10px] bg-[#1a1a17]/10">
+        <div className="relative order-1 lg:order-2 min-h-[22svh] lg:min-h-0 overflow-hidden rounded-[10px] bg-foreground/10">
           {steps.map((s, i) => (
             <motion.div
               key={s.img}

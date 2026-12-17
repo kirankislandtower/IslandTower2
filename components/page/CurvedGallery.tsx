@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { useReducedMotion } from '../lx/kit';
 import { Link } from '@/i18n/navigation';
 import { EASE, SERIF } from '@/components/home/ui';
 
@@ -98,7 +99,7 @@ export default function CurvedGallery({ items, labels }: { items: GalleryItem[];
   }
 
   return (
-    <section ref={trackRef} className="relative bg-[#f4f3ea]" style={{ height: `${(n - 1) * 26 + 100}svh` }}>
+    <section ref={trackRef} className="relative bg-card" style={{ height: `${(n - 1) * 26 + 100}svh` }}>
       <div
         className="sticky top-0 h-[100svh] min-h-[620px] overflow-hidden select-none cursor-grab active:cursor-grabbing touch-pan-y"
         onPointerDown={onDown}
@@ -107,7 +108,7 @@ export default function CurvedGallery({ items, labels }: { items: GalleryItem[];
         onPointerCancel={onUp}
       >
         {/* The floor of the room */}
-        <div className="absolute left-1/2 -translate-x-1/2 top-[60%] w-[180vw] h-[90vh] rounded-[50%] bg-[#e7e5da]" aria-hidden="true" />
+        <div className="absolute left-1/2 -translate-x-1/2 top-[60%] w-[180vw] h-[90vh] rounded-[50%] bg-muted" aria-hidden="true" />
 
         {/* The curved wall */}
         <div className="absolute inset-0" style={{ perspective: `${s.persp}px`, perspectiveOrigin: '50% 43%' }}>
@@ -125,7 +126,7 @@ export default function CurvedGallery({ items, labels }: { items: GalleryItem[];
 
         {/* What we are walking past, bottom centre */}
         <div className="absolute inset-x-0 bottom-[84px] md:bottom-10 flex flex-col items-center text-center px-6 pointer-events-none">
-          <span className="text-[11px] font-medium tracking-[0.12em] uppercase text-[#1a1a17]/55">{labels.past}</span>
+          <span className="text-[11px] font-medium tracking-[0.12em] uppercase text-foreground/55">{labels.past}</span>
           <motion.span
             key={current.title}
             initial={{ opacity: 0, y: 8 }}
@@ -135,7 +136,7 @@ export default function CurvedGallery({ items, labels }: { items: GalleryItem[];
           >
             {current.title}
           </motion.span>
-          <Link href={current.href} className="pointer-events-auto mt-3 text-[12px] font-medium tracking-[0.1em] uppercase border-b border-[#1a1a17]/40 pb-0.5 hover:text-accent hover:border-accent transition-colors focus-ring">
+          <Link href={current.href} className="pointer-events-auto mt-3 text-[12px] font-medium tracking-[0.1em] uppercase border-b border-foreground/40 pb-0.5 hover:text-accent hover:border-accent transition-colors focus-ring">
             {labels.view} →
           </Link>
         </div>
@@ -144,14 +145,14 @@ export default function CurvedGallery({ items, labels }: { items: GalleryItem[];
             is fixed to the bottom right, in Arabic too */}
         <div className="absolute bottom-6 md:bottom-10 left-[18px] md:left-8 flex flex-col items-start gap-3">
           <div className="flex gap-2">
-            <button type="button" onClick={() => goTo(active - 1)} aria-label={labels.prev} className="w-10 h-10 rounded-full border border-[#1a1a17]/20 flex items-center justify-center hover:bg-[#1a1a17] hover:text-[#f4f3ea] transition-colors cursor-pointer focus-ring">
+            <button type="button" onClick={() => goTo(active - 1)} aria-label={labels.prev} className="w-10 h-10 rounded-full border border-foreground/20 flex items-center justify-center hover:bg-foreground hover:text-card transition-colors cursor-pointer focus-ring">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="rtl:-scale-x-100" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
             </button>
-            <button type="button" onClick={() => goTo(active + 1)} aria-label={labels.next} className="w-10 h-10 rounded-full border border-[#1a1a17]/20 flex items-center justify-center hover:bg-[#1a1a17] hover:text-[#f4f3ea] transition-colors cursor-pointer focus-ring">
+            <button type="button" onClick={() => goTo(active + 1)} aria-label={labels.next} className="w-10 h-10 rounded-full border border-foreground/20 flex items-center justify-center hover:bg-foreground hover:text-card transition-colors cursor-pointer focus-ring">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="rtl:-scale-x-100" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
             </button>
           </div>
-          <span className="hidden md:block text-[11px] font-medium tracking-[0.1em] uppercase text-[#1a1a17]/50">{labels.hint}</span>
+          <span className="hidden md:block text-[11px] font-medium tracking-[0.1em] uppercase text-foreground/50">{labels.hint}</span>
         </div>
       </div>
     </section>
@@ -183,8 +184,8 @@ function Panel({
           <Image src={item.img} alt={item.title} fill sizes={`${s.w}px`} className="object-cover pointer-events-none" draggable={false} />
         </div>
       </div>
-      <figcaption className="mt-3 text-[11px] md:text-[12px] leading-[1.35] text-[#1a1a17]/70">
-        <span className="block font-medium text-[#1a1a17]">{item.title}</span>
+      <figcaption className="mt-3 text-[11px] md:text-[12px] leading-[1.35] text-foreground/70">
+        <span className="block font-medium text-foreground">{item.title}</span>
         {item.meta}
       </figcaption>
     </motion.figure>

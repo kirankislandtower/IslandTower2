@@ -1,48 +1,50 @@
 'use client';
 
+import GrowText from '@/components/page/GrowText';
+
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { useInView, useReducedMotion } from 'framer-motion';
+import { useInView } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { GUTTER, SERIF, Label, Pill, Rise, Drift } from './ui';
+import { SERIF, Label, Pill, Rise, Drift } from './ui';
+import { FRAME, useReducedMotion } from '../era/kit';
 
-// Quality and safety on the dark ground: the statement on the left, how we
-// work on the right, then a photograph of our crew beside the four figures.
 export default function EvSafety() {
   const t = useTranslations('Home2.safety');
 
   return (
-    <section data-section="safety" data-reveal="off" className={`relative z-10 rounded-t-[24px] md:rounded-t-[40px] shadow-[0_-30px_60px_-30px_rgba(0,0,0,0.35)] bg-[#1d1d1a] text-[#f4f3ea] ${GUTTER} py-28 md:py-48`}>
-      <div className="grid lg:grid-cols-2 gap-x-14 gap-y-10">
-        <Rise><h2 className={`${SERIF} text-[34px] md:text-[48px] leading-[1.12] max-w-[14ch]`}>{t('title')}</h2></Rise>
-        <div className="lg:pt-24">
-          <Rise><Label light>{t('label')}</Label></Rise>
-          <Rise delay={0.08}>
-            <p className="mt-6 text-[15px] md:text-[16px] leading-[1.6] font-medium text-[#f4f3ea]/90 max-w-[46ch]">{t('p1')}</p>
-            <p className="mt-5 text-[15px] md:text-[16px] leading-[1.6] font-medium text-[#f4f3ea]/90 max-w-[46ch]">{t('p2')}</p>
-            <div className="mt-7"><Pill href="/about" variant="accent">{t('cta')}</Pill></div>
+    <section data-section="safety" data-reveal="off" aria-labelledby="safety-title"
+      className={`relative z-10 rounded-t-[24px] md:rounded-t-[40px] shadow-[0_-24px_56px_-36px_rgba(58,49,35,.24)] bg-muted text-foreground ${FRAME} py-16 lg:py-24`}>
+      <div className="grid lg:grid-cols-[1fr_1.08fr] items-center gap-10 lg:gap-[6vw]">
+        <div>
+          <Rise><Label>{t('label')}</Label></Rise>
+          <h2 id="safety-title" className={`${SERIF} mt-6 text-[clamp(39px,4.65vw,82px)] leading-[1.04] rtl:leading-[1.3] text-balance max-w-[16ch]`}><GrowText text={t('title')} /></h2>
+          <Rise delay={0.1}>
+            <div className="mt-6 space-y-4 max-w-[49ch] text-[16px] lg:text-[17px] leading-[1.6] text-muted-foreground">
+              <p>{t('p1')}</p>
+              <p>{t('p2')}</p>
+            </div>
+            <div className="mt-7 [&>a]:min-h-11 [&>a]:px-5"><Pill href="/about">{t('cta')}</Pill></div>
           </Rise>
         </div>
+        <Rise className="relative aspect-[5/4] overflow-hidden rounded-tr-[32%] rtl:rounded-tr-none rtl:rounded-tl-[32%] bg-muted">
+          <Drift amount={3}>
+            <Image src="/images/home/site-walk-crew.jpg" alt={t('tag')} fill sizes="(min-width: 1024px) 44vw, 90vw" className="object-cover" />
+          </Drift>
+          <span className="absolute bottom-4 start-4 px-3 py-2 rounded-full bg-background/95 text-xs font-medium">{t('tag')}</span>
+        </Rise>
       </div>
 
-      <div className="mt-16 md:mt-24 grid lg:grid-cols-2 gap-10 lg:gap-14 items-end">
-        <Rise className="relative aspect-[5/4] overflow-hidden rounded-[10px] bg-black/30">
-          <Drift><Image src="/images/projects/hse-safety-briefing-difc.jpg" alt={t('tag')} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" /></Drift>
-          <span className="absolute bottom-4 start-4 px-2.5 py-1.5 rounded-[6px] bg-black/40 backdrop-blur-sm text-[10px] font-medium tracking-[0.08em] uppercase text-[#f4f3ea]">
-            {t('tag')}
-          </span>
-        </Rise>
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-12">
-          {(['1', '2', '3', '4'] as const).map((n, i) => (
-            <li key={n} className="border-s border-accent/70 ps-5">
-              <Rise delay={i * 0.08}>
-                <CountUp value={t(`st${n}v`)} className={`${SERIF} block text-[40px] md:text-[48px] leading-none`} />
-                <span className="mt-4 block text-[15px] md:text-[16px] font-medium text-[#f4f3ea]/80 max-w-[18ch]">{t(`st${n}l`)}</span>
-              </Rise>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul className="mt-12 lg:mt-16 border-t border-foreground/20 pt-9 grid grid-cols-2 lg:grid-cols-4 gap-y-9">
+        {(['1', '2', '3', '4'] as const).map((n, i) => (
+          <li key={n} className="pe-3 even:border-s even:ps-5 lg:[&:not(:first-child)]:border-s lg:[&:not(:first-child)]:ps-[3vw] border-foreground/20">
+            <Rise delay={i * 0.06}>
+              <CountUp value={t(`st${n}v`)} className={`${SERIF} block text-[clamp(38px,5.35vw,92px)] leading-none rtl:text-right`} />
+              <span className="mt-2 block text-[14px] md:text-[16px] leading-snug text-muted-foreground max-w-[21ch]">{t(`st${n}l`)}</span>
+            </Rise>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

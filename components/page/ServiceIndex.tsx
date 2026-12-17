@@ -1,8 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import { Drift } from '@/components/home/ui';
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useReducedMotion } from '../lx/kit';
 import { LIGHT } from '@/components/page/GrowText';
 
 export type ServiceItem = { title: string; desc: string; img: string };
@@ -22,8 +24,8 @@ export default function ServiceIndex({ items }: { items: ServiceItem[] }) {
     <div className="grid lg:grid-cols-12 gap-8 lg:gap-14">
       {/* The frame, beside the list on wide screens */}
       <div className="hidden lg:block lg:col-span-5">
-        <div className="sticky top-28 aspect-[44/52] max-h-[70svh] rounded-[16px] bg-[#1a1a17]/[0.06] p-[13px]">
-          <div className="relative w-full h-full overflow-hidden rounded-[4px] bg-[#1a1a17]/10">
+        <div className="sticky top-28 aspect-[44/52] max-h-[70svh] rounded-[16px] bg-foreground/[0.06] p-[13px]">
+          <div className="relative w-full h-full overflow-hidden rounded-[4px] bg-foreground/10">
             {items.map((s, i) => (
               <motion.div
                 key={s.img}
@@ -41,27 +43,29 @@ export default function ServiceIndex({ items }: { items: ServiceItem[] }) {
       </div>
 
       {/* The list */}
-      <ol className="lg:col-span-7 border-b border-[#1a1a17]/15">
+      <ol className="lg:col-span-7 border-b border-foreground/15">
         {items.map((s, i) => {
           const active = i === on;
           return (
             <li
               key={s.title}
               onMouseEnter={() => setOn(i)}
-              className="group relative border-t border-[#1a1a17]/15 py-7 md:py-9"
+              className="group relative border-t border-foreground/15 py-7 md:py-9"
             >
               <div className="lg:hidden relative aspect-[16/10] mb-5 overflow-hidden rounded-[10px]">
-                <Image src={s.img} alt={s.title} fill sizes="100vw" className="object-cover" />
+                <Drift amount={6}>
+                  <Image src={s.img} alt={s.title} fill sizes="100vw" className="object-cover" />
+                </Drift>
               </div>
               <div className="grid grid-cols-[2.5rem_1fr] md:grid-cols-[3.5rem_1fr] gap-x-2">
-                <span className={`pt-2 font-mono text-[12px] md:text-[13px] tabular-nums transition-colors duration-300 ${active ? 'text-accent' : 'text-[#1a1a17]/45'}`} dir="ltr">
+                <span className={`pt-2 font-mono text-[12px] md:text-[13px] tabular-nums transition-colors duration-300 ${active ? 'text-accent' : 'text-foreground/45'}`} dir="ltr">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div>
-                  <h3 className={`${LIGHT} text-[28px] md:text-[clamp(30px,2.6vw,42px)] leading-[1.02] transition-colors duration-300 ${active ? 'text-[#1a1a17]' : 'text-[#1a1a17]/80'}`}>
+                  <h3 className={`${LIGHT} text-[28px] md:text-[clamp(30px,2.6vw,42px)] leading-[1.02] transition-colors duration-300 ${active ? 'text-foreground' : 'text-foreground/80'}`}>
                     {s.title}
                   </h3>
-                  <p className="mt-3 text-[15px] md:text-[16px] leading-[1.6] font-medium text-[#1a1a17]/70 max-w-[56ch]">{s.desc}</p>
+                  <p className="mt-3 text-[15px] md:text-[16px] leading-[1.6] font-medium text-foreground/70 max-w-[56ch]">{s.desc}</p>
                 </div>
               </div>
               {/* A short accent rule draws along the top of the active row */}

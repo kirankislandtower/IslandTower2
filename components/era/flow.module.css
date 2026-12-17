@@ -1,0 +1,174 @@
+@media (prefers-reduced-motion: no-preference) {
+  .trace path {
+    stroke-dasharray: 1;
+    animation: tracePipe 1.05s cubic-bezier(.45,0,.2,1) .12s backwards;
+  }
+  .trace path + path { animation-delay: 1s; }
+
+  .rule {
+    transform-origin: left;
+    animation: drawRule 1s cubic-bezier(.19,1,.22,1) .23s backwards;
+  }
+  .rule:dir(rtl) { transform-origin: right; }
+}
+
+@keyframes tracePipe {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes drawRule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* The two-column introductions separate gently as they leave the viewport. */
+@supports (animation-range: exit 0% exit 100%) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .splitHero { view-timeline-name: --intro; }
+    .copyLayer {
+      animation: depart linear both;
+      animation-timeline: --intro;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes depart {
+  from { translate: 0 0; }
+  to { translate: 0 -7svh; }
+}
+
+.drift, .track {
+  position: absolute;
+  inset: 0;
+}
+
+.drift {
+  overflow: clip;
+  view-timeline-name: --image;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    --travel: var(--depth);
+    /* At 12% overscan the layer is 124% tall. Moving it by 79% of
+       the inset percentage keeps both edges just outside the frame. */
+    inset-block: calc(-1% * var(--travel));
+    transform: translateY(calc(.79% * var(--travel) * var(--position, 0)));
+  }
+
+  @supports (view-timeline-name: --image) {
+    .track {
+      animation: drift linear both;
+      animation-timeline: --image;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .track { --travel: min(5, var(--depth)); }
+  }
+}
+
+@keyframes drift {
+  from { transform: translateY(calc(-.79% * var(--travel))); }
+  to { transform: translateY(calc(.79% * var(--travel))); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Overscan keeps the media frame filled throughout the pan.
+       Individual translate and scale leave slide and hover transforms intact. */
+    .photo {
+      --pan: 9%;
+      scale: 1.2;
+      animation: pan linear both;
+      animation-timeline: view();
+    }
+    @media (max-width: 767px) {
+      .photo { --pan: 4%; scale: 1.1; }
+    }
+  }
+}
+
+@keyframes pan {
+  from { translate: 0 calc(-1 * var(--pan)); }
+  to { translate: 0 var(--pan); }
+}
+
+/* Keep the layout and anchor positions fixed. Only the content moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .lead {
+    animation: unveil 1s cubic-bezier(.22,1,.36,1) backwards;
+  }
+
+  /* A short handoff window for SplitText. Slow or disabled JS leaves
+     the CSS entrance in charge, with no permanent hidden state. */
+  h1 .heading:not([data-split]) {
+    animation: lift .78s cubic-bezier(.19,1,.22,1) .2s backwards;
+  }
+  h1 .heading:nth-child(2) { animation-delay: .29s; }
+  h1 .heading:nth-child(3) { animation-delay: .38s; }
+
+  .enter {
+    animation: lift .76s cubic-bezier(.2,.8,.2,1) backwards;
+  }
+
+  .frame {
+    transition: clip-path 0s .8s, scale 0s .8s;
+    clip-path: inset(0 100% 0 0);
+    scale: 1.07;
+  }
+  .frame:dir(rtl) { clip-path: inset(0 0 0 100%); }
+  .frame.selected {
+    transition: clip-path .8s cubic-bezier(.22,1,.36,1), scale 1.1s ease-out;
+    z-index: 1;
+    clip-path: inset(0);
+    scale: 1;
+  }
+
+  @supports (animation-timeline: view()) {
+    .rise:not(:focus-within) {
+      animation: rise cubic-bezier(.23,.65,.35,1) both;
+      animation-timeline: view();
+      animation-range: cover var(--lag) cover 34svh;
+    }
+    .expand:not(:focus-within) {
+      animation: expand cubic-bezier(.22,.61,.36,1) both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 52svh;
+    }
+    .unveil:not(:focus-within) {
+      animation: unveil cubic-bezier(.25,.7,.35,1) both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 38svh;
+    }
+  }
+}
+
+@keyframes lift {
+  from { opacity: 0; transform: translateY(.65em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rise {
+  from { opacity: .35; translate: 0 var(--rise); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes expand {
+  from { clip-path: inset(0 5.5% round 28px); }
+  to { clip-path: inset(0 round 0); }
+}
+
+@keyframes unveil {
+  from { clip-path: inset(0 0 42% 0); }
+  to { clip-path: inset(0); }
+}
+
+.inkLink {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
+  transition: background-size .48s cubic-bezier(.22,1,.36,1);
+}
+.inkLink:dir(rtl) { background-position: right bottom; }
+a:is(:hover, :focus-visible) .inkLink { background-size: 100% 1px; }

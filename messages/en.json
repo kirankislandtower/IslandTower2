@@ -644,20 +644,20 @@
     },
     "intro": {
       "label": "Who we are",
-      "text": "Island Tower is an infrastructure contractor first. Since 2003 we have dug, laid and commissioned the networks under UAE roads that cool whole communities: valve chambers, large diameter mains and the connections into every building, with one team accountable for every step.",
+      "text": "Since 2003, Island Tower has built district cooling networks across the UAE. One team takes responsibility for the entire route, from the plant to the pipes beneath the road and into each building.",
       "trusted": "Trusted by Empower, Emicool, Emaar and the RTA"
     },
     "services": {
       "title": "What we do",
-      "s1Label": "Under the road",
-      "s1Title": "Infrastructure works",
-      "s1Text": "RTA-approved excavation, valve chambers, road crossings and utility works.",
-      "s2Label": "District cooling",
-      "s2Title": "Chilled water networks",
-      "s2Text": "Pipes, flushing and connections from the plant to each building.",
-      "s3Label": "Inside the building",
-      "s3Title": "MEP services",
-      "s3Text": "Air conditioning, mechanical and electrical works, maintained after handover."
+      "s1Label": "District cooling",
+      "s1Title": "Chilled water networks",
+      "s1Text": "Pipes, flushing and connections from the plant to each building.",
+      "s2Label": "Inside the building",
+      "s2Title": "MEP services",
+      "s2Text": "Air conditioning, plumbing, fire fighting and power, maintained after handover.",
+      "s3Label": "Under the road",
+      "s3Title": "Infrastructure works",
+      "s3Text": "RTA-approved digging, valve chambers, drainage and utility works."
     },
     "clients": {
       "label": "Companies we work with and for",
@@ -668,7 +668,7 @@
     "approach": {
       "label": "How we work",
       "title": "One team, from the plant to the building",
-      "body": "District cooling is a chain: the plant, the pipes under the road, the network, the flushing and the connection into each building. We build every link, starting with the infrastructure under the road, so nothing falls between contractors.",
+      "body": "Our crews install chilled water pipes beneath the road, flush the network and connect each building to the cooling plant.",
       "cta": "Explore services",
       "tag": "From the plant to the building",
       "f1Title": "RTA approved",
@@ -778,5 +778,176 @@
     "figures": "Our own equipment",
     "writtenBy": "Island Tower",
     "sectors": "Sectors"
+  },
+  "Home3": {
+    "nav": {
+      "menu": "Menu",
+      "close": "Close",
+      "talk": "Let’s talk",
+      "home": "Home",
+      "services": "Services",
+      "projects": "Projects",
+      "about": "About us",
+      "insights": "Insights",
+      "careers": "Careers",
+      "contact": "Contact",
+      "reach": "Get in touch",
+      "follow": "Follow us"
+    },
+    "hero": {
+      "title": "We build the cold beneath the city",
+      "body": "Island Tower lays the chilled water networks, valve chambers and utility lines under UAE roads, and connects them into the buildings they cool. Since 2003.",
+      "primary": "View projects",
+      "scroll": "Scroll to explore",
+      "hint": "Move the pipes",
+      "canvas": "Chilled water pipes, elbows and valves floating in 3D, pushed by your pointer"
+    },
+    "intro": {
+      "title": "One team for the whole chain",
+      "text": "District cooling is a chain: the plant, the pipes under the road, the flushing and the connection into each building. We build every link, so nothing falls between contractors.",
+      "approach": "Our approach",
+      "reel": "Play reel",
+      "closeReel": "Close reel",
+      "reelCaption": "On site with our crews, Dubai and Abu Dhabi"
+    },
+    "work": {
+      "title": "Featured work",
+      "text": "The networks behind UAE landmarks, from airport terminals to the Dubai beachfront.",
+      "all": "See all projects",
+      "view": "View"
+    },
+    "tags": {
+      "jumeirah-village-south-district-cooling": "District cooling • Network • Flushing • ETS",
+      "dubai-beachfront-chilled-water-network": "Chilled water • Utility tunnel • Network",
+      "al-shindagha-corridor-chilled-water": "Infrastructure • RTA • Valve chambers",
+      "abu-dhabi-airport-chilled-water-network": "Chilled water • Excavation • Large mains",
+      "saadiyat-chilled-water-flushing": "Flushing • Cleaning • Commissioning",
+      "dubai-airport-terminal-c3-fresh-air-plant": "MEP • Plant room • Piping"
+    },
+    "services": {
+      "title": "Where the network meets the building",
+      "text": "Most contractors stop at the road or start at the plant room. We work across both, with our own pumps, crews and approvals.",
+      "s1": "Chilled water networks",
+      "s1t": "Supplying, laying and testing pipe networks, up to 1,200 mm mains.",
+      "s2": "Flushing and cleaning",
+      "s2t": "Washing new networks clean on our own pumps before they go live.",
+      "s3": "Building connections",
+      "s3t": "Energy transfer stations, and hot taps into live networks without shutdown.",
+      "s4": "Infrastructure works",
+      "s4t": "RTA-approved excavation, valve chambers and road crossings.",
+      "s5": "MEP and maintenance",
+      "s5t": "Plant rooms, mechanical and electrical works, kept running after handover.",
+      "numbers": "The work in figures",
+      "n1v": "1,600",
+      "n1": "m³ an hour of flushing capacity",
+      "n2v": "1,200",
+      "n2": "mm mains, the largest we lay",
+      "n3v": "23+",
+      "n3": "years in district cooling",
+      "n4v": "3",
+      "n4": "ISO certificates: 9001, 14001, 45001"
+    },
+    "clients": {
+      "title": "Trusted by those building the UAE"
+    },
+    "closing": {
+      "l1": "From the plant",
+      "l2": "to the building",
+      "l3": "and every road between",
+      "ask": "Is your next network ready to build?",
+      "cta": "Let’s work together",
+      "quote": "Get a quote",
+      "next": "Next page",
+      "nextName": "Projects",
+      "band": "Continue to scroll",
+      "address": "Flat 217, Damascus Street, Dubai, UAE",
+      "general": "General enquiries",
+      "tenders": "Tenders and quotations",
+      "rights": "Island Tower Electromechanical Works LLC",
+      "since": "Infrastructure, district cooling and MEP since 2003"
+    }
+  },
+  "Era": {
+    "skipIntro": "Skip intro",
+    "hero": {
+      "l1": "The cold",
+      "l2": "beneath",
+      "l3": "the city",
+      "sub": "Infrastructure, district cooling and MEP since 2003",
+      "cta": "View projects",
+      "scroll": "Scroll down",
+      "canvas": "A skyline drawn in copper light, with the chilled water network glowing under its streets"
+    },
+    "through": {
+      "kicker": "Infrastructure · District cooling · MEP",
+      "title": "From the first trench to the last connection.",
+      "hint": "Scroll"
+    },
+    "intro": {
+      "title": "The network behind the skyline",
+      "plant": "Plant",
+      "mains": "Buried mains",
+      "building": "Building",
+      "text": "Island Tower lays the chilled water networks, valve chambers and utility lines under UAE roads, and connects them into the buildings they cool.",
+      "caption": "A district cooling network in plan: one plant, the mains and the buildings they cool"
+    },
+    "statement": "District cooling is a chain: the plant, the pipes under the road, the flushing and the connection into each building. We build every link, so nothing falls between contractors.",
+    "engineering": {
+      "title": "Engineering",
+      "cta": "Our services",
+      "mains": "Chilled water mains",
+      "mainsText": "We install chilled water mains up to 1,200 mm in diameter to carry water from the cooling plant to buildings.",
+      "chambers": "Valve chambers",
+      "chambersText": "We build underground chambers beneath active roads so crews can reach and maintain the network valves.",
+      "connections": "Live connections",
+      "connectionsText": "We use hot tapping to connect new branches while the existing network keeps running."
+    },
+    "projects": {
+      "title": "Landmark projects",
+      "text": "The networks behind UAE landmarks, from airport terminals to the Dubai beachfront.",
+      "view": "View project",
+      "prev": "Previous project",
+      "next": "Next project",
+      "all": "All projects"
+    },
+    "site": {
+      "title": "On site",
+      "sub": "District cooling in practice",
+      "text": "Follow our crews from the first pipe in the trench to the final connection in the plant room.",
+      "i1": "Laying mains",
+      "i2": "Valve chambers",
+      "i3": "Flushing",
+      "i4": "Building connections",
+      "i5": "Plant rooms"
+    },
+    "figures": {
+      "title": "The work in figures",
+      "f1v": "1,200",
+      "f1u": "mm",
+      "f1": "The largest chilled water mains we lay",
+      "f2v": "1,600",
+      "f2u": "m³/hr",
+      "f2": "Flushing capacity on our own pumps",
+      "f3v": "23+",
+      "f3u": "years",
+      "f3": "In district cooling across the UAE"
+    },
+    "entry": {
+      "title": "Where to next",
+      "c1": "Browse by project",
+      "c1t": "Networks, plant rooms and road works across the UAE.",
+      "c2": "Browse by service",
+      "c2t": "From flushing and energy transfer stations to MEP maintenance."
+    },
+    "closing": {
+      "l1": "From the plant",
+      "l2": "to the building",
+      "sub": "A new network for the city, built right the first time.",
+      "cta": "Request a quote",
+      "call": "Call us"
+    },
+    "nav": {
+      "quote": "Request a quote"
+    }
   }
 }

@@ -1,0 +1,168 @@
+.opening {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .opening {
+    --ease: cubic-bezier(.19, 1, .22, 1);
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    background: #0b0b0a;
+    color: var(--color-background);
+    overflow: hidden;
+    animation: handoff .46s ease-in-out 3.62s forwards;
+  }
+}
+
+/* Keep deep links clear even before hydration. */
+html:has(:target) .opening { display: none; }
+
+.brand {
+  position: relative;
+  font-size: clamp(14px, 1.35vw, 25px);
+  width: 16em;
+  height: 3.5em;
+  animation: leave .36s ease-in 1.94s forwards;
+}
+
+.orbit {
+  position: absolute;
+  left: calc(50% - 2.6em);
+  top: -.85em;
+  width: 5.2em;
+  animation: spin .86s cubic-bezier(.4, 0, .3, 1) both;
+}
+
+.mark {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3em;
+  filter: brightness(1.22);
+  background: url('/images/logo/island-tower-mark.png') center / contain no-repeat;
+  animation: tower 1.35s var(--ease) .36s both;
+}
+
+.name {
+  position: absolute;
+  inset: 0 0 0 4em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.name::before {
+  content: '';
+  position: absolute;
+  left: 52%;
+  width: 1px;
+  height: 1.8em;
+  background: currentColor;
+  opacity: .65;
+  animation: divider .46s var(--ease) 1s both;
+}
+
+.name span {
+  /* Preserve the Latin lockup inside the Arabic page's spacing reset. */
+  letter-spacing: .31em !important;
+  animation: lettering .7s var(--ease) .82s both;
+}
+
+.name span + span { animation-delay: 1.12s; }
+
+.frame {
+  position: absolute;
+  inset: 0;
+  direction: ltr;
+  display: flex;
+  animation: expand .95s cubic-bezier(.72, 0, .18, 1) 2.77s both;
+}
+
+/* Every strip uses the same crop as the hero, including portrait screens. */
+.frame span {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  animation: rise .78s var(--ease) 2.05s both;
+}
+
+.frame span::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 300%;
+}
+
+/* Once aligned, a single image covers subpixel gaps during the zoom. */
+.frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  animation: join .12s linear 3s backwards;
+}
+
+.frame::after,
+.frame span::before {
+  background: linear-gradient(transparent, rgb(0 0 0 / .38)),
+    url('/images/hero-v4-poster.jpg') 64% center / cover;
+}
+
+.frame span:nth-child(2) { animation-delay: 2.18s; }
+.frame span:nth-child(3) { animation-delay: 2.31s; }
+.frame span:nth-child(2)::before { left: -100%; }
+.frame span:nth-child(3)::before { left: -200%; }
+
+.skip {
+  position: absolute;
+  bottom: max(26px, env(safe-area-inset-bottom));
+  inset-inline-end: clamp(18px, 3vw, 60px);
+  display: inline-flex;
+  align-items: center;
+  gap: 1em;
+  min-height: 44px;
+  padding-inline: 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  text-shadow: 0 1px 5px black;
+}
+
+.skip:dir(rtl) { font-size: 15px; }
+.skip:focus-visible { outline: 2px solid currentColor; }
+.skip span { font-size: 18px; transition: translate .3s; }
+.skip:dir(rtl) span { scale: -1 1; }
+.skip:hover span { translate: 4px; }
+.skip:dir(rtl):hover span { translate: -4px; }
+
+@keyframes spin {
+  0% { transform: rotate(-75deg) scale(.75); opacity: 0; }
+  18%, 62% { opacity: 1; }
+  100% { transform: rotate(225deg) scale(.45); opacity: 0; }
+}
+
+@keyframes tower {
+  0% { transform: translateX(6.5em) scale(.6); clip-path: inset(100% 0 0); }
+  34% { transform: translateX(6.5em); clip-path: inset(0); }
+  100% { transform: translateX(0); clip-path: inset(0); }
+}
+
+@keyframes lettering {
+  from { clip-path: inset(0 100% 0 0); transform: translateX(.6em); }
+  to { clip-path: inset(0); transform: translateX(0); }
+}
+
+@keyframes divider { from { transform: scaleY(0); } }
+@keyframes leave { to { opacity: 0; transform: translateY(-12%) scale(.96); } }
+@keyframes rise { from { transform: translateY(170%); } }
+@keyframes join { from { opacity: 0; } to { opacity: 1; } }
+@keyframes expand {
+  from { transform: scale(.5); }
+  to { transform: scale(1); }
+}
+@keyframes handoff {
+  to { opacity: 0; visibility: hidden; }
+}

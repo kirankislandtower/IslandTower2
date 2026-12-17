@@ -1,15 +1,17 @@
 'use client';
 
-import { createContext, useContext, useEffect, useRef, type ReactNode, type RefObject } from 'react';
-import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import flow from '../era/flow.module.css';
+import { type CSSProperties, createContext, useContext, useEffect, useRef, type ReactNode, type RefObject } from 'react';
+import { motion, useMotionValue, scroll } from 'framer-motion';
+import { useReducedMotion } from '../lx/kit';
 import { Link } from '@/i18n/navigation';
 
 // Shared parts of the home page: the Evermind-style layout (warm cream
 // ground, serif headings, small dotted labels, pill buttons) carried in
 // Island Tower's own red.
 
-export const CREAM = 'bg-[#f4f3ea]';
-export const INK = 'text-[#1a1a17]';
+export const CREAM = 'bg-card';
+export const INK = 'text-foreground';
 export const GUTTER = 'px-[18px] md:px-6 lg:px-8';
 export const SERIF = 'font-serif [font-weight:360] tracking-[-0.03em]';
 
@@ -18,7 +20,7 @@ export const EASE = [0.22, 1, 0.36, 1] as const;
 // "● HOW WE WORK" — the small dotted label above each heading
 export function Label({ children, light = false, className = '' }: { children: ReactNode; light?: boolean; className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 text-[11px] leading-none font-medium tracking-[0.08em] uppercase ${light ? 'text-[#f4f3ea]' : 'text-[#3f403c]'} ${className}`}>
+    <span className={`inline-flex items-center gap-2.5 text-[12px] rtl:text-sm leading-snug font-medium tracking-[0.12em] uppercase ${light ? 'text-card' : 'text-muted-foreground'} ${className}`}>
       <span className="w-[5px] h-[5px] rounded-full bg-accent" aria-hidden="true" />
       {children}
     </span>
@@ -31,15 +33,15 @@ type PillProps = { children: ReactNode; href?: string; onClick?: () => void; var
 export function Pill({ children, href, onClick, variant = 'outline' }: PillProps) {
   const styles = {
     accent: 'bg-accent text-white hover:bg-[#b91c1c]',
-    outline: 'border border-[#1a1a17]/20 text-[#1a1a17] hover:bg-[#1a1a17] hover:text-[#f4f3ea]',
-    'ghost-light': 'bg-white/10 text-[#f4f3ea] hover:bg-white/20 backdrop-blur-sm',
-    dark: 'bg-[#1a1a17] text-[#f4f3ea] hover:bg-accent',
+    outline: 'border border-foreground/20 text-foreground hover:bg-foreground hover:text-card',
+    'ghost-light': 'bg-white/10 text-card hover:bg-white/20 backdrop-blur-sm',
+    dark: 'bg-foreground text-card hover:bg-accent',
   }[variant];
-  const cls = `group relative inline-flex items-center h-9 px-4 rounded-full text-[14px] leading-none overflow-hidden transition-colors duration-300 cursor-pointer focus-ring ${styles}`;
+  const cls = `group relative inline-flex items-center min-h-11 px-5 rounded-full text-[14px] font-medium leading-none overflow-hidden transition-colors duration-300 cursor-pointer focus-ring ${styles}`;
   const inner = (
-    <span className="relative block overflow-hidden h-[16px]">
-      <span className="block transition-transform duration-300 ease-out group-hover:-translate-y-full">{children}</span>
-      <span className="absolute inset-x-0 top-full block transition-transform duration-300 ease-out group-hover:-translate-y-full" aria-hidden="true">
+    <span className="relative block overflow-hidden leading-[1.55]">
+      <span className="block transition-transform duration-500 ease-[cubic-bezier(.19,1,.22,1)] motion-safe:group-hover:-translate-y-full motion-safe:group-focus-visible:-translate-y-full">{children}</span>
+      <span className="absolute inset-x-0 top-full block transition-transform duration-500 ease-[cubic-bezier(.19,1,.22,1)] motion-safe:group-hover:-translate-y-full motion-safe:group-focus-visible:-translate-y-full" aria-hidden="true">
         {children}
       </span>
     </span>
@@ -64,54 +66,58 @@ export function SoftReveal({ children }: { children: ReactNode }) {
 export const SOFT_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function Rise({ children, delay = 0, className = '', y = 24 }: { children: ReactNode; delay?: number; className?: string; y?: number }) {
-  const reduce = useReducedMotion();
   const soft = useContext(SoftRevealOn);
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 1', 'start 0.62'] });
-  const lag = Math.min(0.5, delay * 1.4);
-  const k = useTransform(scrollYProgress, (v) => {
-    const t = Math.min(1, Math.max(0, (v - lag) / (1 - lag)));
-    return 1 - Math.pow(1 - t, 2);
-  });
-  const opacity = useTransform(k, (t) => 0.3 + 0.7 * t);
-  const ty = useTransform(k, (t) => (1 - t) * y);
-  if (reduce) return <div ref={ref} className={className}>{children}</div>;
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
   if (soft) {
     return (
       <motion.div
-        ref={ref}
         className={className}
         initial={{ opacity: 0, y: Math.max(y, 28) }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '0px 0px -12% 0px' }}
-        transition={{ duration: 1.1, delay, ease: SOFT_EASE }}
+        viewport={{ once: true, margin: '0px 0px -6% 0px' }}
+        transition={{ duration: 0.82, delay, ease: SOFT_EASE }}
       >
         {children}
       </motion.div>
     );
   }
-  return (
-    <motion.div ref={ref} className={className} style={{ opacity, y: ty }}>
-      {children}
-    </motion.div>
-  );
+  const style = {
+    '--lag': `${Math.min(14, delay * 48)}svh`,
+    '--rise': `${y}px`,
+  } as CSSProperties;
+  return <div className={`${flow.rise} ${className}`} style={style}>{children}</div>;
 }
 
-// Parallax for a photograph in a frame: the picture is a little taller than
-// its frame and moves slower than the page, so it seems to sit deeper. Put it
-// inside a positioned, overflow-hidden frame in place of the picture's wrapper.
-export function Drift({ children, amount = 7 }: { children: ReactNode; amount?: number }) {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  // A plain function keeps the value worked out here on every scroll
-  const y = useTransform(scrollYProgress, (v) => `${(v - 0.5) * 2 * amount}%`);
+// Track a stationary frame. The child pans inside it, leaving hover zoom
+// and the surrounding link, caption or focus ring independent.
+export function Drift({ children, amount = 9 }: { children: ReactNode; amount?: number }) {
+  const frame = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = frame.current;
+    if (!el || CSS.supports('view-timeline-name: --image')) return;
+    // Earlier Safari and Firefox versions without CSS view timelines.
+    const motionOK = matchMedia('(prefers-reduced-motion: no-preference)');
+    let stop: VoidFunction | undefined;
+    const sync = () => {
+      stop?.();
+      if (!motionOK.matches) return;
+      stop = scroll((progress: number) => {
+        el.style.setProperty('--position', String(progress * 2 - 1));
+      }, { target: el, offset: ['start end', 'end start'] });
+    };
+    sync();
+    motionOK.addEventListener('change', sync);
+    return () => {
+      stop?.();
+      motionOK.removeEventListener('change', sync);
+    };
+  }, []);
+
   return (
-    <div ref={ref} className="absolute inset-0">
-      <motion.div className="absolute inset-x-0" style={{ top: `-${amount + 1}%`, bottom: `-${amount + 1}%`, y: reduce ? 0 : y }}>
-        {children}
-      </motion.div>
-    </div>
+    <span ref={frame} className={flow.drift} style={{ '--depth': Math.min(amount, 12) } as CSSProperties}>
+      <span className={flow.track}>{children}</span>
+    </span>
   );
 }
 

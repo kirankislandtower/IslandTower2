@@ -1,66 +1,53 @@
 'use client';
 
-import { useRef } from 'react';
-import Image from 'next/image';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { useTranslations } from 'next-intl';
-import { GUTTER, Label, Pill, Rise, SERIF } from './ui';
+import GrowText from '@/components/page/GrowText';
 
-// How we work: a tall site photograph on the left, the idea on the right,
-// with its two proof points straight under it.
+import { useRef } from 'react';
+import flow from '../era/flow.module.css';
+import Image from 'next/image';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useTranslations } from 'next-intl';
+import { Label, Pill, Rise, SERIF } from './ui';
+import { FRAME, useReducedMotion } from '../era/kit';
+
 export default function EvApproach() {
   const t = useTranslations('Home2.approach');
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: raw } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  // Function pass-through keeps framer-motion computing scroll-linked values itself.
-  const p = useTransform(raw, (v) => v);
-  const imgY = useTransform(p, [0, 1], ['-6%', reduce ? '-6%' : '6%']);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], ['-7%', '7%']);
 
   return (
-    <section data-section="approach" className={`bg-[#f4f3ea] text-[#1a1a17] ${GUTTER} pb-28 md:pb-48`}>
-      <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-        <div ref={ref} className="relative aspect-[5/6] lg:aspect-[5/5.2] overflow-hidden rounded-[10px] bg-[#e7e5da]">
-          <motion.div className="absolute inset-[-7%_0]" style={{ y: imgY }}>
-            <Image src="/images/projects/rta-shindagha-valve-chamber.jpg" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-          </motion.div>
-          <span className="absolute bottom-4 start-4 px-2.5 py-1.5 rounded-[6px] bg-black/35 backdrop-blur-sm text-[10px] font-medium tracking-[0.08em] uppercase text-[#f4f3ea]">
-            {t('tag')}
-          </span>
-        </div>
-
-        <div className="flex flex-col gap-10 md:gap-12 lg:py-2">
-          <div className="border-t border-[#1a1a17]/12 pt-5">
-            <Rise><Label>{t('label')}</Label></Rise>
-            <Rise delay={0.06}>
-              <h2 className={`${SERIF} mt-6 text-[32px] md:text-[40px] leading-[1.15] max-w-[16ch]`}>{t('title')}</h2>
-            </Rise>
-            <Rise delay={0.12}>
-              <p className="mt-6 text-[15px] md:text-[16px] leading-[1.6] font-medium text-[#1a1a17]/85 max-w-[46ch]">{t('body')}</p>
-              <div className="mt-7"><Pill href="/services">{t('cta')}</Pill></div>
-            </Rise>
+    <section id="approach" data-section="approach" aria-labelledby="approach-title" className="bg-background text-foreground pb-20 md:pb-32">
+      <div ref={ref} className={`${flow.expand} relative isolate overflow-hidden bg-foreground text-white ${FRAME} flex flex-col justify-end min-h-[clamp(460px,44vw,780px)] py-9 md:py-14`}>
+        <motion.div className="absolute inset-x-0 -inset-y-[9%] -z-20" style={{ y: reduce ? 0 : y }}>
+          <Image src="/images/home/cooling-engineers-v2.webp" alt="" fill sizes="100vw"
+            className="object-cover object-[88%_center] md:object-[80%_center] rtl:-scale-x-100" />
+        </motion.div>
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/35 to-black/45 md:bg-gradient-to-r md:from-black/55 md:via-black/25 md:to-transparent rtl:-scale-x-100" />
+        <div>
+          <Label light className="mb-5">{t('label')}</Label>
+          <h2 id="approach-title" className={`${SERIF} max-w-[14ch] text-balance text-[clamp(42px,5.6vw,108px)] leading-[1.02] rtl:leading-tight`}><GrowText text={t('title')} /></h2>
+          <div className="mt-7 md:mt-10">
+            <Pill href="/services" variant="ghost-light">{t('cta')} <span aria-hidden="true" className="ms-4 rtl:-scale-x-100">↗</span></Pill>
           </div>
-
-          <ul className="flex flex-col gap-5">
-            {(['f1', 'f2'] as const).map((f, i) => (
-              <li key={f}>
-                <Rise delay={0.1 + i * 0.08} className="flex gap-4">
-                  <span className="shrink-0 w-9 h-9 rounded-[8px] bg-accent/10 text-accent flex items-center justify-center" aria-hidden="true">
-                    {i === 0 ? (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7l8-4z" /><path d="M9 12l2 2 4-4" /></svg>
-                    ) : (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="9" r="6" /><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5" /></svg>
-                    )}
-                  </span>
-                  <div>
-                    <p className="text-[16px] font-bold">{t(`${f}Title`)}</p>
-                    <p className="mt-1 text-[15px] font-medium text-[#1a1a17]/75">{t(`${f}Text`)}</p>
-                  </div>
-                </Rise>
-              </li>
-            ))}
-          </ul>
         </div>
+      </div>
+      <div className={`${FRAME} grid gap-8 lg:grid-cols-[1.5fr_2fr] lg:gap-[7vw] pt-9 md:pt-14`}>
+        <p className="max-w-[44ch] text-lg md:text-xl leading-relaxed">{t('body')}</p>
+        <ul className="grid sm:grid-cols-2 gap-6 md:gap-10">
+          {(['f1', 'f2'] as const).map((f, i) => (
+            <li key={f} className="border-t border-foreground/25 pt-4">
+              <Rise delay={i * 0.08}>
+                <h3 className="flex items-center gap-3 font-medium text-lg">
+                  <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-accent" />
+                  <bdi>{t(`${f}Title`)}</bdi>
+                </h3>
+                <p className="mt-2 text-[15px] text-muted-foreground">{t(`${f}Text`)}</p>
+              </Rise>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

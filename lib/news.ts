@@ -54,7 +54,7 @@ export const articles: Article[] = [
     category: { en: 'MEP Engineering', ar: 'الهندسة الكهروميكانيكية' },
     date: '2026-08-12',
     readTime: { en: '5 min read', ar: 'قراءة 5 دقائق' },
-    image: '/images/news/mep-coordination.jpg',
+    image: '/images/strip/inspection.jpg',
     content: [
       {
         en: 'On most mixed-use tower projects, MEP coordination is treated as a downstream activity — something that starts once structural drawings are issued for construction. By that point, riser locations, slab penetrations, and ceiling voids are effectively fixed, and every MEP clash becomes a negotiation over an already-poured structure.',
@@ -87,7 +87,7 @@ export const articles: Article[] = [
     category: { en: 'Safety & HSE', ar: 'السلامة والصحة المهنية' },
     date: '2026-07-28',
     readTime: { en: '4 min read', ar: 'قراءة 4 دقائق' },
-    image: '/images/news/hse-protocols.jpg',
+    image: '/images/values/safety.jpg',
     content: [
       {
         en: 'Every EPC contractor publishes a safety policy, and most of them look nearly identical: PPE requirements, toolbox talks, incident reporting procedures. The documents rarely explain what actually separates a site with a strong safety record from one that struggles with recurring near-misses.',
@@ -120,7 +120,7 @@ export const articles: Article[] = [
     category: { en: 'Industry Insight', ar: 'رؤى القطاع' },
     date: '2026-07-05',
     readTime: { en: '6 min read', ar: 'قراءة 6 دقائق' },
-    image: '/images/news/epc-contractor-dubai.jpg',
+    image: '/images/strip/excavators.jpg',
     content: [
       {
         en: 'Most EPC contractor shortlists are built around the same three inputs: price, a portfolio of past projects, and a handful of client references. All three matter, but none of them answer the question that actually predicts project outcomes — how the contractor handles the inevitable moment when the schedule, the scope, and the site conditions stop agreeing with each other.',
@@ -153,7 +153,7 @@ export const articles: Article[] = [
     category: { en: 'Water Treatment', ar: 'معالجة المياه' },
     date: '2026-06-18',
     readTime: { en: '5 min read', ar: 'قراءة 5 دقائق' },
-    image: '/images/news/water-treatment-clarifiers.jpg',
+    image: '/images/home/flushing-pumps.jpg',
     content: [
       {
         en: 'A new-build water treatment facility gets to design its process train from a blank site. A capacity expansion at an existing, operating facility does not have that luxury — every new clarifier basin, filtration line, or pump station has to tie into a process that cannot go offline for the length of a typical construction program.',

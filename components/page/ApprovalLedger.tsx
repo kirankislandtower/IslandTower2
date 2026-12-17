@@ -1,7 +1,8 @@
 'use client';
 
 import { useId, useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { useReducedMotion } from '../lx/kit';
 import { EASE, SERIF } from '@/components/home/ui';
 
 export type Approval = { kind?: string; title: string; year?: string; desc: string; seal: string; ltr?: boolean };
@@ -46,7 +47,7 @@ export default function ApprovalLedger({ approvals, commitments }: { approvals: 
               <span className="text-[12px] font-medium tabular-nums text-accent" dir="ltr">{String(i + 1).padStart(2, '0')}</span>
               <h3 className={`${SERIF} text-[22px] md:text-[26px] leading-[1.2] tracking-[-0.01em]`}>{c.title}</h3>
             </div>
-            <p className="mt-3 ps-8 text-[15px] leading-[1.65] font-medium text-[#1a1a17]/70 max-w-[58ch]">{c.desc}</p>
+            <p className="mt-3 ps-8 text-[15px] leading-[1.65] font-medium text-foreground/70 max-w-[58ch]">{c.desc}</p>
           </motion.li>
         ))}
       </ul>
@@ -58,7 +59,7 @@ function Rule({ reduce, className = '' }: { reduce: boolean; className?: string 
   return (
     <motion.span
       aria-hidden="true"
-      className={`block h-px bg-[#1a1a17]/15 origin-left rtl:origin-right ${className}`}
+      className={`block h-px bg-foreground/15 origin-left rtl:origin-right ${className}`}
       initial={reduce ? false : { scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true, margin: '-8% 0px' }}
@@ -80,15 +81,15 @@ function Row({ a, i, spin, reduce }: { a: Approval; i: number; spin: MotionValue
       >
         <Seal text={a.seal} spin={spin} />
         <div>
-          {a.kind && <span className="block mb-2 text-[11px] tracking-[0.12em] uppercase font-medium text-[#1a1a17]/55">{a.kind}</span>}
+          {a.kind && <span className="block mb-2 text-[11px] tracking-[0.12em] uppercase font-medium text-foreground/55">{a.kind}</span>}
           <h3 className={`${SERIF} text-[30px] md:text-[44px] lg:text-[52px] leading-[1] tracking-[-0.02em] transition-colors duration-500 group-hover:text-accent`}>
             <span dir={a.ltr ? 'ltr' : undefined} className="inline-flex items-start gap-3">
               {a.title}
-              {a.year && <span className="mt-1 text-[13px] md:text-[14px] font-sans font-medium tracking-normal text-[#1a1a17]/45">{a.year}</span>}
+              {a.year && <span className="mt-1 text-[13px] md:text-[14px] font-sans font-medium tracking-normal text-foreground/45">{a.year}</span>}
             </span>
           </h3>
         </div>
-        <p className="col-span-2 md:col-span-1 text-[15px] md:text-[16px] leading-[1.6] font-medium text-[#1a1a17]/70 max-w-[42ch]">{a.desc}</p>
+        <p className="col-span-2 md:col-span-1 text-[15px] md:text-[16px] leading-[1.6] font-medium text-foreground/70 max-w-[42ch]">{a.desc}</p>
       </motion.div>
     </li>
   );
@@ -103,7 +104,7 @@ function Seal({ text, spin }: { text: string; spin: MotionValue<number> }) {
   const ring = unit.repeat(Math.max(2, Math.round(30 / unit.length)));
   return (
     <span className="relative block w-[72px] h-[72px] md:w-[104px] md:h-[104px]" aria-hidden="true">
-      <span className="absolute inset-[18%] rounded-full border border-[#1a1a17]/20 bg-transparent transition-colors duration-500 group-hover:bg-accent group-hover:border-accent flex items-center justify-center">
+      <span className="absolute inset-[18%] rounded-full border border-foreground/20 bg-transparent transition-colors duration-500 group-hover:bg-accent group-hover:border-accent flex items-center justify-center">
         <svg className="w-[38%] h-[38%] text-accent transition-colors duration-500 group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
       </span>
       <motion.svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full" style={{ rotate: spin }} direction="ltr">

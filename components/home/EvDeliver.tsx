@@ -1,19 +1,22 @@
 'use client';
 
+import GrowText from '@/components/page/GrowText';
+
 import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { AnimatePresence, motion, useReducedMotion, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useTransform } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { GUTTER, EASE, Label, Pill, Rise, SERIF, Drift, useStackUnder } from './ui';
+import { EASE, Label, Pill, Rise, SERIF, Drift, useStackUnder } from './ui';
+import { FRAME, useReducedMotion } from '../era/kit';
 
 // What we deliver: an accordion of the four things we build, with the
 // photograph for the open one on the right, and a frosted card of our real
 // numbers laid over it.
 const ITEMS = [
-  { k: 'i1', img: '/images/site/underground-pipe-trench.jpg' },
-  { k: 'i2', img: '/images/projects/saadiyat-flushing-equipment.jpg' },
-  { k: 'i3', img: '/images/site/steel-structure-piping.jpg' },
-  { k: 'i4', img: '/images/projects/chilled-water-pump-replacement.jpg' },
+  { k: 'i1', img: '/images/home/networks-trench.jpg' },
+  { k: 'i2', img: '/images/home/flushing-pumps.jpg' },
+  { k: 'i3', img: '/images/home/ets-valves.jpg' },
+  { k: 'i4', img: '/images/home/maintenance-inspection.webp' },
 ] as const;
 
 export default function EvDeliver() {
@@ -27,13 +30,13 @@ export default function EvDeliver() {
   const dim = useTransform(covered, (v) => v * 0.35);
 
   return (
-    <section ref={ref} data-section="deliver" data-reveal="off" className={`relative z-0 bg-[#f4f3ea] text-[#1a1a17] ${GUTTER} pb-28 md:pb-48`}>
-      <motion.div className="absolute inset-0 z-10 bg-[#1a1a17] pointer-events-none" style={{ opacity: dim }} aria-hidden="true" />
-      <div className="border-t border-[#1a1a17]/12 pt-5 grid lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-14 items-stretch">
+    <section ref={ref} data-section="deliver" data-reveal="off" className={`relative z-0 bg-background text-foreground ${FRAME} pb-28 md:pb-48`}>
+      <motion.div className="absolute inset-0 z-10 bg-foreground pointer-events-none" style={{ opacity: dim }} aria-hidden="true" />
+      <div className="border-t border-foreground/[0.12] pt-5 grid lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-14 items-stretch">
         <div className="flex flex-col justify-between gap-12">
         <div>
           <Rise><Label>{t('label')}</Label></Rise>
-          <Rise delay={0.06}><h2 className={`${SERIF} mt-6 text-[32px] md:text-[40px] leading-[1.15] max-w-[14ch]`}>{t('title')}</h2></Rise>
+          <h2 className={`${SERIF} mt-6 text-[40px] md:text-[clamp(42px,4.35vw,82px)] leading-[1.06] rtl:leading-[1.35] text-balance max-w-[16ch]`}><GrowText text={t('title')} /></h2>
           <Rise delay={0.12} className="mt-7"><Pill href="/projects">{t('cta')}</Pill></Rise>
         </div>
         {/* Accordion */}
@@ -41,14 +44,18 @@ export default function EvDeliver() {
           {ITEMS.map((it, i) => {
             const isOpen = i === open;
             return (
-              <li key={it.k} className="border-t border-[#1a1a17]/12">
+              <li key={it.k} className="border-t border-foreground/[0.12]">
                 <button
                   type="button"
                   onClick={() => setOpen(i)}
                   aria-expanded={isOpen}
-                  className={`w-full text-start py-4 text-[16px] font-bold cursor-pointer transition-colors focus-ring ${isOpen ? 'text-[#1a1a17]' : 'text-[#1a1a17]/70 hover:text-[#1a1a17]'}`}
+                  className={`flex items-center justify-between gap-3 w-full text-start py-4 text-lg lg:text-xl font-medium cursor-pointer transition-colors focus-ring ${isOpen ? 'text-foreground' : 'text-foreground/70 hover:text-foreground'}`}
                 >
                   {t(`${it.k}Title`)}
+                  <span aria-hidden="true" className={`relative grid place-items-center size-8 shrink-0 rounded-full border border-foreground/25 transition-colors ${isOpen ? 'bg-foreground text-card' : ''}`}>
+                    <span className="absolute w-3 h-px bg-current" />
+                    <span className={`absolute w-3 h-px bg-current motion-safe:transition-transform duration-500 ${isOpen ? '' : 'rotate-90'}`} />
+                  </span>
                 </button>
                 <AnimatePresence initial={false}>
                   {isOpen && (
@@ -59,7 +66,7 @@ export default function EvDeliver() {
                       transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-5 text-[15px] md:text-[16px] leading-[1.6] font-medium text-[#1a1a17]/80 max-w-[44ch]">{t(`${it.k}Text`)}</p>
+                      <p className="pb-5 text-[15px] md:text-[16px] leading-[1.6] font-medium text-foreground/80 max-w-[44ch]">{t(`${it.k}Text`)}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -70,28 +77,28 @@ export default function EvDeliver() {
         </div>
 
         {/* Photograph with the numbers card */}
-        <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[640px] overflow-hidden rounded-[10px] bg-[#1a1a17]">
+        <div className="relative w-full min-w-0 min-h-[390px] sm:aspect-[4/3] lg:aspect-auto lg:min-h-[640px] overflow-hidden rounded-[10px] bg-foreground">
           <AnimatePresence initial={false}>
             <motion.div
               key={item.img}
               className="absolute inset-0"
-              initial={{ opacity: 0, scale: reduce ? 1 : 1.06 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.8, ease: EASE }}
+              initial={reduce ? false : { clipPath: "inset(100% 0 0 0)", scale: 1.09 }}
+              animate={{ clipPath: "inset(0% 0 0 0)", scale: 1 }}
+              exit={{ opacity: 1 }}
+              transition={{ duration: reduce ? 0 : 0.85, ease: EASE }}
             >
-              <Drift><Image src={item.img} alt={t(`${item.k}Title`)} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" /></Drift>
+              <Drift amount={item.k === 'i4' ? 2 : 7}><Image src={item.img} alt={t(`${item.k}Title`)} fill sizes="(min-width: 1024px) 55vw, 100vw" className={item.k === 'i4' ? 'object-cover object-top' : 'object-cover'} /></Drift>
             </motion.div>
           </AnimatePresence>
           <div className="absolute inset-0 bg-black/15" aria-hidden="true" />
 
-          <div className="absolute inset-x-5 bottom-5 sm:inset-x-auto sm:end-8 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:w-[320px] rounded-[12px] bg-white/25 backdrop-blur-xl border border-white/30 p-5 text-white">
-            <p className="text-[15px] font-medium">{t('cardTitle')}</p>
-            <ul className="mt-4 flex flex-col gap-2">
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-foreground via-foreground/80 to-transparent pt-24 p-5 md:p-8 text-white">
+            <p className="text-xs tracking-widest uppercase">{t('cardTitle')}</p>
+            <ul className="mt-4 grid grid-cols-2 gap-x-5 gap-y-4">
               {(['1', '2', '3', '4'] as const).map((n) => (
-                <li key={n} className="flex items-center justify-between gap-4 h-9 px-3 rounded-[6px] bg-black/30">
+                <li key={n} className="flex flex-col-reverse items-start gap-1 border-t border-white/40 pt-3">
                   <span className="text-[13px] text-white/90">{t(`n${n}`)}</span>
-                  <span className="text-[13px] font-semibold tabular-nums text-white" dir="ltr">{t(`v${n}`)}</span>
+                  <span className="font-serif text-xl sm:text-3xl tabular-nums leading-tight" dir="ltr">{t(`v${n}`)}</span>
                 </li>
               ))}
             </ul>

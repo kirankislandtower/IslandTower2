@@ -2,7 +2,8 @@
 
 import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { useReducedMotion } from '../lx/kit';
 import { EASE } from '@/components/home/ui';
 import GrowText, { LIGHT } from '@/components/page/GrowText';
 
@@ -39,8 +40,8 @@ export default function DisciplineDrum({ label, title, text, items }: { label: s
 
   if (reduce) {
     return (
-      <section className="bg-[#1a1a17] p-2 md:p-3">
-        <div className="rounded-[14px] md:rounded-[20px] bg-[#f4f3ea] px-6 py-16 md:px-16 md:py-24 grid md:grid-cols-2 gap-10">
+      <section className="bg-foreground p-2 md:p-3">
+        <div className="rounded-[14px] md:rounded-[20px] bg-card px-6 py-16 md:px-16 md:py-24 grid md:grid-cols-2 gap-10">
           <Intro label={label} title={title} text={text} />
           <ul className="flex flex-col gap-3">
             {items.map((it) => (
@@ -53,9 +54,9 @@ export default function DisciplineDrum({ label, title, text, items }: { label: s
   }
 
   return (
-    <section ref={ref} className="relative bg-[#1a1a17]" style={{ height: `${n * 30 + 100}svh` }}>
+    <section ref={ref} className="relative bg-foreground" style={{ height: `${n * 30 + 100}svh` }}>
       <div className="sticky top-0 h-[100svh] p-2 md:p-3 pt-[76px] md:pt-[92px]">
-        <div className="relative h-full overflow-hidden rounded-[18px] md:rounded-[28px] bg-[#f4f3ea] text-[#1a1a17]">
+        <div className="relative h-full overflow-hidden rounded-[18px] md:rounded-[28px] bg-card text-foreground">
           <Mark progress={scrollYProgress} />
           <div className="relative h-full grid grid-rows-[auto_1fr] md:grid-rows-1 md:grid-cols-[1.15fr_1fr] gap-4 md:gap-12 px-6 sm:px-10 lg:px-0 py-10 md:py-0">
             <div className="md:self-center lg:ps-[18%]">
@@ -83,7 +84,7 @@ function Intro({ label, title, text }: { label: string; title: string; text: str
         <span className="block ps-[1.5em]"><GrowText text={l1.trim()} /></span>
         {l2 && <span className="block"><GrowText text={l2.trim()} delay={0.25} /></span>}
       </h2>
-      <p className={`${LIGHT} mt-6 md:mt-8 ms-[2em] sm:ms-[30%] text-[18px] sm:text-[21px] lg:text-[clamp(21px,1.7vw,28px)] leading-[1.22] text-[#1a1a17]/90 max-w-[22ch]`}>{text}</p>
+      <p className={`${LIGHT} mt-6 md:mt-8 ms-[2em] sm:ms-[30%] text-[18px] sm:text-[21px] lg:text-[clamp(21px,1.7vw,28px)] leading-[1.22] text-foreground/90 max-w-[22ch]`}>{text}</p>
     </>
   );
 }
@@ -101,7 +102,7 @@ function Item({ it, i, pos, on }: { it: Discipline; i: number; pos: MotionValue<
     >
       <motion.svg
         width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
-        className="shrink-0 w-[0.95em] h-[0.95em] text-[#1a1a17] -ms-[1.55em]"
+        className="shrink-0 w-[0.95em] h-[0.95em] text-foreground -ms-[1.55em]"
         initial={false}
         animate={{ opacity: on ? 1 : 0, x: on ? 0 : -8 }}
         transition={{ duration: 0.4, ease: EASE }}
@@ -109,7 +110,7 @@ function Item({ it, i, pos, on }: { it: Discipline; i: number; pos: MotionValue<
       >
         <path d={ICONS[it.icon]} />
       </motion.svg>
-      <span className={`transition-[color,font-weight] duration-500 ${on ? 'text-[#1a1a17]' : 'text-[#1a1a17]/25'}`} style={{ fontWeight: on ? 400 : 300 }}>{it.name}</span>
+      <span className={`transition-[color,font-weight] duration-500 ${on ? 'text-foreground' : 'text-foreground/25'}`} style={{ fontWeight: on ? 400 : 300 }}>{it.name}</span>
     </motion.div>
   );
 }

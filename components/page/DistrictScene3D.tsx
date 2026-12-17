@@ -706,7 +706,7 @@ export default function DistrictScene3D({ p, labels, legend }: { p: MotionValue<
     };
   }, [p]);
 
-  const chip = 'absolute left-0 top-0 inline-flex items-center gap-2 h-7 px-3 rounded-full bg-white/90 backdrop-blur-sm border border-[#1a1a17]/10 shadow-sm text-[10.5px] md:text-[11px] font-mono tracking-[0.06em] uppercase text-[#1a1a17] whitespace-nowrap transition-opacity duration-500 pointer-events-none';
+  const chip = 'absolute left-0 top-0 inline-flex items-center gap-2 h-7 px-3 rounded-full bg-white/90 backdrop-blur-sm border border-foreground/10 shadow-sm text-[10.5px] md:text-[11px] font-mono tracking-[0.06em] uppercase text-foreground whitespace-nowrap transition-opacity duration-500 pointer-events-none';
 
   return (
     <div>
@@ -728,7 +728,7 @@ export default function DistrictScene3D({ p, labels, legend }: { p: MotionValue<
           { t: legend.out, c: '#2f7fc1', on: legendOn[0] },
           { t: legend.back, c: '#dc2626', on: legendOn[1] },
         ].map((x) => (
-          <span key={x.t} className="inline-flex items-center gap-2 h-7 px-3 rounded-full bg-white/90 border border-[#1a1a17]/10 text-[10.5px] md:text-[11px] font-mono tracking-[0.06em] uppercase text-[#1a1a17] transition-opacity duration-500" style={{ opacity: x.on ? 1 : 0 }}>
+          <span key={x.t} className="inline-flex items-center gap-2 h-7 px-3 rounded-full bg-white/90 border border-foreground/10 text-[10.5px] md:text-[11px] font-mono tracking-[0.06em] uppercase text-foreground transition-opacity duration-500" style={{ opacity: x.on ? 1 : 0 }}>
             <span className="w-4 h-[3px] rounded-full" style={{ background: x.c }} />
             {x.t}
           </span>

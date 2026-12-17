@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 
 // A statement that fills in word by word as it is scrolled: every word
@@ -14,12 +14,17 @@ function Word({ word, i, total, progress }: { word: string; i: number; total: nu
 }
 
 export default function ScrollWords({ text, className = '' }: { text: string; className?: string }) {
-  const reduce = useReducedMotion();
+  // Read the preference only after mounting, so the server and the first
+  // client render agree
+  const pref = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const reduce = mounted && !!pref;
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.45'] });
   const words = text.split(/\s+/).filter(Boolean);
 
-  if (reduce) return <p className={className}>{text}</p>;
+  if (reduce) return <p ref={ref} className={className}>{text}</p>;
   return (
     <p ref={ref} className={className} aria-label={text}>
       {words.map((w, i) => (

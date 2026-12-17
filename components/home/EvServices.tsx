@@ -2,117 +2,160 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
+import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue, type Variants } from 'framer-motion';
 import { Link } from '@/i18n/navigation';
-import { GUTTER, Rise, ArrowCircle, SERIF } from './ui';
+import { Photo, Rise, useReducedMotion } from '../era/kit';
+import { SERIF } from './ui';
 
-// What we do: the section pins and the service cards slide sideways as the
-// page is scrolled down, with a progress bar under them. The pin lasts
-// exactly as long as the row needs to travel, then releases.
-const CARDS = [
-  { k: 's1', href: '/industries/infrastructure', img: '/images/projects/shindagha-pipe-trench-shoring.jpg' },
-  { k: 's2', href: '/services#district-cooling', img: '/images/site/large-diameter-pipe-install.jpg' },
-  { k: 's3', href: '/services#mep', img: '/images/projects/tecom-mechanical-room.jpg' },
+const works = [
+  { key: 's1', name: 'coolingName', href: '/services#district-cooling', img: '/images/site/district-cooling-welder.webp' },
+  { key: 's2', name: 'mepName', href: '/services#mep', img: '/images/site/mep-technician.webp' },
+  { key: 's3', name: 'infraName', href: '/industries/infrastructure', img: '/images/site/infrastructure-survey-branded.webp' },
 ] as const;
+
+const caption: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  shown: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+};
+
+function ServicePhoto({ src }: { src: string }) {
+  const frame = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: frame, offset: ['start end', 'end start'] });
+  // Open the frame during entry and keep the subject visible through the centre.
+  const clipPath = useTransform(scrollYProgress, [0, 0.31, 0.76, 1], [
+    'inset(0% 8% 28% 8%)', 'inset(0% 0% 0% 0%)', 'inset(0% 0% 0% 0%)', 'inset(16% 5% 0% 5%)',
+  ]);
+  const scale = useTransform(scrollYProgress, [0, 0.45, 1], [1.15, 1.04, 1.08]);
+  const y = useTransform(scrollYProgress, [0, 0.5, 1], ['-4%', '0%', '3%']);
+
+  return (
+    <motion.div ref={frame} style={reduce ? undefined : { clipPath }}
+      className="relative aspect-[4/5] md:aspect-[5/6] md:max-h-[72svh] w-full overflow-hidden">
+      <motion.div className="absolute inset-0" style={reduce ? undefined : { y, scale }}>
+        <Photo src={src} sizes="(min-width: 768px) 46vw, 100vw"
+          className="motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.035]" />
+      </motion.div>
+    </motion.div>
+  );
+}
+
+function Slide({ work, index, progress, active }: {
+  work: typeof works[number]; index: number; progress: MotionValue<number>; active: boolean;
+}) {
+  const t = useTranslations('Home2.services');
+  const y = useTransform(progress, [index - 0.88, index - 0.12], ['100%', '0%']);
+  const scale = useTransform(progress, [index - 0.88, index, index + 1], [1.1, 1, 1.06]);
+
+  return (
+    <motion.div className="absolute inset-0 overflow-hidden bg-muted" style={{ y }} aria-hidden={!active}>
+      <motion.div className="absolute inset-0" style={{ scale }}>
+        <Photo src={work.img} sizes="42vw" />
+      </motion.div>
+      <Link href={work.href} tabIndex={active ? 0 : -1}
+        className="group absolute inset-0 flex flex-col justify-end p-6 lg:p-9 text-white bg-[linear-gradient(transparent_40%,rgba(20,18,15,.88))] focus-visible:outline-offset-[-4px]">
+        <motion.div initial={false} animate={active ? 'shown' : 'hidden'}
+          variants={{ shown: { transition: { staggerChildren: 0.07 } } }}>
+          <motion.p variants={caption} className="text-xs uppercase tracking-widest">0{index + 1} / 03 · {t(`${work.key}Label`)}</motion.p>
+          <motion.h4 variants={caption} className={`${SERIF} mt-3 text-[clamp(26px,2.6vw,48px)] leading-tight rtl:leading-relaxed`}>
+            {t(`${work.key}Title`)} <span aria-hidden="true" className="inline-block text-xl font-sans rtl:-scale-x-100">↗</span>
+          </motion.h4>
+          <motion.p variants={caption} className="mt-2 text-sm lg:text-base">{t(`${work.key}Text`)}</motion.p>
+        </motion.div>
+      </Link>
+    </motion.div>
+  );
+}
 
 export default function EvServices() {
   const t = useTranslations('Home2.services');
-  const rtl = useLocale() === 'ar';
+  const who = useTranslations('Home2.intro');
+  const hero = useTranslations('Hero');
+  const intro = useTranslations('Era.intro');
   const reduce = useReducedMotion();
-
-  const trackRef = useRef<HTMLElement>(null);
-  const rowRef = useRef<HTMLUListElement>(null);
-  // How far the row has to move to show its last card
-  const [travel, setTravel] = useState(0);
+  const gallery = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [desktop, setDesktop] = useState(false);
   useEffect(() => {
-    const row = rowRef.current;
-    if (!row) return;
-    const measure = () => {
-      const el = rowRef.current;
-      if (!el) return;
-      const cs = getComputedStyle(el);
-      const items = Array.from(el.children) as HTMLElement[];
-      const gap = parseFloat(cs.columnGap) || 0;
-      const content = items.reduce((sum, c) => sum + c.offsetWidth, 0) + gap * Math.max(0, items.length - 1);
-      const total = content + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
-      setTravel(Math.max(0, Math.round(total - el.clientWidth)));
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(row);
-    window.addEventListener('resize', measure);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener('resize', measure);
-    };
+    const media = window.matchMedia('(min-width: 768px) and (min-height: 650px)');
+    const update = () => setDesktop(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
   }, []);
-
-  const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] });
-  const x = useTransform(scrollYProgress, (p) => (rtl ? 1 : -1) * p * travel);
-  const bar = useTransform(scrollYProgress, [0, 1], [0.08, 1]);
-  const pinned = !reduce && travel > 0;
-
-  const cards = CARDS.map((c, i) => (
-    <li key={c.k} className="shrink-0 snap-start">
-      <Link
-        href={c.href}
-        className="group relative block w-[82vw] sm:w-[64vw] md:w-[56vw] lg:w-[46vw] h-[58svh] min-h-[380px] max-h-[620px] overflow-hidden rounded-[10px] bg-[#1a1a17] text-[#f4f3ea] focus-ring"
-      >
-        <Image src={c.img} alt="" fill sizes="(min-width: 1024px) 46vw, (min-width: 768px) 56vw, 82vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/10 to-black/60" aria-hidden="true" />
-        <div className="absolute top-0 inset-x-0 p-5 md:p-7">
-          <span className="inline-flex items-center gap-2 text-[10px] font-medium tracking-[0.08em] uppercase text-[#f4f3ea]/70">
-            <span className="w-[5px] h-[5px] rounded-full bg-accent" aria-hidden="true" />
-            {t(`${c.k}Label`)}
-          </span>
-          <h3 className="mt-2 text-[24px] md:text-[30px] leading-tight font-medium tracking-[-0.01em]">{t(`${c.k}Title`)}</h3>
-        </div>
-        <div className="absolute bottom-0 inset-x-0 p-5 md:p-7 flex items-end justify-between gap-6">
-          <p className="text-[15px] leading-snug text-[#f4f3ea]/90 max-w-[34ch]">{t(`${c.k}Text`)}</p>
-          <ArrowCircle className="shrink-0 bg-white/15 backdrop-blur-sm text-white group-hover:bg-accent transition-colors" />
-        </div>
-        <span className="absolute top-5 end-5 md:top-7 md:end-7 text-[12px] font-medium text-[#f4f3ea]/70" aria-hidden="true">
-          {String(i + 1).padStart(2, '0')} / {String(CARDS.length).padStart(2, '0')}
-        </span>
-      </Link>
-    </li>
-  ));
+  const pinned = desktop && !reduce;
+  // The anchor positions and wipe distance share the same 112px sticky inset.
+  const { scrollYProgress } = useScroll({ target: gallery, offset: pinned
+    ? ['start 112px', 'end 112px'] : ['start center', 'end center'] });
+  const progress = useTransform(scrollYProgress, v => v * works.length);
+  useMotionValueEvent(progress, 'change', value => {
+    setActive(Math.min(works.length - 1, pinned ? Math.round(value) : Math.floor(value)));
+  });
 
   return (
-    <section
-      ref={trackRef}
-      data-section="services"
-      className="relative bg-[#f4f3ea]"
-      // The pin lasts as long as the row's travel, so the scroll speed matches the slide
-      style={pinned ? { height: `calc(100svh + ${travel}px)` } : undefined}
-    >
-      <div className={`${pinned ? 'sticky top-0 h-[100svh] min-h-[600px]' : ''} flex flex-col justify-center overflow-hidden pt-24 pb-10 md:pb-14`}>
-        <div className={`${GUTTER} flex items-end justify-between gap-6`}>
-          <Rise>
-            <h2 className={`${SERIF} text-[34px] md:text-[48px] leading-[1.1]`}>{t('title')}</h2>
-          </Rise>
-        </div>
+    <section data-section="services" className="relative mt-10 mb-16 grid md:grid-cols-12 gap-x-8 gap-y-6 items-start">
+      <aside className="md:col-start-8 md:col-span-5 md:row-start-1 md:sticky md:top-28 lg:ps-5">
+        <Rise y={14}><h3 className="text-xs uppercase tracking-widest">{who('label')}</h3></Rise>
+        <Rise as="p" delay={0.07} className="mt-4 text-[clamp(17px,1.55vw,25px)] leading-[1.35] rtl:leading-relaxed">{who('text')}</Rise>
+        <Rise delay={0.14} y={14} className="flex flex-wrap items-center gap-4 mt-5">
+          {['empower', 'emicool', 'emaar', 'rta'].map(mark => (
+            <Image key={mark} src={`/images/clients/${mark}.jpg`} alt="" width={56} height={44}
+              className="h-11 w-14 object-contain mix-blend-multiply" />
+          ))}
+        </Rise>
+        <Rise as="p" delay={0.19} y={12} className="mt-2 text-sm text-muted-foreground">{who('trusted')}</Rise>
+        <Rise delay={0.22} y={12}><h3 className="mt-8 mb-3 text-xs uppercase tracking-widest">{t('title')}</h3></Rise>
+        <ol className="hidden md:block border-b border-foreground/15">
+          {works.map((work, i) => (
+            <Rise as="li" key={work.key} delay={0.25 + i * 0.06} y={12}>
+              <a href={`#work-${work.key}`} aria-current={active === i ? 'step' : undefined}
+                className={`group relative flex items-center gap-4 py-3 border-t border-foreground/15 focus-ring transition-colors duration-500 motion-reduce:transition-none ${active === i ? 'text-foreground' : 'text-foreground/60 hover:text-foreground'}`}>
+                <span className="text-xs tabular-nums">0{i + 1}</span>
+                <span className={`${SERIF} text-[clamp(24px,2.6vw,48px)] leading-tight rtl:leading-relaxed motion-safe:transition-transform duration-500 ease-out ${active === i ? 'motion-safe:translate-x-2 rtl:motion-safe:-translate-x-2' : ''}`}>{hero(work.name)}</span>
+                <span aria-hidden="true" className={`ms-auto shrink-0 w-2 h-2 rounded-full bg-accent transition-transform duration-500 ease-out motion-reduce:transition-none ${active === i ? 'scale-100' : 'scale-0 group-hover:scale-75'}`} />
+              </a>
+            </Rise>
+          ))}
+        </ol>
+      </aside>
 
+      <div ref={gallery} className={`relative md:col-start-2 md:col-span-6 md:row-start-1 ${pinned ? 'h-[225svh]' : 'grid auto-rows-fr'}`}>
         {pinned ? (
-          <motion.ul ref={rowRef} style={{ x }} className={`${GUTTER} mt-8 md:mt-10 flex gap-3 md:gap-4 will-change-transform`}>
-            {cards}
-          </motion.ul>
-        ) : (
-          <ul ref={rowRef} className={`${GUTTER} mt-8 md:mt-10 flex gap-3 md:gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-px-[18px] md:scroll-px-6 lg:scroll-px-8`}>
-            {cards}
-          </ul>
-        )}
-
-        {/* Progress under the row */}
-        {pinned && (
-          <div className={`${GUTTER} mt-8`} aria-hidden="true">
-            <div className="relative h-[2px] max-w-[420px] bg-[#1a1a17]/12 overflow-hidden rounded-full">
-              <motion.div className="absolute inset-y-0 start-0 w-full bg-accent rounded-full" style={{ scaleX: bar, transformOrigin: rtl ? 'right' : 'left' }} />
+          <>
+            {works.map((work, i) => (
+              <div key={work.key} id={`work-${work.key}`} className="absolute scroll-mt-28" style={{ top: `${i * 75}svh` }} />
+            ))}
+            <div className="sticky top-28 h-[75svh]">
+              <div className="relative h-full overflow-hidden">
+                {works.map((work, i) => (
+                  <Slide key={work.key} work={work} index={i} progress={progress} active={active === i} />
+                ))}
+              </div>
             </div>
-          </div>
-        )}
+          </>
+        ) : works.map((work, i) => (
+          <article id={`work-${work.key}`} key={work.key} className="scroll-mt-28 pb-12 md:pb-16">
+            <Link href={work.href} className="group block focus-ring">
+              <ServicePhoto src={work.img} />
+              <motion.div key={reduce ? "static" : "animated"} initial={reduce ? false : 'hidden'} animate={reduce ? 'shown' : undefined}
+                whileInView="shown" viewport={{ amount: 'some' }}
+                variants={{ shown: { transition: { staggerChildren: reduce ? 0 : 0.075 } } }}>
+                <motion.div variants={reduce ? undefined : caption} className="mt-4 flex items-center gap-3 text-xs uppercase tracking-widest text-muted-foreground">
+                  <span>0{i + 1} / 03</span><span>{t(`${work.key}Label`)}</span>
+                </motion.div>
+                <motion.h4 variants={reduce ? undefined : caption} className={`${SERIF} mt-2 flex justify-between gap-3 text-3xl leading-tight rtl:leading-relaxed`}>
+                  {t(`${work.key}Title`)}
+                  <span aria-hidden="true" className="font-sans text-xl rtl:-scale-x-100">↗</span>
+                </motion.h4>
+                <motion.p variants={reduce ? undefined : caption} className="mt-2 text-base text-muted-foreground">{t(`${work.key}Text`)}</motion.p>
+              </motion.div>
+            </Link>
+            {i === 0 && <Rise as="p" delay={0.18} y={14} className="mt-2 text-sm text-muted-foreground">{intro('text')}</Rise>}
+          </article>
+        ))}
       </div>
+      {pinned && <p className="md:col-start-2 md:col-span-6 text-sm text-muted-foreground">{intro('text')}</p>}
     </section>
   );
 }

@@ -2,14 +2,15 @@
 
 import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
+import { useReducedMotion } from '../lx/kit';
 import GrowText, { LIGHT } from '@/components/page/GrowText';
 
 // lines: the name broken into short lines, each set in from the start by
 // `indent` (em), the way the reference staggers its step names
 export type ApprovalStep = { lines: string[]; indent?: number[]; desc: string; img: string; ltr?: boolean };
 
-const INK = 'text-[#f4f3ea]';
+const INK = 'text-card';
 const BODY = 'text-[#dad9d2]';
 const OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -67,15 +68,15 @@ export default function ApprovalSteps({ id, label, title, steps }: { id?: string
 
   if (reduce) {
     return (
-      <section id={id} className="relative bg-[#1a1a17] text-[#f4f3ea]">
+      <section id={id} className="relative bg-foreground text-card">
         <div className="flex flex-col items-center text-center px-6 pt-28 md:pt-40 pb-16">
-          <span className="font-mono text-[12px] md:text-[13px] tracking-[0.12em] uppercase text-[#f4f3ea]/80">{label}</span>
+          <span className="font-mono text-[12px] md:text-[13px] tracking-[0.12em] uppercase text-card/80">{label}</span>
           <h2 className={`${LIGHT} ${INK} mt-8 text-[36px] md:text-[48px] leading-[0.95] max-w-[14ch]`}>{title}</h2>
         </div>
         <ul className="px-6 md:px-16 pb-28 grid md:grid-cols-2 gap-10">
           {steps.map((st) => (
             <li key={st.img}>
-              <div className="relative aspect-[44/52] max-w-[440px] rounded-[16px] bg-[#f4f3ea]/[0.08] p-[13px]">
+              <div className="relative aspect-[44/52] max-w-[440px] rounded-[16px] bg-card/[0.08] p-[13px]">
                 <div className="relative w-full h-full overflow-hidden rounded-[4px]"><Image src={st.img} alt="" fill sizes="440px" className="object-cover" /></div>
               </div>
               <h3 className={`${LIGHT} ${INK} mt-5 text-[32px]`}><span dir={st.ltr ? 'ltr' : undefined}>{st.lines.join(' ')}</span></h3>
@@ -91,31 +92,31 @@ export default function ApprovalSteps({ id, label, title, steps }: { id?: string
   const name = s.lines.join(' ');
 
   return (
-    <section id={id} className="relative bg-[#1a1a17] text-[#f4f3ea]">
+    <section id={id} className="relative bg-foreground text-card">
       <div ref={trackRef} className="relative" style={{ height: `${n * 100 + 180}svh` }}>
         {/* --ft: where the card's top settles, --fh: its height, --lt: where
             the line starts under the label */}
         <div className="sticky top-0 h-[100svh] overflow-hidden [--ft:22svh] [--fh:36svh] [--lt:calc(13svh+24px)] md:[--ft:26svh] md:[--fh:58svh] md:[--lt:calc(11.5svh+26px)]">
           {/* The label, pinned near the top */}
-          <span className="absolute inset-x-0 top-[13svh] md:top-[11.5svh] text-center font-mono text-[12px] md:text-[14px] tracking-[0.08em] uppercase text-[#f4f3ea]/85">
+          <span className="absolute inset-x-0 top-[13svh] md:top-[11.5svh] text-center font-mono text-[12px] md:text-[14px] tracking-[0.08em] uppercase text-card/85">
             {label}
           </span>
 
           {/* The line, hanging from the label to the card (or past the
               bottom of the screen until the card arrives) */}
-          <motion.span className="absolute left-1/2 top-[var(--lt)] w-px bg-[#f4f3ea]/35" style={{ height: lineH }} aria-hidden="true" />
+          <motion.span className="absolute left-1/2 top-[var(--lt)] w-px bg-card/35" style={{ height: lineH }} aria-hidden="true" />
 
           {/* The heading in the middle, over the line */}
           <motion.div
             className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center px-6 text-[34px] sm:text-[42px] md:text-[48px]"
             style={{ opacity: introOpacity, scale: introScale, y: introY }}
           >
-            <h2 className={`${LIGHT} ${INK} leading-[0.95] text-center max-w-[12ch] bg-[#1a1a17] py-4`}><GrowText text={title} /></h2>
+            <h2 className={`${LIGHT} ${INK} leading-[0.95] text-center max-w-[12ch] bg-foreground py-4`}><GrowText text={title} /></h2>
           </motion.div>
 
           {/* The card, climbing into place */}
           <motion.div
-            className="absolute left-1/2 top-[var(--ft)] h-[var(--fh)] w-[calc(var(--fh)*0.846)] rounded-[16px] bg-[#f4f3ea]/[0.08] p-[10px] md:p-[13px]"
+            className="absolute left-1/2 top-[var(--ft)] h-[var(--fh)] w-[calc(var(--fh)*0.846)] rounded-[16px] bg-card/[0.08] p-[10px] md:p-[13px]"
             style={{ x: '-50%', y: frameY }}
           >
             <div className="relative w-full h-full overflow-hidden rounded-[4px]">
@@ -184,7 +185,7 @@ export default function ApprovalSteps({ id, label, title, steps }: { id?: string
             </div>
 
             {/* Numbered dots on the end edge */}
-            <nav className="pointer-events-auto absolute end-3 md:end-[5.5%] top-1/2 -translate-y-1/2 flex flex-col items-center gap-1 rounded-full border border-[#f4f3ea]/15 p-1.5" aria-label={label}>
+            <nav className="pointer-events-auto absolute end-3 md:end-[5.5%] top-1/2 -translate-y-1/2 flex flex-col items-center gap-1 rounded-full border border-card/15 p-1.5" aria-label={label}>
               {steps.map((st, i) => (
                 <button
                   key={st.img}
@@ -192,7 +193,7 @@ export default function ApprovalSteps({ id, label, title, steps }: { id?: string
                   onClick={() => jump(i)}
                   aria-label={st.lines.join(' ')}
                   aria-current={i === active ? 'step' : undefined}
-                  className={`w-8 h-8 md:w-9 md:h-9 rounded-full font-mono text-[12px] md:text-[13px] tabular-nums transition-colors duration-500 cursor-pointer focus-ring ${i === active ? 'bg-[#f4f3ea]/20 text-[#f4f3ea]' : 'text-[#f4f3ea]/55 hover:text-[#f4f3ea]'}`}
+                  className={`w-8 h-8 md:w-9 md:h-9 rounded-full font-mono text-[12px] md:text-[13px] tabular-nums transition-colors duration-500 cursor-pointer focus-ring ${i === active ? 'bg-card/20 text-card' : 'text-card/55 hover:text-card'}`}
                   dir="ltr"
                 >
                   {i + 1}

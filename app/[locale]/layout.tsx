@@ -1,29 +1,19 @@
 import type { Metadata } from "next";
 import { Inter_Tight, Newsreader } from "next/font/google";
-import localFont from "next/font/local";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import SmoothScroll from "@/components/SmoothScroll";
+import PageCurtain from "@/components/PageCurtain";
 import { routing } from "@/i18n/routing";
 import "lenis/dist/lenis.css";
 import "../globals.css";
 
-// Free stand-ins for ESR's licensed fonts: Inter Tight for FK Grotesk
-// (headings and body), Geist for Binnenland "Regular" (small labels).
 const interTight = Inter_Tight({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
   variable: "--font-sans",
-  display: "swap",
-});
-
-// Small labels (nav, eyebrows, buttons). Geist, SIL Open Font License.
-const geistLabel = localFont({
-  src: "../fonts/Geist-Variable-latin.woff2",
-  weight: "300 600",
-  variable: "--font-mono",
   display: "swap",
 });
 
@@ -35,13 +25,6 @@ const serif = Newsreader({
   display: "swap",
   fallback: ["Georgia", "Times New Roman", "serif"],
   adjustFontFallback: false,
-});
-
-const interTightHeading = Inter_Tight({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-heading",
-  display: "swap",
 });
 
 const siteUrl = "https://www.islandtoweruae.ae";
@@ -205,7 +188,7 @@ export default async function LocaleLayout({
       lang={locale}
       dir={dir}
       suppressHydrationWarning
-      className={`${interTight.variable} ${geistLabel.variable} ${interTightHeading.variable} ${serif.variable}`}
+      className={`${interTight.variable} ${serif.variable}`}
     >
       <head>
         <script
@@ -219,6 +202,7 @@ export default async function LocaleLayout({
           {children}
           <WhatsAppButton />
           <SmoothScroll />
+          <PageCurtain />
         </NextIntlClientProvider>
       </body>
     </html>

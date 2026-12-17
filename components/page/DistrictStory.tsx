@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { useReducedMotion } from '../lx/kit';
 import { Label } from '@/components/home/ui';
 import GrowText, { LIGHT } from '@/components/page/GrowText';
 
@@ -108,7 +109,7 @@ export default function DistrictStory({ label, title, steps, legend }: { label: 
                 >
                   <span className="font-mono text-[12px] text-accent" dir="ltr">0{i + 1} / 04</span>
                   <p className={`${LIGHT} mt-1 text-[24px] leading-[1.1]`}>{s.title}</p>
-                  <p className="mt-2 text-[15px] leading-[1.55] font-medium text-[#1a1a17]/70">{s.text}</p>
+                  <p className="mt-2 text-[15px] leading-[1.55] font-medium text-foreground/70">{s.text}</p>
                 </motion.div>
               ))}
             </div>
@@ -132,17 +133,17 @@ function Intro({ label, title }: { label: string; title: string }) {
 
 function StepList({ steps, active }: { steps: Step[]; active: number }) {
   return (
-    <ol className="mt-10 lg:mt-12 border-t border-[#1a1a17]/15">
+    <ol className="mt-10 lg:mt-12 border-t border-foreground/15">
       {steps.map((s, i) => {
         const on = active < 0 || i === active;
         const done = active >= 0 && i < active;
         return (
-          <li key={s.title} className="relative border-b border-[#1a1a17]/15 py-4 lg:py-5 grid grid-cols-[2.75rem_1fr] gap-x-2">
-            <span className={`pt-1 font-mono text-[12px] tabular-nums transition-colors duration-500 ${on ? 'text-accent' : 'text-[#1a1a17]/35'}`} dir="ltr">0{i + 1}</span>
+          <li key={s.title} className="relative border-b border-foreground/15 py-4 lg:py-5 grid grid-cols-[2.75rem_1fr] gap-x-2">
+            <span className={`pt-1 font-mono text-[12px] tabular-nums transition-colors duration-500 ${on ? 'text-accent' : 'text-foreground/35'}`} dir="ltr">0{i + 1}</span>
             <div>
-              <p className={`${LIGHT} text-[22px] lg:text-[24px] leading-[1.1] transition-colors duration-500 ${on ? 'text-[#1a1a17]' : done ? 'text-[#1a1a17]/55' : 'text-[#1a1a17]/30'}`}>{s.title}</p>
+              <p className={`${LIGHT} text-[22px] lg:text-[24px] leading-[1.1] transition-colors duration-500 ${on ? 'text-foreground' : done ? 'text-foreground/55' : 'text-foreground/30'}`}>{s.title}</p>
               <div className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${on ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
-                <p className="overflow-hidden text-[15px] leading-[1.55] font-medium text-[#1a1a17]/70 max-w-[40ch]">
+                <p className="overflow-hidden text-[15px] leading-[1.55] font-medium text-foreground/70 max-w-[40ch]">
                   <span className="block pt-2">{s.text}</span>
                 </p>
               </div>

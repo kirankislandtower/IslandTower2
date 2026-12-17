@@ -13,7 +13,7 @@ import { projects as allProjects, localizeProject, type Locale } from '@/lib/pro
 // sides, 60px tall, 16px corners, a solid sage-cream fill. Once the page
 // moves it tightens to a 600px pill in the centre; the links stay put and
 // the logo and the action slide in towards them.
-const BAR_BG = 'bg-[#e6e8dd]';
+const BAR_BG = 'bg-muted';
 const NARROW = 600;
 
 // Hovering "Pages" opens the bar into a panel, as on the reference: the
@@ -96,7 +96,7 @@ export default function HomeNav() {
     { href: '/news', label: t('insights') },
   ];
   const linkCls = (on: boolean) =>
-    `relative flex items-center gap-1.5 h-[40px] px-3.5 rounded-full transition-colors focus-ring cursor-pointer ${on ? 'text-[#1a1a17] font-medium' : 'text-[#1a1a17]/65 hover:text-[#1a1a17]'}`;
+    `relative flex items-center gap-1.5 h-[40px] px-3.5 rounded-full transition-colors focus-ring cursor-pointer ${on ? 'text-foreground font-medium' : 'text-foreground/65 hover:text-foreground'}`;
   const dot = <motion.span layoutId="nav-active" className="w-[5px] h-[5px] rounded-full bg-accent" transition={{ duration: 0.4, ease: EASE }} aria-hidden="true" />;
 
   return (
@@ -106,7 +106,7 @@ export default function HomeNav() {
         {mega && desktop && (
           <motion.div
             key="veil"
-            className="fixed inset-0 z-40 bg-[#1a1a17]/35 backdrop-blur-[10px]"
+            className="fixed inset-0 z-40 bg-foreground/35 backdrop-blur-[10px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -125,7 +125,7 @@ export default function HomeNav() {
           animate={{ width: desktop ? (narrow ? Math.min(NARROW, wide) : wide) : 'calc(100% - 24px)' }}
           transition={{ duration: 0.55, ease: EASE }}
           onMouseLeave={() => setMega(false)}
-          className={`pointer-events-auto relative rounded-[14px] md:rounded-[16px] ${BAR_BG} text-[#1a1a17] overflow-hidden`}
+          className={`pointer-events-auto relative rounded-[14px] md:rounded-[16px] ${BAR_BG} text-foreground overflow-hidden`}
         >
          <div className="relative h-[56px] md:h-[60px]">
           {/* Logo, start edge */}
@@ -144,7 +144,7 @@ export default function HomeNav() {
                     onClick={() => setMega((v) => !v)}
                     aria-expanded={mega}
                     aria-haspopup="true"
-                    className={`${linkCls(pagesActive)} ${mega ? 'bg-[#f4f3ea]' : ''}`}
+                    className={`${linkCls(pagesActive)} ${mega ? 'bg-card' : ''}`}
                   >
                     {pagesActive && dot}
                     {t('pages')}
@@ -179,7 +179,7 @@ export default function HomeNav() {
             </AnimatePresence>
             <Link
               href="/contact"
-              className="hidden md:inline-flex items-center h-[44px] px-5 rounded-full bg-[#1a1a17] text-[#f4f3ea] text-[14px] hover:bg-accent transition-colors focus-ring"
+              className="hidden md:inline-flex items-center h-[44px] px-5 rounded-full bg-foreground text-card text-[14px] hover:bg-accent transition-colors focus-ring"
             >
               {t('contact')}
             </Link>
@@ -188,7 +188,7 @@ export default function HomeNav() {
               onClick={() => setOpen(true)}
               aria-label={t('menu')}
               aria-expanded={open}
-              className="md:hidden inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-[#1a1a17] text-[#f4f3ea] cursor-pointer focus-ring"
+              className="md:hidden inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-foreground text-card cursor-pointer focus-ring"
             >
               <span className="relative block w-[14px] h-[6px]" aria-hidden="true">
                 <span className="absolute inset-x-0 top-0 h-px bg-current" />
@@ -209,20 +209,20 @@ export default function HomeNav() {
                 transition={{ duration: 0.5, ease: EASE }}
               >
                 <div className="px-4 pb-4 pt-6 grid grid-cols-[minmax(240px,0.36fr)_1fr] gap-8 lg:gap-10">
-                  <div className="border-t border-[#1a1a17]/15 pt-5">
+                  <div className="border-t border-foreground/15 pt-5">
                     <Label>{t('pagesLabel')}</Label>
                     <ul className="mt-6 flex flex-col gap-4">
                       {pageItems.map((it, i) => (
                         <motion.li key={it.href} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.04, duration: 0.4, ease: EASE }}>
                           <Link href={it.href} onClick={() => setMega(false)} className="group block focus-ring rounded-[6px]">
                             <span className={`block text-[18px] leading-[1.3] tracking-[-0.01em] transition-colors group-hover:text-accent ${isActive(it.href) ? 'text-accent' : ''}`}>{it.label}</span>
-                            <span className="mt-1 block text-[14px] leading-[1.45] text-[#1a1a17]/60">{it.desc}</span>
+                            <span className="mt-1 block text-[14px] leading-[1.45] text-foreground/60">{it.desc}</span>
                           </Link>
                         </motion.li>
                       ))}
                     </ul>
                   </div>
-                  <div className="border-t border-[#1a1a17]/15 pt-5">
+                  <div className="border-t border-foreground/15 pt-5">
                     <div className="flex items-center justify-between gap-4">
                       <Label>{t('featured')}</Label>
                       <Link href="/projects" onClick={() => setMega(false)} className="text-[11px] font-medium tracking-[0.08em] uppercase underline underline-offset-4 hover:text-accent transition-colors focus-ring">{t('showAll')}</Link>
@@ -230,14 +230,14 @@ export default function HomeNav() {
                     <div className="mt-6 grid grid-cols-2 gap-4">
                       {featured.map((f, i) => (
                         <motion.div key={f.slug} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.06, duration: 0.5, ease: EASE }}>
-                          <Link href={`/projects/${f.slug}`} onClick={() => setMega(false)} className="group relative block aspect-[5/4] max-h-[52vh] w-full overflow-hidden rounded-[10px] bg-[#1a1a17] text-[#f4f3ea] focus-ring">
+                          <Link href={`/projects/${f.slug}`} onClick={() => setMega(false)} className="group relative block aspect-[5/4] max-h-[52vh] w-full overflow-hidden rounded-[10px] bg-foreground text-card focus-ring">
                             <Image src={MEGA_IMAGE[f.slug] ?? f.image} alt="" fill sizes="35vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/35" aria-hidden="true" />
                             {f.client && <span className="absolute top-5 start-5 text-[24px] font-medium tracking-[-0.01em]">{f.client}</span>}
                             <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4">
                               <div className="min-w-0 border-s border-accent ps-4">
                                 <span className={`block font-serif leading-[1.05] tracking-[-0.02em] ${locale === 'ar' ? 'text-[24px] lg:text-[30px]' : 'text-[26px] lg:text-[34px] xl:text-[40px] whitespace-nowrap'}`}>{f.contractValue}</span>
-                                <span className="mt-2 block text-[13px] text-[#f4f3ea]/75">{t('contractValue')} · {f.title.split(/\s[—–-]\s/)[0]}</span>
+                                <span className="mt-2 block text-[13px] text-card/75">{t('contractValue')} · {f.title.split(/\s[—–-]\s/)[0]}</span>
                               </div>
                               <span className="shrink-0 inline-flex items-center gap-2 text-[14px]">
                                 {t('readCase')}
@@ -260,7 +260,7 @@ export default function HomeNav() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[60] bg-[#f4f3ea] text-[#1a1a17] flex flex-col px-[18px] pt-5 pb-8"
+            className="fixed inset-0 z-[60] bg-card text-foreground flex flex-col px-[18px] pt-5 pb-8"
             initial={{ clipPath: 'inset(0 0 100% 0)' }}
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)' }}
@@ -271,7 +271,7 @@ export default function HomeNav() {
           >
             <div className="flex items-center justify-between h-[46px]">
               <Image src="/images/logo/island-tower-logo-dark.png" alt="" width={267} height={39} className="h-[18px] w-auto" />
-              <button type="button" onClick={() => setOpen(false)} className="h-[40px] px-4 rounded-full bg-[#1a1a17] text-[#f4f3ea] text-[14px] cursor-pointer focus-ring">
+              <button type="button" onClick={() => setOpen(false)} className="h-[40px] px-4 rounded-full bg-foreground text-card text-[14px] cursor-pointer focus-ring">
                 {t('close')}
               </button>
             </div>
@@ -282,7 +282,7 @@ export default function HomeNav() {
                     href={l.href}
                     onClick={() => setOpen(false)}
                     aria-current={isActive(l.href) ? 'page' : undefined}
-                    className={`flex items-center gap-3 font-serif text-[38px] leading-[1.2] tracking-[-0.015em] focus-ring ${isActive(l.href) ? 'text-[#1a1a17]' : 'text-[#1a1a17]/45'}`}
+                    className={`flex items-center gap-3 font-serif text-[38px] leading-[1.2] tracking-[-0.015em] focus-ring ${isActive(l.href) ? 'text-foreground' : 'text-foreground/45'}`}
                   >
                     {isActive(l.href) && <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />}
                     {l.label}

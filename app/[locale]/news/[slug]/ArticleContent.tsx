@@ -1,10 +1,12 @@
 'use client';
 
+import { FRAME as GUTTER } from '@/components/era/kit';
+
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { GUTTER, Label, Rise, SERIF } from '@/components/home/ui';
-import { BlurWords, PageShell, Photo, StoryCard } from '@/components/page/kit';
+import { Label, Rise, SERIF } from '@/components/home/ui';
+import { RevealWords, PageShell, Photo, StoryCard } from '@/components/page/kit';
 import { articles, localizeArticle, type Locale, type LocalizedArticle } from '@/lib/news';
 
 // One article, as the reference's post: date and title on the left with the
@@ -13,7 +15,7 @@ import { articles, localizeArticle, type Locale, type LocalizedArticle } from '@
 const siteUrl = 'https://www.islandtoweruae.ae';
 
 function formatDate(d: string, locale: Locale) {
-  return new Date(d).toLocaleDateString(locale === 'ar' ? 'ar' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  return new Date(d).toLocaleDateString(locale === 'ar' ? 'ar' : 'en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
 }
 
 export default function ArticleContent({ article }: { article: LocalizedArticle }) {
@@ -25,23 +27,23 @@ export default function ArticleContent({ article }: { article: LocalizedArticle 
   const url = `${siteUrl}${locale === 'ar' ? '/ar' : ''}/news/${article.slug}`;
   const [lead, ...body] = article.content;
 
-  const SHARE = 'inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#1a1a17]/15 hover:bg-[#1a1a17] hover:text-[#f4f3ea] transition-colors focus-ring cursor-pointer';
+  const SHARE = 'inline-flex items-center justify-center w-9 h-9 rounded-full border border-foreground/15 hover:bg-foreground hover:text-card transition-colors focus-ring cursor-pointer';
 
   return (
     <PageShell>
-      <section className={`${GUTTER} pt-[100px] md:pt-[100px]`}>
+      <section className={`${GUTTER} pt-28 md:pt-36 md:pt-28 md:pt-36`}>
         <div className="grid md:grid-cols-2 gap-8 md:gap-10 items-stretch">
           <div className="flex flex-col justify-center pt-8 md:pt-0">
-            <Link href="/news" className="inline-flex w-fit items-center gap-2 text-[13px] font-medium text-[#1a1a17]/60 hover:text-[#1a1a17] transition-colors focus-ring">
+            <Link href="/news" className="inline-flex w-fit items-center gap-2 text-[13px] font-medium text-foreground/60 hover:text-foreground transition-colors focus-ring">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="rtl:-scale-x-100"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>
               {t('allInsights')}
             </Link>
             <div className="mt-10"><Label>{formatDate(article.date, locale)} · {article.category}</Label></div>
-            <h1 className={`${SERIF} mt-6 text-[36px] leading-[40px] sm:text-[48px] sm:leading-[52px] md:text-[48px] md:leading-[52px] md:tracking-[-1.5px] max-w-[20ch] text-balance`}>
-              <BlurWords text={article.title} />
+            <h1 className={`${SERIF} mt-6 text-[clamp(2.25rem,4.2vw,6rem)] leading-[1.06] rtl:leading-tight max-w-[20ch] text-balance`}>
+              <RevealWords text={article.title} />
             </h1>
           </div>
-          <Photo src={article.image} alt={article.title} className="aspect-[4/5] md:aspect-auto md:min-h-[640px]" sizes="(min-width: 768px) 50vw, 100vw" priority />
+          <Photo src={article.image} alt={article.title} className="aspect-[5/4] md:aspect-auto md:min-h-[640px]" sizes="(min-width: 768px) 50vw, 100vw" priority />
         </div>
       </section>
 
@@ -51,11 +53,11 @@ export default function ArticleContent({ article }: { article: LocalizedArticle 
           {lead && <Rise delay={0.04}><p className="mt-8 text-[20px] md:text-[24px] leading-[1.35] font-medium tracking-[-0.01em]">{lead}</p></Rise>}
           <div className="mt-8 flex flex-col gap-5">
             {body.map((para, i) => (
-              <Rise key={i}><p className="text-[16px] leading-[26px] font-medium text-[#1a1a17]/80">{para}</p></Rise>
+              <Rise key={i}><p className="text-[16px] leading-[26px] font-medium text-foreground/80">{para}</p></Rise>
             ))}
           </div>
 
-          <div className="mt-14 pt-6 border-t border-[#1a1a17]/12 flex items-center justify-between gap-4">
+          <div className="mt-14 pt-6 border-t border-foreground/[0.12] flex items-center justify-between gap-4">
             <Label>{t('share')}</Label>
             <div className="flex items-center gap-2">
               <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={SHARE}>
@@ -84,7 +86,7 @@ export default function ArticleContent({ article }: { article: LocalizedArticle 
       </section>
 
       <section className={`${GUTTER} pb-28 md:pb-44`}>
-        <div className="border-t border-[#1a1a17]/12 pt-5">
+        <div className="border-t border-foreground/[0.12] pt-5">
           <Rise><Label>{t('moreInsights')}</Label></Rise>
           <div className="mt-10 grid md:grid-cols-2 gap-3">
             {more.map((a) => (

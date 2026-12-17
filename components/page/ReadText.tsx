@@ -1,7 +1,8 @@
 'use client';
 
 import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { useReducedMotion } from '../lx/kit';
 
 // A paragraph that fills in as it is read: every word starts faint and turns
 // to full ink in order as the paragraph moves up the screen, so the colour

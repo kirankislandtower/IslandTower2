@@ -2,6 +2,8 @@ import type { Config } from 'tailwindcss'
 
 // Theme colours are CSS variables; color-mix keeps opacity modifiers
 // (text-foreground/70, bg-accent/90…) working with them.
+const sans = ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif']
+
 const config: Config = {
   content: [
     './app/**/*.{js,ts,jsx,tsx,mdx}',
@@ -27,10 +29,11 @@ const config: Config = {
         border: 'color-mix(in srgb, var(--color-border) calc(<alpha-value> * 100%), transparent)',
       },
       fontFamily: {
-        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
-        heading: ['var(--font-heading)', 'var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: sans,
+        mono: sans,
+        heading: sans,
         serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        deco: sans,
       },
       boxShadow: {
         sm: '0 1px 2px 0 rgb(33 31 28 / 0.06)',

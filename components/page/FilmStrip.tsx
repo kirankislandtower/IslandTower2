@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { useReducedMotion } from '../lx/kit';
 
 export type Frame = { src: string; caption: string; wide?: boolean };
 
@@ -42,8 +43,8 @@ export default function FilmStrip({ frames, dir = 'ltr' }: { frames: Frame[]; di
           <FrameCard key={f.src} frame={f} i={i} drift={drift} />
         ))}
       </motion.div>
-      <div className="mx-[18px] md:mx-6 lg:mx-8 mt-8 md:mt-10 h-px bg-[#f4f3ea]/15 overflow-hidden">
-        <motion.div className="h-full bg-[#f4f3ea]/70 origin-left rtl:origin-right" style={{ scaleX: bar }} />
+      <div className="mx-[18px] md:mx-6 lg:mx-8 mt-8 md:mt-10 h-px bg-card/15 overflow-hidden">
+        <motion.div className="h-full bg-card/70 origin-left rtl:origin-right" style={{ scaleX: bar }} />
       </div>
       </div>
     </div>
@@ -53,14 +54,14 @@ export default function FilmStrip({ frames, dir = 'ltr' }: { frames: Frame[]; di
 function FrameCard({ frame, i, drift }: { frame: Frame; i: number; drift: MotionValue<string> }) {
   return (
     <figure className={`shrink-0 ${frame.wide ? 'w-[82vw] sm:w-[60vw] md:w-[44vw] lg:w-[36vw]' : 'w-[62vw] sm:w-[42vw] md:w-[28vw] lg:w-[23vw]'}`}>
-      <div className="relative h-[50svh] md:h-[56svh] max-h-[560px] min-h-[300px] overflow-hidden rounded-[10px] bg-[#f4f3ea]/5">
+      <div className="relative h-[50svh] md:h-[56svh] max-h-[560px] min-h-[300px] overflow-hidden rounded-[10px] bg-card/5">
         <motion.div className="absolute inset-y-0 -inset-x-[8%]" style={{ x: drift }}>
           <Image src={frame.src} alt={frame.caption} fill sizes="(min-width: 768px) 36vw, 82vw" className="object-cover" />
         </motion.div>
       </div>
-      <figcaption className="mt-4 flex items-baseline gap-3 border-t border-[#f4f3ea]/15 pt-3 text-[13px] md:text-[14px] font-medium">
-        <span className="tabular-nums text-[#f4f3ea]/45" dir="ltr">{String(i + 1).padStart(2, '0')}</span>
-        <span className="text-[#f4f3ea]/85">{frame.caption}</span>
+      <figcaption className="mt-4 flex items-baseline gap-3 border-t border-card/15 pt-3 text-[13px] md:text-[14px] font-medium">
+        <span className="tabular-nums text-card/45" dir="ltr">{String(i + 1).padStart(2, '0')}</span>
+        <span className="text-card/85">{frame.caption}</span>
       </figcaption>
     </figure>
   );

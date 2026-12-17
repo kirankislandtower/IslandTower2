@@ -3,18 +3,24 @@
 @tailwind utilities;
 
 :root {
-  --color-primary: #64748b;
-  --color-on-primary: #ffffff;
-  --color-secondary: #94a3b8;
-  --color-accent: #dc2626;
+  --color-background: #f8f8f3;
+  --color-card: #f4f3ea;
+  --color-muted: #efede4;
+  --color-border: #dedbd1;
+  --color-foreground: #1a1a17;
+  --color-muted-foreground: #56544b;
+  --color-primary: var(--color-foreground);
+  --color-secondary: var(--color-muted-foreground);
+  --color-on-primary: var(--color-background);
+  --color-accent: #ed1c25;
   --color-on-accent: #ffffff;
-  --color-background: #faf9f6;
-  --color-foreground: #211f1c;
-  --color-card: #ffffff;
-  --color-muted: #f2efe9;
-  --color-muted-foreground: #6b6459;
-  --color-border: #e6e1d8;
 }
+
+html[lang="ar"] {
+  --font-serif: var(--font-sans), Tahoma, Arial, sans-serif;
+}
+
+[dir="rtl"], [dir="rtl"] * { letter-spacing: 0 !important; }
 
 * {
   margin: 0;
@@ -35,16 +41,11 @@ body {
   overflow-x: clip;
 }
 
-/* Elevated display typography: every heading site-wide picks up the
-   Archivo headline face automatically, layered under whatever
-   Tailwind size/weight/tracking utilities a given heading already uses.
-   This upgrades every page's typography from one place instead of
-   touching each component's className. */
 h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-heading), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -0.01em;
 }
 
@@ -148,4 +149,37 @@ h4 {
 .dc-flow-back { animation: dc-flow 1.1s linear infinite reverse; }
 @media (prefers-reduced-motion: reduce) {
   .dc-flow, .dc-flow-back { animation: none; }
+}
+
+/* Home: the "continue to scroll" band that leads to the next page */
+@keyframes lx-band {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Home (Era): the scroll-down chevron bobbing */
+@keyframes era-bob {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(3px); }
+}
+
+/* Line drawings (components/era/Drawings.tsx): main strokes in the logo
+   red, details softer, chilled water as running dashes. They draw in only
+   once the script has armed them, so without it they show complete. */
+.ld-dark { --ld-m: var(--color-accent); --ld-s: rgba(255, 255, 255, 0.32); --ld-f: #ffffff; }
+.ld-light { --ld-m: var(--color-foreground); --ld-s: rgba(11, 11, 12, 0.3); --ld-f: var(--color-accent); }
+.ld .ld-m { stroke: var(--ld-m); stroke-width: 1.3; }
+.ld .ld-s { stroke: var(--ld-s); stroke-width: 0.8; }
+.ld .ld-f { stroke: var(--ld-f); stroke-width: 2; }
+.ld .ld-t { fill: var(--ld-s); font-family: var(--font-sans), sans-serif; font-size: 13px; letter-spacing: 0.12em; }
+.ld.armed .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.ld.armed.in .draw { stroke-dashoffset: 0; }
+.ld .flow { stroke-dasharray: 0.014 0.05; animation: ld-flow 5s linear infinite; }
+.ld.armed .ld-f, .ld.armed .ld-t { opacity: 0; transition: opacity 1s ease 1.6s; }
+.ld.armed.in .ld-f, .ld.armed.in .ld-t { opacity: 1; }
+@keyframes ld-flow { to { stroke-dashoffset: -0.64; } }
+@media (prefers-reduced-motion: reduce) {
+  .ld.armed .draw { stroke-dashoffset: 0; transition: none; }
+  .ld.armed .ld-f, .ld.armed .ld-t { opacity: 1; transition: none; }
+  .ld .flow { animation: none; }
 }

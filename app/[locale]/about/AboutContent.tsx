@@ -1,8 +1,10 @@
 'use client';
 
+import { FRAME as GUTTER } from '@/components/era/kit';
+
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
-import { GUTTER, Label, Rise, SERIF } from '@/components/home/ui';
+import { Label, Rise, SERIF } from '@/components/home/ui';
 import { CARD, PageShell, Photo } from '@/components/page/kit';
 import FocusText from '@/components/page/FocusText';
 import ReadText from '@/components/page/ReadText';
@@ -79,6 +81,7 @@ export default function AboutContent() {
   return (
     <PageShell>
       <ScatterHero
+        label={t('eyebrow')}
         title={t('heroBig')}
         line={t('heroLine')}
         linkLabel={t('heroScroll')}
@@ -88,24 +91,24 @@ export default function AboutContent() {
       />
 
       {/* Story on dark ground */}
-      <section id="story" className="bg-[#1a1a17] text-[#f4f3ea] pt-28 md:pt-44 pb-28 md:pb-44 [overflow-x:clip] scroll-mt-0">
+      <section id="story" data-reveal="off" className="bg-foreground text-card pt-28 md:pt-44 pb-28 md:pb-44 [overflow-x:clip] scroll-mt-0">
         <div className={`${GUTTER} grid md:grid-cols-2 gap-10`}>
           {/* The founding year, carrying the left half */}
           <div className="flex flex-col">
             <Rise><Label light>{t('storyEyebrow')}</Label></Rise>
             <Rise delay={0.06}>
-              <span className={`${SERIF} block mt-8 md:mt-10 text-[96px] md:text-[160px] lg:text-[200px] leading-[0.85] tracking-[-0.04em] text-[#f4f3ea]`} dir="ltr">
+              <span className={`${SERIF} block mt-8 md:mt-10 text-[96px] md:text-[160px] lg:text-[200px] leading-[0.85] tracking-[-0.04em] text-card`} dir="ltr">
                 2003
               </span>
             </Rise>
             <Rise delay={0.1}>
-              <p className="mt-6 text-[15px] leading-[1.55] font-medium text-[#f4f3ea]/70 max-w-[38ch]">
-                <span className="text-[#f4f3ea]">{t('milestone1Label')}.</span> {t('milestone1Text')}
+              <p className="mt-6 text-[15px] leading-[1.55] font-medium text-card/70 max-w-[38ch]">
+                <span className="text-card">{t('milestone1Label')}.</span> {t('milestone1Text')}
               </p>
             </Rise>
             <Rise delay={0.14} className="mt-8 flex flex-wrap gap-2">
               {[t('rtaCode'), 'ISO 9001 · 14001 · 45001', `${years}+ ${t('stat1')}`].map((c) => (
-                <span key={c} className="inline-flex items-center gap-2 h-8 px-3.5 rounded-full border border-[#f4f3ea]/20 text-[12px] font-medium text-[#f4f3ea]/85">
+                <span key={c} className="inline-flex items-center gap-2 h-8 px-3.5 rounded-full border border-card/20 text-[12px] font-medium text-card/85">
                   <span className="w-[5px] h-[5px] rounded-full bg-accent" aria-hidden="true" />
                   {c}
                 </span>
@@ -114,8 +117,8 @@ export default function AboutContent() {
           </div>
           <div className="flex flex-col gap-6 max-w-[560px]">
             <FocusText as="h2" text={t('storyHeadline')} className={`${SERIF} text-[28px] md:text-[34px] leading-[1.2]`} />
-            <ReadText text={t('storyP1')} className="text-[16px] md:text-[18px] leading-[1.6] font-medium text-[#f4f3ea]" />
-            <ReadText text={t('storyP2')} className="text-[16px] md:text-[18px] leading-[1.6] font-medium text-[#f4f3ea]" />
+            <ReadText text={t('storyP1')} className="text-[16px] md:text-[18px] leading-[1.6] font-medium text-card" />
+            <ReadText text={t('storyP2')} className="text-[16px] md:text-[18px] leading-[1.6] font-medium text-card" />
           </div>
         </div>
 
@@ -127,13 +130,13 @@ export default function AboutContent() {
         <div className={`${GUTTER} mt-24 md:mt-32`}>
           {stats.map((s, i) => (
             <Rise key={s.label} delay={i * 0.05}>
-              <div className="grid grid-cols-[1fr_auto] md:grid-cols-2 items-center gap-6 border-t border-[#f4f3ea]/15 py-6 md:py-7">
+              <div className="grid grid-cols-[1fr_auto] md:grid-cols-2 items-center gap-6 border-t border-card/15 py-6 md:py-7">
                 <Label light>{s.label}</Label>
                 <span className={`${SERIF} text-[40px] md:text-[56px] leading-none`} dir="ltr">{s.value}</span>
               </div>
             </Rise>
           ))}
-          <div className="border-t border-[#f4f3ea]/15" />
+          <div className="border-t border-card/15" />
         </div>
       </section>
 
@@ -156,13 +159,13 @@ export default function AboutContent() {
 
       {/* Milestones, stacked */}
       <section className={`${GUTTER} pt-20 md:pt-32 pb-28 md:pb-44`}>
-        <div className="border-t border-[#1a1a17]/12 pt-5 grid md:grid-cols-2 gap-10 lg:gap-14 items-start">
+        <div className="border-t border-foreground/[0.12] pt-5 grid md:grid-cols-2 gap-10 lg:gap-14 items-start">
           {/* Left column stays in view while the milestones pass */}
           <div className="md:sticky md:top-28 flex flex-col gap-8">
             <div>
               <Rise><Label>{t('timelineEyebrow')}</Label></Rise>
               <Rise delay={0.04}><h2 className={`${SERIF} mt-6 text-[30px] md:text-[40px] leading-[1.15]`}>{t('timelineHeadline')}</h2></Rise>
-              <Rise delay={0.08}><p className="mt-5 text-[16px] leading-[24px] font-medium text-[#1a1a17]/75 max-w-[48ch]">{t('subtitle')}</p></Rise>
+              <Rise delay={0.08}><p className="mt-5 text-[16px] leading-[24px] font-medium text-foreground/75 max-w-[48ch]">{t('subtitle')}</p></Rise>
             </div>
             <Photo src="/images/about-banner-dubai.jpg" alt={t('milestone4Label')} className="hidden md:block aspect-[4/3] max-h-[52vh]" sizes="50vw" />
           </div>
@@ -171,9 +174,9 @@ export default function AboutContent() {
               {milestones.map((m, i) => (
                 <Rise key={i} delay={0.04}>
                   <li className={`rounded-[10px] ${CARD} p-5 md:p-6`}>
-                    <span className="text-[11px] tracking-[0.08em] uppercase font-medium text-[#3f403c]" dir="ltr">{m.year}</span>
+                    <span className="text-[11px] tracking-[0.08em] uppercase font-medium text-muted-foreground" dir="ltr">{m.year}</span>
                     <h3 className="mt-3 text-[18px] md:text-[20px] font-medium tracking-[-0.01em]">{m.label}</h3>
-                    <p className="mt-2 text-[14px] leading-[1.55] font-medium text-[#1a1a17]/70 max-w-[52ch]">{m.text}</p>
+                    <p className="mt-2 text-[14px] leading-[1.55] font-medium text-foreground/70 max-w-[52ch]">{m.text}</p>
                   </li>
                 </Rise>
               ))}
@@ -193,7 +196,7 @@ export default function AboutContent() {
           fades to transparent at the bottom, so it sits on the card's floor. */}
       <section className={`${GUTTER} pt-20 md:pt-32 pb-28 md:pb-44`}>
         <Rise>
-          <Parallax scale={[0.84, 1]} y={[120, -60]} className="relative overflow-hidden rounded-[14px] md:rounded-[20px] bg-[#050505] text-[#f4f3ea] max-w-[1200px] mx-auto">
+          <Parallax scale={[0.84, 1]} y={[120, -60]} className="relative overflow-hidden rounded-[14px] md:rounded-[20px] bg-[#050505] text-card max-w-[1200px] mx-auto">
             <Parallax y={[-200, 200]} className="absolute inset-0 pointer-events-none">
             <div
               className="absolute inset-0 pointer-events-none hidden lg:block"
@@ -218,16 +221,16 @@ export default function AboutContent() {
                     key={i}
                     className={i === 0
                       ? 'mt-7 text-[17px] md:text-[18px] leading-[1.45] font-medium tracking-[-0.01em] max-w-[56ch] text-balance'
-                      : 'mt-4 text-[14px] md:text-[15px] leading-[24px] text-[#f4f3ea]/65 max-w-[60ch]'}
+                      : 'mt-4 text-[14px] md:text-[15px] leading-[24px] text-card/65 max-w-[60ch]'}
                   >
                     {i === 0 ? para.replace(/\bI am\b/, 'I\u00A0am') : para}
                   </p>
                 ))}
 
-                <div className="mt-7 pt-6 border-t border-[#f4f3ea]/12 max-w-[60ch]">
+                <div className="mt-7 pt-6 border-t border-card/[0.12] max-w-[60ch]">
                   <p className="text-[16px] font-medium">{t('chairmanName')}</p>
-                  <p className="mt-1 text-[11px] tracking-[0.14em] uppercase font-medium text-[#f4f3ea]/50">{t('chairmanTitle')} · {t('chairmanOrg')}</p>
-                  <p className="mt-3 text-[12px] leading-[1.6] text-[#f4f3ea]/45">{t('chairmanBio')}</p>
+                  <p className="mt-1 text-[11px] tracking-[0.14em] uppercase font-medium text-card/50">{t('chairmanTitle')} · {t('chairmanOrg')}</p>
+                  <p className="mt-3 text-[12px] leading-[1.6] text-card/45">{t('chairmanBio')}</p>
                 </div>
               </Parallax>
 
@@ -257,7 +260,7 @@ export default function AboutContent() {
             ].map((b, i) => (
               <div
                 key={b.k}
-                className={`group relative p-6 sm:p-9 lg:p-12 flex flex-col ${i === 1 ? 'border-t md:border-t-0 md:border-s border-[#1a1a17]/10' : ''}`}
+                className={`group relative p-6 sm:p-9 lg:p-12 flex flex-col ${i === 1 ? 'border-t md:border-t-0 md:border-s border-foreground/10' : ''}`}
               >
                 <div className="flex items-start justify-between gap-6">
                   <Label>{b.k}</Label>
@@ -271,7 +274,7 @@ export default function AboutContent() {
                 </div>
                 <div className="mt-8 md:mt-10">
                   <span className="block w-10 h-[2px] bg-accent transition-all duration-500 group-hover:w-16" aria-hidden="true" />
-                  <p className={`${SERIF} mt-6 text-[21px] sm:text-[23px] lg:text-[26px] leading-[1.32] tracking-[-0.015em] text-[#1a1a17] max-w-[28ch]`}>{b.v}</p>
+                  <p className={`${SERIF} mt-6 text-[21px] sm:text-[23px] lg:text-[26px] leading-[1.32] tracking-[-0.015em] text-foreground max-w-[28ch]`}>{b.v}</p>
                 </div>
               </div>
             ))}

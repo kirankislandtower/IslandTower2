@@ -1,8 +1,10 @@
 'use client';
 
+import { FRAME as GUTTER } from '@/components/era/kit';
+
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
-import { GUTTER, Label, Pill, Rise } from '@/components/home/ui';
+import { Drift, Label, Pill, Rise } from '@/components/home/ui';
 import { LetsTalk, PageShell, StoryCard, useQuote } from '@/components/page/kit';
 import ScatterHero from '@/components/page/ScatterHero';
 import GrowText, { LIGHT } from '@/components/page/GrowText';
@@ -31,7 +33,7 @@ function Heading({ label, title, light = false }: { label: string; title: string
   return (
     <div>
       <Rise><Label light={light}>{label}</Label></Rise>
-      <h2 className={`${LIGHT} mt-5 text-[38px] sm:text-[48px] lg:text-[clamp(48px,4.2vw,68px)] leading-[1] max-w-[16ch] ${light ? 'text-[#f4f3ea]' : ''}`}>
+      <h2 className={`${LIGHT} mt-5 text-[38px] sm:text-[48px] lg:text-[clamp(48px,4.2vw,68px)] leading-[1] max-w-[16ch] ${light ? 'text-card' : ''}`}>
         <GrowText text={title} />
       </h2>
     </div>
@@ -72,6 +74,7 @@ export default function ServicesContent() {
   return (
     <PageShell>
       <ScatterHero
+        label={t('eyebrow')}
         title={t('heroBig')}
         line={t('subtitle')}
         linkLabel={t('heroScroll')}
@@ -114,22 +117,24 @@ export default function ServicesContent() {
       </section>
 
       {/* MEP, on dark ground: photo cards */}
-      <section id="mep" className="bg-[#1a1a17] text-[#f4f3ea] py-28 md:py-40 scroll-mt-0">
+      <section id="mep" className="bg-foreground text-card py-28 md:py-40 scroll-mt-0">
         <div className={`${GUTTER}`}>
           <div className="grid lg:grid-cols-2 gap-8 items-end">
             <Heading label={t('mepEyebrow')} title={t('mepHeadline')} light />
-            <Rise delay={0.1}><p className="text-[16px] md:text-[17px] leading-[1.6] font-medium text-[#f4f3ea]/70 max-w-[52ch]">{t('mepDescription')}</p></Rise>
+            <Rise delay={0.1}><p className="text-[16px] md:text-[17px] leading-[1.6] font-medium text-card/70 max-w-[52ch]">{t('mepDescription')}</p></Rise>
           </div>
           <div className="mt-14 md:mt-20 grid sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
             {mep.map((s, i) => (
               <Rise key={s.title} delay={(i % 3) * 0.06}>
-                <article className="group relative h-full min-h-[420px] md:min-h-[480px] overflow-hidden rounded-[14px] bg-[#f4f3ea]/[0.06] transition-transform duration-500 ease-out hover:-translate-y-0.5">
-                  <Image src={s.img} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a17] via-[#1a1a17]/55 to-[#1a1a17]/0" aria-hidden="true" />
+                <article className="group relative h-full min-h-[420px] md:min-h-[480px] overflow-hidden rounded-[14px] bg-card/[0.06] transition-transform duration-500 ease-out hover:-translate-y-0.5">
+                  <Drift amount={i % 2 ? 7 : 10}>
+                    <Image src={s.img} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+                  </Drift>
+                  <div className="absolute inset-0 bg-gradient-to-t from-foreground via-foreground/55 to-foreground/0" aria-hidden="true" />
                   <div className="absolute inset-x-5 md:inset-x-6 bottom-5 md:bottom-6">
-                    <span className="font-mono text-[12px] tabular-nums text-[#f4f3ea]/55" dir="ltr">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="font-mono text-[12px] tabular-nums text-card/55" dir="ltr">{String(i + 1).padStart(2, '0')}</span>
                     <h3 className={`${LIGHT} mt-2 text-[26px] md:text-[30px] leading-[1.02]`}>{s.title}</h3>
-                    <p className="mt-3 text-[14px] leading-[1.55] font-medium text-[#f4f3ea]/75">{s.desc}</p>
+                    <p className="mt-3 text-[14px] leading-[1.55] font-medium text-card/75">{s.desc}</p>
                   </div>
                 </article>
               </Rise>
@@ -142,19 +147,21 @@ export default function ServicesContent() {
       <section className={`${GUTTER} py-28 md:py-44`}>
         <div className="grid lg:grid-cols-2 gap-8 items-end">
           <Heading label={t('equipEyebrow')} title={t('equipHeadline')} />
-          <Rise delay={0.1}><p className="text-[16px] md:text-[17px] leading-[1.6] font-medium text-[#1a1a17]/75 max-w-[52ch]">{t('equipDescription')}</p></Rise>
+          <Rise delay={0.1}><p className="text-[16px] md:text-[17px] leading-[1.6] font-medium text-foreground/75 max-w-[52ch]">{t('equipDescription')}</p></Rise>
         </div>
         <div className="mt-14 md:mt-20 grid md:grid-cols-3 gap-3 md:gap-4">
           {equipment.map((e, i) => (
             <Rise key={e.label} delay={i * 0.06}>
-              <div className="group relative aspect-[4/5] md:aspect-[3/4] overflow-hidden rounded-[14px] bg-[#1a1a17] text-[#f4f3ea]">
-                <Image src={e.img} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+              <div className="group relative aspect-[4/5] md:aspect-[3/4] overflow-hidden rounded-[14px] bg-foreground text-card">
+                <Drift amount={8}>
+                  <Image src={e.img} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+                </Drift>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" aria-hidden="true" />
                 <div className="absolute inset-x-5 md:inset-x-6 bottom-5 md:bottom-6">
                   <span className={`${LIGHT} text-[52px] md:text-[64px] leading-none`} dir="ltr">
                     {e.value}<span className="text-[22px] ms-1.5">{e.unit}</span>
                   </span>
-                  <p className="mt-3 text-[13px] md:text-[14px] font-medium text-[#f4f3ea]/85">{e.label}</p>
+                  <p className="mt-3 text-[13px] md:text-[14px] font-medium text-card/85">{e.label}</p>
                 </div>
               </div>
             </Rise>
@@ -164,7 +171,7 @@ export default function ServicesContent() {
 
       {/* Recent work */}
       <section className={`${GUTTER} pb-28 md:pb-44`}>
-        <div className="border-t border-[#1a1a17]/12 pt-5 flex flex-wrap items-end justify-between gap-6">
+        <div className="border-t border-foreground/[0.12] pt-5 flex flex-wrap items-end justify-between gap-6">
           <Heading label={p('landmarks')} title={t('relatedHeadline')} />
           <Rise><Pill href="/projects">{t('allProjects')}</Pill></Rise>
         </div>

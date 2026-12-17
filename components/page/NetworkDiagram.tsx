@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useReducedMotion } from '../lx/kit';
 
 type Labels = { plant: string; mains: string; ets: string; buildings: string };
 
@@ -110,7 +111,7 @@ export default function NetworkDiagram({ labels, seed = 2003 }: { labels: Labels
   const reach = (b: Branch) => 0.25 + ((b.fx - startX) / (endX - startX)) * 1.3; // when the main reaches a branch
 
   return (
-    <div className="relative overflow-hidden rounded-[18px] md:rounded-[22px] bg-[#1a1a17] text-[#f4f3ea] p-4 sm:p-6 md:p-8">
+    <div className="relative overflow-hidden rounded-[18px] md:rounded-[22px] bg-foreground text-card p-4 sm:p-6 md:p-8">
       {/* A soft red glow behind the plant and a cool one across the network */}
       <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(40% 55% at 10% 50%, rgba(220,38,38,0.16), transparent 70%), radial-gradient(60% 70% at 70% 50%, rgba(156,201,238,0.07), transparent 70%)' }} aria-hidden="true" />
 
@@ -178,11 +179,11 @@ export default function NetworkDiagram({ labels, seed = 2003 }: { labels: Labels
       </svg>
 
       {/* What is what, clear of the lines */}
-      <ul className="relative mt-4 md:mt-6 pt-4 md:pt-5 border-t border-[#f4f3ea]/12 grid grid-cols-2 sm:flex sm:flex-wrap gap-x-7 gap-y-3 text-[10.5px] md:text-[11px] font-medium tracking-[0.1em] uppercase text-[#f4f3ea]/75">
+      <ul className="relative mt-4 md:mt-6 pt-4 md:pt-5 border-t border-card/[0.12] grid grid-cols-2 sm:flex sm:flex-wrap gap-x-7 gap-y-3 text-[10.5px] md:text-[11px] font-medium tracking-[0.1em] uppercase text-card/75">
         <li className="flex items-center gap-2.5"><span className="w-3 h-3 rounded-[3px] bg-accent" aria-hidden="true" />{labels.plant}</li>
         <li className="flex items-center gap-2.5"><span className="w-5 h-[3px] rounded-full" style={{ background: ICE, boxShadow: `0 0 8px ${ICE}` }} aria-hidden="true" />{labels.mains}</li>
         <li className="flex items-center gap-2.5"><span className="w-3 h-3 rounded-full border-2 border-accent" aria-hidden="true" />{labels.ets}</li>
-        <li className="flex items-center gap-2.5"><span className="w-2.5 h-3.5 rounded-[2px] border border-[#f4f3ea]/50 bg-[#24241f]" aria-hidden="true" />{labels.buildings}</li>
+        <li className="flex items-center gap-2.5"><span className="w-2.5 h-3.5 rounded-[2px] border border-card/50 bg-foreground" aria-hidden="true" />{labels.buildings}</li>
       </ul>
     </div>
   );

@@ -1,15 +1,21 @@
 'use client';
 
+import { FRAME as GUTTER } from '@/components/era/kit';
+
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { GUTTER, Label, Pill, Rise, SERIF } from '@/components/home/ui';
-import { BlurWords, CARD, PageShell, Photo, StoryCard, useQuote } from '@/components/page/kit';
+import { Label, Pill, Rise, SERIF } from '@/components/home/ui';
+import { RevealWords, CARD, PageShell, Photo, StoryCard, useQuote } from '@/components/page/kit';
 import { projects, localizeProject, type Locale } from '@/lib/projects';
 import type { LocalizedIndustry } from '@/lib/industries';
 
 // One sector: the title beside its photograph (as the reference's article
 // head), the overview and what we do in it, and the projects behind it.
 export default function IndustryDetailContent({ industry }: { industry: LocalizedIndustry }) {
+  return <PageShell><Detail industry={industry} /></PageShell>;
+}
+
+function Detail({ industry }: { industry: LocalizedIndustry }) {
   const t = useTranslations('IndustryDetail');
   const p = useTranslations('Pages');
   const locale = useLocale() as Locale;
@@ -21,21 +27,21 @@ export default function IndustryDetailContent({ industry }: { industry: Localize
     .map((x) => localizeProject(x, locale));
 
   return (
-    <PageShell>
-      <section className={`${GUTTER} pt-[100px]`}>
+    <>
+      <section className={`${GUTTER} pt-28 md:pt-36`}>
         <div className="grid md:grid-cols-2 gap-8 md:gap-10 items-stretch">
           <div className="flex flex-col justify-center pt-8 md:pt-0">
-            <Link href="/services" className="inline-flex w-fit items-center gap-2 text-[13px] font-medium text-[#1a1a17]/60 hover:text-[#1a1a17] transition-colors focus-ring">
+            <Link href="/services" className="inline-flex w-fit items-center gap-2 text-[13px] font-medium text-foreground/60 hover:text-foreground transition-colors focus-ring">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="rtl:-scale-x-100"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>
               {t('allIndustries')}
             </Link>
             <div className="mt-10"><Label>{industry.title}</Label></div>
-            <h1 className={`${SERIF} mt-6 text-[36px] leading-[40px] sm:text-[48px] sm:leading-[52px] md:text-[56px] md:leading-[60px] md:tracking-[-2px] max-w-[16ch] text-balance`}>
-              <BlurWords text={industry.headline} />
+            <h1 className={`${SERIF} mt-6 text-[clamp(2.25rem,4.2vw,6rem)] leading-[1.06] rtl:leading-tight max-w-[16ch] text-balance`}>
+              <RevealWords text={industry.headline} />
             </h1>
             <div className="mt-8"><Pill onClick={openQuote} variant="accent">{t('getQuote')}</Pill></div>
           </div>
-          <Photo src={industry.image} alt={industry.title} className="aspect-[4/5] md:aspect-auto md:min-h-[600px]" sizes="(min-width: 768px) 50vw, 100vw" priority />
+          <Photo src={industry.image} alt={industry.title} className="aspect-[5/4] md:aspect-auto md:min-h-[600px]" sizes="(min-width: 768px) 50vw, 100vw" priority />
         </div>
       </section>
 
@@ -44,7 +50,7 @@ export default function IndustryDetailContent({ industry }: { industry: Localize
           <Rise><Label>{t('overview')}</Label></Rise>
           <Rise delay={0.04}><p className="text-[20px] md:text-[22px] leading-[1.4] font-medium max-w-[580px]">{industry.overview}</p></Rise>
         </div>
-        <div className="mt-16 border-t border-[#1a1a17]/12 pt-5">
+        <div className="mt-16 border-t border-foreground/[0.12] pt-5">
           <Rise><Label>{t('capabilities')}</Label></Rise>
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {industry.capabilities.map((c, i) => (
@@ -63,7 +69,7 @@ export default function IndustryDetailContent({ industry }: { industry: Localize
 
       {related.length > 0 && (
         <section className={`${GUTTER} pb-28 md:pb-44`}>
-          <div className="border-t border-[#1a1a17]/12 pt-5">
+          <div className="border-t border-foreground/[0.12] pt-5">
             <Rise><Label>{t('relatedProjects')}</Label></Rise>
             <div className="mt-10 grid md:grid-cols-2 gap-3">
               {related.map((x) => (
@@ -75,6 +81,6 @@ export default function IndustryDetailContent({ industry }: { industry: Localize
           </div>
         </section>
       )}
-    </PageShell>
+    </>
   );
 }

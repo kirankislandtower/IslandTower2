@@ -1,11 +1,14 @@
 'use client';
 
+import { FRAME as GUTTER } from '@/components/era/kit';
+
 import { useEffect, useMemo, useState } from 'react';
+import GrowText from '@/components/page/GrowText';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { ArrowCircle, Drift, EASE, GUTTER, Label, Rise, SERIF, SoftReveal } from '@/components/home/ui';
+import { ArrowCircle, Drift, EASE, Label, Rise, SERIF, SoftReveal } from '@/components/home/ui';
 import { BigQuote, PageShell, TitleHero } from '@/components/page/kit';
 import { projects as allProjects, localizeProject, type LocalizedProject, type Locale } from '@/lib/projects';
 import { sitePhotos, siteVideos } from '@/lib/media';
@@ -35,6 +38,36 @@ export default function ProjectsContent() {
   const rows: LocalizedProject[][] = [];
   for (let i = 0; i < rest.length; i += 2) rows.push(rest.slice(i, i + 2));
 
+  const [active, setActive] = useState('core');
+  useEffect(() => {
+    // Track layout positions so the reveal transform cannot move the active boundary.
+    const targets = document.querySelectorAll<HTMLElement>('main > section[id]');
+    const update = () => {
+      let current = 'core';
+      targets.forEach((section) => {
+        if (section.offsetTop <= window.scrollY + Math.max(170, window.innerHeight * 0.35)) current = section.id;
+      });
+      setActive(current);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+
+  // A focused tab may have just scrolled into view before Lenis catches up.
+  // Use the document position and leave native anchors intact without Lenis.
+  const jump = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    const target = document.getElementById(id);
+    if (!target || !window.__lenis || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    event.stopPropagation();
+    window.__lenis.scrollTo(target.offsetTop, { offset: -150 });
+  };
+
   const sections = [
     { id: 'core', label: t('navCore'), count: core.length },
     { id: 'other', label: t('navOther'), count: other.length },
@@ -45,10 +78,10 @@ export default function ProjectsContent() {
   return (
     <SoftReveal>
       <PageShell>
-        <TitleHero label={t('eyebrow')} title={t('title')} sub={t('subtitle')}>
-          <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 md:gap-x-12 bg-[#f4f3ea] isolate">
+        <TitleHero image="/images/about-banner-dubai.jpg" label={t('eyebrow')} title={t('title')} sub={t('subtitle')}>
+          <ul className="grid grid-cols-5 items-center gap-x-2 sm:gap-x-4 max-w-[484px] bg-card isolate">
             {MARKS.map((m) => (
-              <li key={m} className="relative w-[72px] md:w-[84px] h-[40px] md:h-[46px]">
+              <li key={m} className="relative h-10 md:h-[46px]">
                 <Image src={`/images/clients/${m}.jpg`} alt="" fill sizes="84px" className="object-contain mix-blend-multiply" />
               </li>
             ))}
@@ -57,12 +90,13 @@ export default function ProjectsContent() {
 
         {/* Jump links to each part of the page */}
         <nav aria-label={t('navLabel')} className={`${GUTTER} sticky top-[84px] md:top-[96px] z-20 pointer-events-none`}>
-          <ul className="pointer-events-auto mx-auto w-fit max-w-full flex gap-1 p-1 rounded-full bg-[#f4f3ea]/85 backdrop-blur-md border border-[#1a1a17]/10 overflow-x-auto no-scrollbar">
+          <ul className="pointer-events-auto mx-auto w-fit max-w-full flex gap-1 p-1 rounded-full bg-card/85 backdrop-blur-md border border-foreground/10 overflow-x-auto no-scrollbar">
             {sections.map((s) => (
               <li key={s.id} className="shrink-0">
-                <a href={`#${s.id}`} className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-[13px] md:text-[14px] font-medium text-[#1a1a17]/70 hover:text-[#1a1a17] hover:bg-[#1a1a17]/[0.06] transition-colors focus-ring">
+                <a href={`#${s.id}`} onClick={(event) => jump(event, s.id)} aria-current={active === s.id ? 'location' : undefined}
+                  className="inline-flex items-center gap-1 md:gap-2 h-10 px-2 md:px-4 rounded-full text-xs md:text-sm font-medium hover:bg-muted aria-[current=location]:bg-foreground aria-[current=location]:text-card transition-colors focus-ring" >
                   {s.label}
-                  <sup className="text-[10px] tabular-nums text-[#1a1a17]/45">{String(s.count).padStart(2, '0')}</sup>
+                  <sup className="text-[10px] tabular-nums opacity-70">{String(s.count).padStart(2, '0')}</sup>
                 </a>
               </li>
             ))}
@@ -70,7 +104,7 @@ export default function ProjectsContent() {
         </nav>
 
         {/* Our core projects */}
-        <section id="core" className={`${GUTTER} scroll-mt-[150px] pt-14 md:pt-20 pb-24 md:pb-36`}>
+        <section data-reveal="off" id="core" className={`${GUTTER} scroll-mt-[150px] pt-14 md:pt-20 pb-24 md:pb-36`}>
           <SectionHead label={t('coreLabel')} title={t('coreTitle')} text={t('coreText')} />
           {featured && <Featured x={featured} badge={t('featured')} valueLabel={d('contractValue')} cta={p('readCase')} />}
           <div className="mt-14 md:mt-20 flex flex-col gap-14 md:gap-20">
@@ -96,7 +130,7 @@ export default function ProjectsContent() {
         </section>
 
         {/* Our other projects */}
-        <section id="other" className="scroll-mt-[150px] bg-[#e9e8dd]">
+        <section data-reveal="off" id="other" className="scroll-mt-[150px] bg-muted">
           <div className={`${GUTTER} py-20 md:py-28`}>
             <SectionHead label={t('otherLabel')} title={t('otherTitle')} text={t('otherText')} />
             <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
@@ -112,7 +146,7 @@ export default function ProjectsContent() {
         </section>
 
         {/* Photos from our own sites */}
-        <section id="photos" className={`${GUTTER} scroll-mt-[150px] py-24 md:py-36`}>
+        <section data-reveal="off" id="photos" className={`${GUTTER} scroll-mt-[150px] py-24 md:py-36`}>
           <SectionHead label={t('photosLabel')} title={t('photosTitle')} text={t('photosText')} />
           <ul className="grid grid-cols-2 md:grid-cols-4 auto-rows-[150px] sm:auto-rows-[200px] lg:auto-rows-[240px] grid-flow-dense gap-3 md:gap-4">
             {sitePhotos.map((ph, i) => (
@@ -124,10 +158,12 @@ export default function ProjectsContent() {
                   type="button"
                   onClick={() => setOpen(i)}
                   aria-label={`${t('openPhoto')}: ${ph.caption[locale]}`}
-                  className="group relative block w-full h-full overflow-hidden rounded-[10px] md:rounded-[14px] bg-[#1a1a17]/10 cursor-zoom-in focus-ring"
+                  className="group relative block w-full h-full overflow-hidden rounded-[10px] md:rounded-[14px] bg-foreground/10 cursor-zoom-in focus-ring"
                 >
-                  <Image src={ph.src} alt={ph.caption[locale]} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
-                  <span className="absolute inset-x-0 bottom-0 p-3 md:p-4 bg-gradient-to-t from-black/70 to-transparent text-start text-[12px] md:text-[13px] font-medium leading-snug text-[#f4f3ea] opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity">
+                  <Drift amount={5}>
+                    <Image src={ph.src} alt={ph.caption[locale]} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
+                  </Drift>
+                  <span className="absolute inset-x-0 bottom-0 p-3 md:p-4 bg-gradient-to-t from-black/70 to-transparent text-start text-[12px] md:text-[13px] font-medium leading-snug text-card opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity">
                     {ph.caption[locale]}
                   </span>
                 </button>
@@ -138,22 +174,22 @@ export default function ProjectsContent() {
 
         {/* Videos, shown once company films are added */}
         {siteVideos.length > 0 && (
-          <section id="videos" className={`${GUTTER} scroll-mt-[150px] pb-24 md:pb-36`}>
+          <section data-reveal="off" id="videos" className={`${GUTTER} scroll-mt-[150px] pb-24 md:pb-36`}>
             <SectionHead label={t('videosLabel')} title={t('videosTitle')} text={t('videosText')} />
             <ul className="grid md:grid-cols-2 gap-6">
               {siteVideos.map((v) => (
                 <li key={v.src}>
-                  <video controls preload="none" poster={v.poster} className="w-full aspect-video rounded-[12px] bg-[#1a1a17] object-cover">
+                  <video controls preload="none" poster={v.poster} className="w-full aspect-video rounded-[12px] bg-foreground object-cover">
                     <source src={v.src} type="video/mp4" />
                   </video>
-                  <p className="mt-3 text-[14px] font-medium text-[#1a1a17]/75">{v.title[locale]}</p>
+                  <p className="mt-3 text-[14px] font-medium text-foreground/75">{v.title[locale]}</p>
                 </li>
               ))}
             </ul>
           </section>
         )}
 
-        <div className="border-t border-[#1a1a17]/12 mx-[18px] md:mx-6 lg:mx-8" />
+        <div className="border-t border-foreground/[0.12] mx-[18px] md:mx-6 lg:mx-8" />
         <BigQuote label={p('fromChairman')} quote={a('chairmanMotto')} name={a('chairmanName')} role={`${a('chairmanTitle')} · ${a('chairmanOrg')}`} img="/images/team/sasikumar-chairman.png" />
 
         <Lightbox
@@ -176,12 +212,12 @@ function SectionHead({ label, title, text }: { label: string; title: string; tex
     <div className="mb-10 md:mb-14 grid md:grid-cols-12 gap-x-6 gap-y-5 items-end">
       <div className="md:col-span-7">
         <Rise><Label>{label}</Label></Rise>
-        <Rise delay={0.06}>
-          <h2 className={`${SERIF} mt-5 text-[32px] md:text-[46px] leading-[1.08] text-balance`}>{title}</h2>
-        </Rise>
+        <h2 className={`${SERIF} mt-5 text-[clamp(2.1rem,3.6vw,4rem)] leading-[1.05] rtl:leading-[1.35] text-balance`}>
+          <GrowText text={title} />
+        </h2>
       </div>
       <Rise delay={0.1} className="md:col-span-5">
-        <p className="text-[15px] md:text-[16px] leading-[1.55] font-medium text-[#1a1a17]/70 max-w-[46ch]">{text}</p>
+        <p className="text-[15px] md:text-[16px] leading-[1.55] font-medium text-foreground/70 max-w-[46ch]">{text}</p>
       </Rise>
     </div>
   );
@@ -191,16 +227,18 @@ function SectionHead({ label, title, text }: { label: string; title: string; tex
 function SmallCard({ x }: { x: LocalizedProject }) {
   return (
     <Link href={`/projects/${x.slug}`} className="group block focus-ring rounded-[12px]">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] md:rounded-[12px] bg-[#1a1a17]/10">
-        <Image src={x.image} alt={x.title} fill sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] md:rounded-[12px] bg-foreground/10">
+        <Drift amount={7}>
+          <Image src={x.image} alt={x.title} fill sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
+        </Drift>
       </div>
       <div className="mt-4 flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <span className="text-[11px] tracking-[0.08em] uppercase font-medium text-[#1a1a17]/55">{x.category}</span>
+          <span className="text-[11px] tracking-[0.08em] uppercase font-medium text-foreground/55">{x.category}</span>
           <h3 className="mt-1.5 text-[18px] md:text-[19px] leading-[1.3] font-medium tracking-[-0.01em]">{x.title}</h3>
-          {x.client && <p className="mt-1 text-[13px] font-medium text-[#1a1a17]/60">{x.client}</p>}
+          {x.client && <p className="mt-1 text-[13px] font-medium text-foreground/60">{x.client}</p>}
         </div>
-        <ArrowCircle className="shrink-0 mt-1 bg-[#1a1a17] text-[#f4f3ea] transition-colors duration-300 group-hover:bg-accent" />
+        <ArrowCircle className="shrink-0 mt-1 bg-foreground text-card transition-colors duration-300 group-hover:bg-accent" />
       </div>
     </Link>
   );
@@ -269,7 +307,7 @@ function Lightbox({
 function Featured({ x, badge, valueLabel, cta }: { x: LocalizedProject; badge: string; valueLabel: string; cta: string }) {
   return (
     <Rise>
-      <Link href={`/projects/${x.slug}`} className="group relative block overflow-hidden rounded-[16px] md:rounded-[22px] aspect-[4/5] sm:aspect-[16/10] lg:aspect-[21/9] bg-[#1a1a17] text-[#f4f3ea] focus-ring">
+      <Link href={`/projects/${x.slug}`} className="group relative block overflow-hidden rounded-[16px] md:rounded-[22px] aspect-[4/5] sm:aspect-[16/10] lg:aspect-[21/9] bg-foreground text-card focus-ring">
         <Drift amount={8}>
           <Image src={x.image} alt={x.title} fill priority sizes="100vw" className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.03]" />
         </Drift>
@@ -282,16 +320,16 @@ function Featured({ x, badge, valueLabel, cta }: { x: LocalizedProject; badge: s
           <div className="max-w-[720px]">
             <Label light>{x.category}</Label>
             <h2 className={`${SERIF} mt-4 text-[30px] sm:text-[40px] lg:text-[54px] leading-[1.04] tracking-[-0.02em]`}>{x.title}</h2>
-            <p className="mt-3 text-[14px] md:text-[15px] font-medium text-[#f4f3ea]/75">{[x.client, x.location].filter(Boolean).join(' · ')}</p>
+            <p className="mt-3 text-[14px] md:text-[15px] font-medium text-card/75">{[x.client, x.location].filter(Boolean).join(' · ')}</p>
           </div>
           <div className="flex items-end gap-5 shrink-0">
             {x.contractValue && (
               <div className="text-start md:text-end">
-                <span className="block text-[11px] tracking-[0.12em] uppercase font-medium text-[#f4f3ea]/60">{valueLabel}</span>
+                <span className="block text-[11px] tracking-[0.12em] uppercase font-medium text-card/60">{valueLabel}</span>
                 <span className={`${SERIF} block mt-1 text-[30px] md:text-[40px] leading-none`} dir="ltr">{x.contractValue}</span>
               </div>
             )}
-            <span className="inline-flex items-center gap-3 h-11 ps-5 pe-1.5 rounded-full bg-[#f4f3ea] text-[#1a1a17] text-[14px] font-medium">
+            <span className="inline-flex items-center gap-3 h-11 ps-5 pe-1.5 rounded-full bg-card text-foreground text-[14px] font-medium">
               {cta}
               <ArrowCircle className="bg-accent text-white transition-transform duration-500 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
             </span>
@@ -307,7 +345,7 @@ function Featured({ x, badge, valueLabel, cta }: { x: LocalizedProject; badge: s
 function Card({ x, n, tall, valueLabel }: { x: LocalizedProject; n: number; tall: boolean; valueLabel: string }) {
   return (
     <Link href={`/projects/${x.slug}`} className="group block focus-ring rounded-[14px]">
-      <div className={`relative overflow-hidden rounded-[12px] md:rounded-[16px] bg-[#e7e5da] ${tall ? 'aspect-[4/5]' : 'aspect-[3/2]'}`}>
+      <div className={`relative overflow-hidden rounded-[12px] md:rounded-[16px] bg-muted ${tall ? 'aspect-[4/5]' : 'aspect-[3/2]'}`}>
         <Drift>
           <Image
             src={x.image}
@@ -317,16 +355,16 @@ function Card({ x, n, tall, valueLabel }: { x: LocalizedProject; n: number; tall
             className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]"
           />
         </Drift>
-        <span className="absolute top-4 start-4 inline-flex items-center gap-2 h-7 px-2.5 rounded-full bg-black/35 backdrop-blur-md border border-white/15 text-[11px] font-medium text-[#f4f3ea]">
+        <span className="absolute top-4 start-4 inline-flex items-center gap-2 h-7 px-2.5 rounded-full bg-black/35 backdrop-blur-md border border-white/15 text-[11px] font-medium text-card">
           <span className="w-[5px] h-[5px] rounded-full bg-accent" aria-hidden="true" />
           {x.category}
         </span>
       </div>
-      <div className="mt-5 pt-4 border-t border-[#1a1a17]/15 grid grid-cols-[auto_1fr_auto] gap-x-4 md:gap-x-6 items-start">
-        <span className="font-mono text-[12px] tabular-nums text-[#1a1a17]/50 pt-1.5" dir="ltr">{String(n).padStart(2, '0')}</span>
+      <div className="mt-5 pt-4 border-t border-foreground/15 grid grid-cols-[auto_1fr_auto] gap-x-4 md:gap-x-6 items-start">
+        <span className="font-mono text-[12px] tabular-nums text-foreground/50 pt-1.5" dir="ltr">{String(n).padStart(2, '0')}</span>
         <div className="min-w-0">
-          <h3 className={`${SERIF} text-[22px] md:text-[28px] leading-[1.12] tracking-[-0.01em] transition-colors group-hover:text-[#1a1a17]/75`}>{x.title}</h3>
-          <p className="mt-2 text-[13px] md:text-[14px] font-medium text-[#1a1a17]/60">{[x.client, x.location].filter(Boolean).join(' · ')}</p>
+          <h3 className={`${SERIF} text-[22px] md:text-[28px] leading-[1.12] tracking-[-0.01em] transition-colors group-hover:text-foreground/75`}>{x.title}</h3>
+          <p className="mt-2 text-[13px] md:text-[14px] font-medium text-foreground/60">{[x.client, x.location].filter(Boolean).join(' · ')}</p>
         </div>
         <div className="flex flex-col items-end gap-3 pt-1">
           {x.contractValue && (
@@ -335,7 +373,7 @@ function Card({ x, n, tall, valueLabel }: { x: LocalizedProject; n: number; tall
               <span className="text-[13px] md:text-[14px] font-semibold whitespace-nowrap" dir="ltr">{x.contractValue}</span>
             </span>
           )}
-          <ArrowCircle className="bg-[#1a1a17] text-[#f4f3ea] transition-colors duration-300 group-hover:bg-accent" />
+          <ArrowCircle className="bg-foreground text-card transition-colors duration-300 group-hover:bg-accent" />
         </div>
       </div>
     </Link>

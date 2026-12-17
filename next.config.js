@@ -43,6 +43,11 @@ const legacyRedirects = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Concurrent previews must serve HTML and browser bundles from the same compilation.
+  distDir: process.env.NODE_ENV === 'development' ? `.next-dev-${process.env.PORT || '3000'}` : '.next',
+  async rewrites() {
+    return [{ source: '/favicon.ico', destination: '/images/favicon.png' }]
+  },
   images: {
     // This machine has no sharp, and the dev fallback resizer hangs on some
     // photos (blank frames). Locally the already-compressed files are served
