@@ -20,7 +20,7 @@ export async function generateMetadata({
   const isAr = locale === 'ar';
   const title = project.title;
   const description = project.description;
-  const ogImage = { url: project.image, width: 1200, height: 630, alt: project.title };
+  const ogImage = { url: project.image, alt: project.title };
   // City from the project's own location, so Abu Dhabi work is not tagged "Dubai".
   const city = project.location.split(/[,،]/)[0].trim();
   const isCooling = ['District Cooling', 'Flushing'].includes(raw.category.en);

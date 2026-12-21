@@ -1,56 +1,47 @@
 'use client';
 
-import { FRAME as GUTTER } from '@/components/era/kit';
+import { motion } from 'framer-motion';
+import { FRAME as GUTTER, useReducedMotion } from '@/components/era/kit';
 
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
-import { Label, Rise, SERIF } from '@/components/home/ui';
-import { CARD, PageShell, Photo } from '@/components/page/kit';
+import { Label, Rise, SERIF, SoftReveal } from '@/components/home/ui';
+import { PageShell } from '@/components/page/kit';
 import FocusText from '@/components/page/FocusText';
 import ReadText from '@/components/page/ReadText';
-import ValuesStepper from '@/components/page/ValuesStepper';
-import Parallax from '@/components/page/Parallax';
 import ApprovalLedger from '@/components/page/ApprovalLedger';
-import ApprovalSteps from '@/components/page/ApprovalSteps';
-import DisciplineDrum from '@/components/page/DisciplineDrum';
 import FilmStrip from '@/components/page/FilmStrip';
 import ScatterHero from '@/components/page/ScatterHero';
-import CurvedGallery from '@/components/page/CurvedGallery';
-import { projects as allProjects, localizeProject, type Locale } from '@/lib/projects';
+import { Link } from '@/i18n/navigation';
+import ProjectRail from './ProjectRail';
 
-// A site photograph for each value, shown as the values step through
-const VALUE_IMG = [
-  '/images/values/integrity.jpg',
-  '/images/values/excellence.jpg',
-  '/images/values/innovation.jpg',
-  '/images/values/sustainability.jpg',
-  '/images/values/collaboration-crew.jpg',
-  '/images/values/safety.jpg',
-];
+const SECTION = `${GUTTER} py-20 md:py-28 lg:py-[8vw]`;
+const SPLIT = 'grid items-center gap-10 lg:grid-cols-2 lg:gap-[7vw]';
+const TITLE = `${SERIF} text-[clamp(2.6rem,5vw,6rem)] leading-[1.02] rtl:leading-tight text-balance`;
+const BODY = 'text-base md:text-lg leading-relaxed text-foreground/75 max-w-[52ch]';
 
-// About: the banner, the story on dark ground with a pinned film strip,
-// the figures, the values stepping through, the milestones, a walk round
-// the projects, the Managing Director's letter, vision and mission, and
-// the approvals ledger.
 const FOUNDED_YEAR = 2003;
 
 const STRIP = [
-  { src: '/images/projects/difc-trial-pit-excavation.jpg', key: 'strip1' },
-  { src: '/images/site/rebar-formwork-crew.jpg', key: 'strip2', wide: true },
-  { src: '/images/projects/jvt-tank-installation.jpg', key: 'strip3' },
-  { src: '/images/projects/rta-shindagha-valve-chamber.jpg', key: 'strip4', wide: true },
-  { src: '/images/site/large-diameter-pipe-install.jpg', key: 'strip5' },
-  { src: '/images/projects/weld-inspection-tecom.jpg', key: 'strip6', wide: true },
+  { src: '/images/project-illustrations/difc-trial-pit-excavation.webp', key: 'strip1' },
+  { src: '/images/project-illustrations/rebar-formwork-crew.webp', key: 'strip2', wide: true },
+  { src: '/images/project-illustrations/jvt-tank-installation.webp', key: 'strip3' },
+  { src: '/images/project-illustrations/rta-shindagha-valve-chamber.webp', key: 'strip4', wide: true },
+  { src: '/images/project-illustrations/large-diameter-pipe-install.webp', key: 'strip5' },
+  { src: '/images/project-illustrations/weld-inspection-tecom.webp', key: 'strip6', wide: true },
 ] as const;
 
 export default function AboutContent() {
   const t = useTranslations('AboutPage');
   const p = useTranslations('Pages');
-  const locale = useLocale() as Locale;
-  const galleryItems = allProjects.map((pr) => {
-    const l = localizeProject(pr, locale);
-    return { img: l.image, title: l.title, meta: l.location, href: `/projects/${l.slug}` };
-  });
+  const locale = useLocale();
+  const reduce = useReducedMotion();
+  const directorReveal = {
+    initial: reduce ? false as const : { opacity: 0, y: 20 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.35 },
+    transition: { delay: reduce ? 0 : 0.65, duration: reduce ? 0 : 1.2, ease: 'easeInOut' as const },
+  };
   const years = new Date().getFullYear() - FOUNDED_YEAR;
 
   const stats = [
@@ -65,14 +56,11 @@ export default function AboutContent() {
   const sentences = t('chairmanQuote').split(/(?<=[.!?؟])\s+/);
   const letter = [sentences[0], sentences.slice(1, 3).join(' '), sentences.slice(3).join(' ')].filter(Boolean);
 
-  // Each name in short staggered lines, after the reference's step names
-  const rta = t('rtaCode');
-  const rtaCut = rta.indexOf(' ');
-  const approvalSteps = [
-    { lines: rtaCut > 0 ? [rta.slice(0, rtaCut), rta.slice(rtaCut + 1)] : [rta], indent: [0.55, 0], desc: t('rtaDesc'), img: '/images/approvals/rta-graded.jpg' },
-    { lines: ['ISO', '9001'], indent: [0, 0.66], desc: t('iso9001Desc'), img: '/images/approvals/iso9001-uae.jpg', ltr: true },
-    { lines: ['ISO', '14001'], indent: [0.36, 0], desc: t('iso14001Desc'), img: '/images/approvals/iso14001-uae.jpg', ltr: true },
-    { lines: ['ISO', '45001'], indent: [0, 0.5], desc: t('iso45001Desc'), img: '/images/approvals/iso45001-work-at-height.jpg', ltr: true },
+  const approvals = [
+    [t('rtaCode'), t('rtaDesc')],
+    ['ISO 9001', t('iso9001Desc')],
+    ['ISO 14001', t('iso14001Desc')],
+    ['ISO 45001', t('iso45001Desc')],
   ];
   const commitments = (['quality-system', 'hse', 'sustainability', 'technology'] as const).map((id, i) => {
     const key = ['quality', 'hse', 'sustainability', 'technology'][i];
@@ -140,154 +128,143 @@ export default function AboutContent() {
         </div>
       </section>
 
-      {/* What we build: the disciplines rolling past on a cream card */}
-      <DisciplineDrum
-        label={t('buildLabel')}
-        title={t('buildTitle')}
-        text={t('buildText')}
-        // Island Tower's own scope only: district cooling, MEP and infrastructure
-        items={([[1, 'snow'], [2, 'drop'], [3, 'plug'], [4, 'building'], [6, 'road']] as const).map(([n, icon]) => ({ name: t(`disc${n}`), icon }))}
-      />
-
-      {/* What we stand for: pinned, stepping through the values one at a
-          time with a photograph for each */}
-      <ValuesStepper
-        label={t('valuesEyebrow')}
-        title={t('valuesHeadline')}
-        steps={values.map((v, i) => ({ title: v.title, desc: v.desc, img: VALUE_IMG[i] }))}
-      />
-
-      {/* Milestones, stacked */}
-      <section className={`${GUTTER} pt-20 md:pt-32 pb-28 md:pb-44`}>
-        <div className="border-t border-foreground/[0.12] pt-5 grid md:grid-cols-2 gap-10 lg:gap-14 items-start">
-          {/* Left column stays in view while the milestones pass */}
-          <div className="md:sticky md:top-28 flex flex-col gap-8">
-            <div>
-              <Rise><Label>{t('timelineEyebrow')}</Label></Rise>
-              <Rise delay={0.04}><h2 className={`${SERIF} mt-6 text-[30px] md:text-[40px] leading-[1.15]`}>{t('timelineHeadline')}</h2></Rise>
-              <Rise delay={0.08}><p className="mt-5 text-[16px] leading-[24px] font-medium text-foreground/75 max-w-[48ch]">{t('subtitle')}</p></Rise>
-            </div>
-            <Photo src="/images/about-banner-dubai.jpg" alt={t('milestone4Label')} className="hidden md:block aspect-[4/3] max-h-[52vh]" sizes="50vw" />
-          </div>
-          <div>
-            <ul className="flex flex-col gap-3">
-              {milestones.map((m, i) => (
-                <Rise key={i} delay={0.04}>
-                  <li className={`rounded-[10px] ${CARD} p-5 md:p-6`}>
-                    <span className="text-[11px] tracking-[0.08em] uppercase font-medium text-muted-foreground" dir="ltr">{m.year}</span>
-                    <h3 className="mt-3 text-[18px] md:text-[20px] font-medium tracking-[-0.01em]">{m.label}</h3>
-                    <p className="mt-2 text-[14px] leading-[1.55] font-medium text-foreground/70 max-w-[52ch]">{m.text}</p>
-                  </li>
-                </Rise>
+      <SoftReveal>
+        <section className={`${SECTION} ${SPLIT}`}>
+          <Rise>
+            <Label>{t('buildLabel')}</Label>
+            <h2 className={`${TITLE} mt-5 first-letter:uppercase`}>{t('buildTitle').replace('|', ' ')}</h2>
+            <p className={`${BODY} mt-5`}>{t('buildText')}</p>
+            <ul className="mt-9 border-b border-foreground/20">
+              {[1, 2, 3, 4, 6].map(n => (
+                <li key={n}>
+                  <Link href={n === 4 ? '/services#mep' : '/services#district-cooling'}
+                    className="group flex justify-between gap-4 items-center py-4 border-t border-foreground/20 text-lg md:text-xl font-medium hover:text-accent focus-ring transition-colors">
+                    {t(`disc${n}`)}
+                    <span aria-hidden="true" className="rtl:-scale-x-100 motion-safe:transition-transform group-hover:-translate-y-1">↗</span>
+                  </Link>
+                </li>
               ))}
             </ul>
-          </div>
-        </div>
-      </section>
+          </Rise>
+          <Rise className="relative aspect-[5/4] lg:aspect-[5/6] overflow-hidden rounded-xl rounded-ss-[42%]">
+            <Image src="/images/about/cooling-plant.webp" alt="" fill sizes="(min-width:1024px) 44vw, 92vw" className="object-cover" />
+          </Rise>
+        </section>
 
-      {/* The projects on a curved wall: scroll or drag to walk round */}
-      <CurvedGallery
-        items={galleryItems}
-        labels={{ title: t('galleryTitle'), past: t('galleryPast'), hint: t('galleryHint'), view: t('galleryView'), prev: t('galleryPrev'), next: t('galleryNext') }}
-      />
-
-      {/* Chairman: one black card, the motto and his letter on the left, his
-          portrait standing in a soft spotlight on the right. The cut-out photo
-          fades to transparent at the bottom, so it sits on the card's floor. */}
-      <section className={`${GUTTER} pt-20 md:pt-32 pb-28 md:pb-44`}>
-        <Rise>
-          <Parallax scale={[0.84, 1]} y={[120, -60]} className="relative overflow-hidden rounded-[14px] md:rounded-[20px] bg-[#050505] text-card max-w-[1200px] mx-auto">
-            <Parallax y={[-200, 200]} className="absolute inset-0 pointer-events-none">
-            <div
-              className="absolute inset-0 pointer-events-none hidden lg:block"
-              style={{ background: 'radial-gradient(ellipse 45% 60% at 72% 40%, rgba(255,255,255,0.09), transparent 70%)' }}
-              aria-hidden="true"
-            />
-            <div
-              className="absolute inset-0 pointer-events-none lg:hidden"
-              style={{ background: 'radial-gradient(ellipse 70% 25% at 50% 82%, rgba(255,255,255,0.09), transparent 70%)' }}
-              aria-hidden="true"
-            />
-            </Parallax>
-            <div className="relative grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:min-h-[540px]">
-              <Parallax y={[140, -90]} className="p-6 sm:p-9 lg:p-12 lg:pe-2">
-                <Label light>{p('fromChairman')}</Label>
-                <blockquote className={`${SERIF} mt-5 text-[34px] leading-[1.05] sm:text-[42px] lg:text-[48px] tracking-[-0.02em] max-w-[14ch]`}>
-                  &ldquo;{t('chairmanMotto')}&rdquo;
-                </blockquote>
-
-                {letter.map((para, i) => (
-                  <p
-                    key={i}
-                    className={i === 0
-                      ? 'mt-7 text-[17px] md:text-[18px] leading-[1.45] font-medium tracking-[-0.01em] max-w-[56ch] text-balance'
-                      : 'mt-4 text-[14px] md:text-[15px] leading-[24px] text-card/65 max-w-[60ch]'}
-                  >
-                    {i === 0 ? para.replace(/\bI am\b/, 'I\u00A0am') : para}
-                  </p>
+        <section className={`${SECTION} bg-foreground text-card`}>
+          <div className={SPLIT}>
+            <Rise className="lg:order-last">
+              <Label light>{t('valuesEyebrow')}</Label>
+              <h2 className={`${TITLE} mt-5`}>{t('valuesHeadline')}</h2>
+              <dl className="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-7 md:gap-y-10">
+                {values.map((v, i) => (
+                  <Rise key={v.title} delay={(i % 2) * 0.08} className="border-t border-card/25 pt-4">
+                    <dt className={`${SERIF} text-3xl`}>{v.title}</dt>
+                    <dd className="mt-2 text-card/75 text-[15px] leading-relaxed max-w-[44ch]">{v.desc}</dd>
+                  </Rise>
                 ))}
+              </dl>
+            </Rise>
+            <Rise className="relative aspect-square overflow-hidden rounded-xl rounded-ee-[35%]">
+              <Image src="/images/about/site-team.webp" alt="" fill sizes="(min-width:1024px) 44vw, 92vw" className="object-cover" />
+            </Rise>
+          </div>
+        </section>
 
-                <div className="mt-7 pt-6 border-t border-card/[0.12] max-w-[60ch]">
-                  <p className="text-[16px] font-medium">{t('chairmanName')}</p>
-                  <p className="mt-1 text-[11px] tracking-[0.14em] uppercase font-medium text-card/50">{t('chairmanTitle')} · {t('chairmanOrg')}</p>
-                  <p className="mt-3 text-[12px] leading-[1.6] text-card/45">{t('chairmanBio')}</p>
-                </div>
-              </Parallax>
+        <section className={`${SECTION} grid lg:grid-cols-[0.9fr_1fr] gap-12 lg:gap-[8vw] items-start`}>
+          <div className="[@media(min-width:1024px)_and_(min-height:850px)]:sticky lg:top-28">
+            <Label>{t('timelineEyebrow')}</Label>
+            <h2 className={`${TITLE} mt-5`}>{t('timelineHeadline')}</h2>
+            <p className={`${BODY} mt-5`}>{t('subtitle')}</p>
+            <Rise className="relative mt-8 aspect-[16/9] max-h-[42svh] overflow-hidden rounded-xl rounded-se-[7rem]">
+              <Image src="/images/about/flushing-network.webp" alt={t('journeyImageAlt')} fill sizes="(min-width:1024px) 42vw, 92vw" className="object-cover" />
+            </Rise>
+          </div>
+          <ol className="ms-1">
+            {milestones.map((m, i) => (
+              <li key={m.label} className="relative ps-6 md:ps-10 pb-9 last:pb-0 border-s border-foreground/20 last:border-transparent">
+                <span aria-hidden="true" className="absolute -start-[5px] top-2 size-[9px] rounded-full bg-accent ring-4 ring-card" />
+                <Rise className="grid sm:grid-cols-[7rem_1fr] gap-2 md:gap-6">
+                  <span className={`${SERIF} text-[38px] lg:text-[44px] leading-none rtl:text-right`} dir="ltr">{m.year}</span>
+                  <div>
+                    <h3 className="text-xl font-medium">{m.label}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{m.text}</p>
+                    {i === 2 && <div className="relative mt-4 aspect-[5/2] overflow-hidden rounded-xl">
+                      <Image src="/images/scenes/kuwait.webp" alt={m.label} fill sizes="(min-width:1024px) 32vw, 90vw" className="object-cover" />
+                    </div>}
+                  </div>
+                </Rise>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-              <div className="relative h-[280px] sm:h-[380px] lg:h-auto">
-                <Parallax y={[280, -40]} scale={[1.18, 1]} className="absolute inset-0 origin-bottom">
-                <Image
-                  src="/images/team/sasikumar-chairman-bw.png"
-                  alt={t('chairmanName')}
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-contain object-bottom lg:pt-8"
-                />
-                </Parallax>
-              </div>
-            </div>
-          </Parallax>
-        </Rise>
+        <ProjectRail />
 
-        {/* Vision and mission */}
-        {/* Vision and mission: one panel, two halves split by a hairline, each
-            marked by a large outlined numeral instead of an icon */}
-        <Rise>
-          <div className={`mt-16 md:mt-24 max-w-[1200px] mx-auto rounded-[14px] md:rounded-[20px] ${CARD} overflow-hidden grid md:grid-cols-2`}>
-            {[
-              { k: t('visionTitle'), v: t('visionText') },
-              { k: t('missionTitle'), v: t('missionText') },
-            ].map((b, i) => (
-              <div
-                key={b.k}
-                className={`group relative p-6 sm:p-9 lg:p-12 flex flex-col ${i === 1 ? 'border-t md:border-t-0 md:border-s border-foreground/10' : ''}`}
-              >
-                <div className="flex items-start justify-between gap-6">
-                  <Label>{b.k}</Label>
-                  <span
-                    className={`${SERIF} text-[64px] md:text-[88px] leading-[0.8] text-transparent select-none transition-colors duration-500 group-hover:text-accent/10`}
-                    style={{ WebkitTextStroke: '1px rgba(26,26,23,0.18)' }}
-                    aria-hidden="true"
-                  >
-                    0{i + 1}
-                  </span>
+        <section className={SECTION}>
+          <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-[7vw]">
+            <motion.div
+              {...directorReveal}
+              className="order-last lg:order-first"
+            >
+              <figure className="mx-auto max-w-[540px]">
+                <div className="relative aspect-[5/6] rounded-t-full overflow-hidden bg-[radial-gradient(ellipse_at_center,#555650,#151613_75%)]">
+                  <Image src="/images/team/sasikumar-chairman-bw.png" alt={t('chairmanName')} fill sizes="(min-width:1024px) 38vw, 90vw" className="object-contain object-bottom pt-6" />
                 </div>
-                <div className="mt-8 md:mt-10">
-                  <span className="block w-10 h-[2px] bg-accent transition-all duration-500 group-hover:w-16" aria-hidden="true" />
-                  <p className={`${SERIF} mt-6 text-[21px] sm:text-[23px] lg:text-[26px] leading-[1.32] tracking-[-0.015em] text-foreground max-w-[28ch]`}>{b.v}</p>
-                </div>
-              </div>
+                <figcaption className="mt-5">
+                  <p className="text-xl font-medium">{t('chairmanName')}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{t('chairmanTitle')} · {t('chairmanOrg')}</p>
+                  <details className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                    <summary className="cursor-pointer w-fit focus-ring">{t('bioLabel')}</summary>
+                    <p className="pt-2">{t('chairmanBio')}</p>
+                  </details>
+                </figcaption>
+              </figure>
+            </motion.div>
+            <motion.div
+              {...directorReveal}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ ...directorReveal.transition, delay: reduce ? 0 : 1.8, duration: reduce ? 0 : 1.4 }}
+            >
+              <Label>{p('fromChairman')}</Label>
+              <h2 className={`${TITLE} mt-6 max-w-[16ch]`}>&ldquo;{t('chairmanMotto')}&rdquo;</h2>
+              <blockquote className="mt-7 space-y-4 text-foreground/75 leading-relaxed max-w-[60ch]">
+                {letter.map((para, i) => <p key={i} className={i === 0 ? 'text-xl leading-snug text-foreground' : ''}>{para}</p>)}
+              </blockquote>
+            </motion.div>
+          </div>
+          <div className="mt-16 md:mt-24 grid md:grid-cols-2 gap-10 md:gap-[7vw]">
+            {['vision', 'mission'].map(k => (
+              <Rise key={k} className="border-t border-foreground/25 pt-6">
+                <h3><Label>{t(`${k}Title`)}</Label></h3>
+                <p className={`${SERIF} mt-5 text-[clamp(1.5rem,2.1vw,2.4rem)] leading-[1.24] rtl:leading-relaxed text-pretty`}>{t(`${k}Text`)}</p>
+              </Rise>
             ))}
           </div>
-        </Rise>
-      </section>
+        </section>
 
-      {/* Approvals, step by step on dark ground, then the commitments
-          behind them */}
-      <ApprovalSteps id="quality" label={t('approvalsEyebrow')} title={t('approvalsHeadline')} steps={approvalSteps} />
-      <section className={`${GUTTER} pt-20 md:pt-32 pb-28 md:pb-44`}>
-        <ApprovalLedger approvals={[]} commitments={commitments} />
-      </section>
+        <section id="quality" className={`${SECTION} ${SPLIT} bg-foreground text-card`}>
+          <Rise>
+            <Label light>{t('approvalsEyebrow')}</Label>
+            <h2 className={`${TITLE} mt-5`}>{t('approvalsHeadline')}</h2>
+            <dl className="mt-10">
+              {approvals.map(([code, desc], i) => (
+                <div key={code} className="border-t border-card/20 py-5 grid sm:grid-cols-[2fr_3fr] gap-2 sm:gap-6 items-baseline">
+                  <dt className={`${SERIF} text-2xl lg:text-3xl`}><bdi dir={i ? 'ltr' : 'auto'}>{code}</bdi></dt>
+                  <dd className="text-card/75 leading-relaxed">{desc}</dd>
+                </div>
+              ))}
+            </dl>
+          </Rise>
+          <Rise className="relative aspect-[5/4] lg:aspect-[5/6] overflow-hidden rounded-xl rounded-es-[35%]">
+            <Image src="/images/about/commissioning.webp" alt="" fill sizes="(min-width:1024px) 44vw, 92vw" className="object-cover" />
+          </Rise>
+        </section>
+        <section className={SECTION}>
+          <h2 className={`${TITLE} mb-10`}>{t('commitmentsTitle')}</h2>
+          <ApprovalLedger approvals={[]} commitments={commitments} />
+        </section>
+      </SoftReveal>
     </PageShell>
   );
 }

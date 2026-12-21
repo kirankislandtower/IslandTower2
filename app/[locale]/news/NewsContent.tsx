@@ -47,7 +47,7 @@ export default function NewsContent() {
           {rest.map((a, i) => (
             <Rise key={a.slug} delay={(i % 2) * 0.06}>
               <Link href={`/news/${a.slug}`} className="group block focus-ring rounded-[10px]">
-                <div className="relative aspect-[3/2] rounded-[10px] overflow-hidden">
+                <div className="relative aspect-[3/2] rounded-[10px] overflow-clip">
                   <Drift amount={i % 2 ? 6 : 9}>
                     <Image src={a.image} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                   </Drift>

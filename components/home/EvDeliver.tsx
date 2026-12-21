@@ -13,9 +13,9 @@ import { FRAME, useReducedMotion } from '../era/kit';
 // photograph for the open one on the right, and a frosted card of our real
 // numbers laid over it.
 const ITEMS = [
-  { k: 'i1', img: '/images/home/networks-trench.jpg' },
-  { k: 'i2', img: '/images/home/flushing-pumps.jpg' },
-  { k: 'i3', img: '/images/home/ets-valves.jpg' },
+  { k: 'i1', img: '/images/scenes/pipe-alignment.webp' },
+  { k: 'i2', img: '/images/home/flushing-skid.webp' },
+  { k: 'i3', img: '/images/home/ets-exchanger.webp' },
   { k: 'i4', img: '/images/home/maintenance-inspection.webp' },
 ] as const;
 
@@ -24,6 +24,7 @@ export default function EvDeliver() {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(0);
   const item = ITEMS[open];
+  const alignTop = item.k === 'i1' || item.k === 'i4';
   // Stays pinned while the Safety section slides up over it, dimming a little
   const ref = useRef<HTMLElement>(null);
   const covered = useStackUnder(ref);
@@ -77,7 +78,7 @@ export default function EvDeliver() {
         </div>
 
         {/* Photograph with the numbers card */}
-        <div className="relative w-full min-w-0 min-h-[390px] sm:aspect-[4/3] lg:aspect-auto lg:min-h-[640px] overflow-hidden rounded-[10px] bg-foreground">
+        <div className="relative w-full min-w-0 min-h-[390px] sm:aspect-[4/3] lg:aspect-auto lg:min-h-[640px] overflow-clip rounded-[10px] bg-foreground">
           <AnimatePresence initial={false}>
             <motion.div
               key={item.img}
@@ -87,7 +88,7 @@ export default function EvDeliver() {
               exit={{ opacity: 1 }}
               transition={{ duration: reduce ? 0 : 0.85, ease: EASE }}
             >
-              <Drift amount={item.k === 'i4' ? 2 : 7}><Image src={item.img} alt={t(`${item.k}Title`)} fill sizes="(min-width: 1024px) 55vw, 100vw" className={item.k === 'i4' ? 'object-cover object-top' : 'object-cover'} /></Drift>
+              <Drift amount={alignTop ? 2 : 7}><Image src={item.img} alt={t(`${item.k}Title`)} fill sizes="(min-width: 1024px) 55vw, 100vw" className={alignTop ? 'object-cover object-top' : 'object-cover'} /></Drift>
             </motion.div>
           </AnimatePresence>
           <div className="absolute inset-0 bg-black/15" aria-hidden="true" />

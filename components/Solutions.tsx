@@ -9,9 +9,9 @@ import { Link } from '@/i18n/navigation';
 // a row, every other one set lower, each with its name and one plain line
 // underneath, hung from a thin rule.
 const ITEMS = [
-  { key: 'item1', photo: '/images/site/rooftop-piping-install.jpg' },
-  { key: 'item2', photo: '/images/site/mep-corridor-interior.jpg' },
-  { key: 'item3', photo: '/images/projects/chilled-water-pump-replacement.jpg' },
+  { key: 'item1', photo: '/images/project-illustrations/rooftop-piping-install.webp' },
+  { key: 'item2', photo: '/images/project-illustrations/mep-corridor-interior.webp' },
+  { key: 'item3', photo: '/images/project-illustrations/chilled-water-pump-replacement.webp' },
   { key: 'item4', photo: '/images/projects/fabrication-piping-skid.jpg' },
   { key: 'item5', photo: '/images/projects/tecom-mechanical-room.jpg' },
 ] as const;

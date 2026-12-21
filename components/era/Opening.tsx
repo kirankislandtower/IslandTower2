@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { WORDMARK } from './wordmark';
 import styles from './opening.module.css';
 
 // A hard refresh replays the opening. Internal trips back home do not.
@@ -45,10 +46,9 @@ export default function Opening() {
           <path d="M15 25a43 43 0 0 1 70 0M85 75a43 43 0 0 1-70 0" />
         </svg>
         <span className={styles.mark} />
-        <div className={styles.name}>
-          <span>Island</span>
-          <span>Tower</span>
-        </div>
+        <svg className={styles.name} viewBox="0 0 1560 200" fill="currentColor">
+          <path transform={WORDMARK.transform} d={WORDMARK.d} />
+        </svg>
       </div>
       <div className={styles.frame} aria-hidden="true">
         <span /><span /><span />

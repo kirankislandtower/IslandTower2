@@ -3,22 +3,19 @@
 import { FRAME as GUTTER } from '@/components/era/kit';
 
 import { useEffect, useMemo, useState } from 'react';
+import ScatterHero from '@/components/page/ScatterHero';
 import GrowText from '@/components/page/GrowText';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ArrowCircle, Drift, EASE, Label, Rise, SERIF, SoftReveal } from '@/components/home/ui';
-import { BigQuote, PageShell, TitleHero } from '@/components/page/kit';
+import { BigQuote, PageShell } from '@/components/page/kit';
 import { projects as allProjects, localizeProject, type LocalizedProject, type Locale } from '@/lib/projects';
+import { isPortraitIllustration } from '@/lib/projectIllustrations';
 import { sitePhotos, siteVideos } from '@/lib/media';
 
-// Projects, in the order Sir asked for: our core projects (the largest
-// contract shown wide, then the rest in asymmetric pairs), our other
-// projects as a compact grid, a gallery of our own site photographs that
-// opens each one larger, and a videos section that appears once company
-// films are added to lib/media.ts. A row of anchors under the title jumps
-// between the four parts.
+// Jump links follow the core projects, other projects and photo gallery.
 const MARKS = ['empower', 'emicool', 'emaar', 'rta', 'dubai-municipality'];
 
 export default function ProjectsContent() {
@@ -72,21 +69,29 @@ export default function ProjectsContent() {
     { id: 'core', label: t('navCore'), count: core.length },
     { id: 'other', label: t('navOther'), count: other.length },
     { id: 'photos', label: t('navPhotos'), count: sitePhotos.length },
-    ...(siteVideos.length ? [{ id: 'videos', label: t('navVideos'), count: siteVideos.length }] : []),
   ];
 
   return (
     <SoftReveal>
       <PageShell>
-        <TitleHero image="/images/about-banner-dubai.jpg" label={t('eyebrow')} title={t('title')} sub={t('subtitle')}>
-          <ul className="grid grid-cols-5 items-center gap-x-2 sm:gap-x-4 max-w-[484px] bg-card isolate">
+        <ScatterHero
+          label={t('eyebrow')}
+          title={t('heroTitle')}
+          video={siteVideos[0]?.src}
+          poster={siteVideos[0]?.poster ?? '/images/projects/waterfront-cooling-mains.webp'}
+          startPaused
+          playbackLabels={{ play: t('playFilm'), pause: t('pauseFilm'), duration: '00:53' }}
+          headingClassName="text-[8.25vw] md:text-[min(5.6vw,9.4svh)]"
+        />
+        <div className={`${GUTTER} py-8 md:py-12`}>
+          <ul className="grid grid-cols-5 items-center gap-x-2 sm:gap-x-4 max-w-[640px] mx-auto isolate">
             {MARKS.map((m) => (
               <li key={m} className="relative h-10 md:h-[46px]">
                 <Image src={`/images/clients/${m}.jpg`} alt="" fill sizes="84px" className="object-contain mix-blend-multiply" />
               </li>
             ))}
           </ul>
-        </TitleHero>
+        </div>
 
         {/* Jump links to each part of the page */}
         <nav aria-label={t('navLabel')} className={`${GUTTER} sticky top-[84px] md:top-[96px] z-20 pointer-events-none`}>
@@ -105,15 +110,14 @@ export default function ProjectsContent() {
 
         {/* Our core projects */}
         <section data-reveal="off" id="core" className={`${GUTTER} scroll-mt-[150px] pt-14 md:pt-20 pb-24 md:pb-36`}>
-          <SectionHead label={t('coreLabel')} title={t('coreTitle')} text={t('coreText')} />
+          <SectionHead label={t('coreLabel')} title={t('coreTitle')} text={t('coreText')} note={t('imageNote')} />
           {featured && <Featured x={featured} badge={t('featured')} valueLabel={d('contractValue')} cta={p('readCase')} />}
           <div className="mt-14 md:mt-20 flex flex-col gap-14 md:gap-20">
             {rows.map((row, r) => {
-              const flip = r % 2 === 1;
               return (
                 <div key={row[0].slug} className="grid md:grid-cols-12 gap-x-6 lg:gap-x-10 gap-y-16 items-start">
                   {row.map((x, i) => {
-                    const wide = flip ? i === 1 : i === 0;
+                    const wide = !isPortraitIllustration(x.image);
                     const n = 2 + r * 2 + i;
                     return (
                       <div key={x.slug} className={wide ? 'md:col-span-7' : `md:col-span-5 ${row.length > 1 ? 'md:mt-20' : ''}`}>
@@ -132,7 +136,7 @@ export default function ProjectsContent() {
         {/* Our other projects */}
         <section data-reveal="off" id="other" className="scroll-mt-[150px] bg-muted">
           <div className={`${GUTTER} py-20 md:py-28`}>
-            <SectionHead label={t('otherLabel')} title={t('otherTitle')} text={t('otherText')} />
+            <SectionHead label={t('otherLabel')} title={t('otherTitle')} text={t('otherText')} note={t('imageNote')} />
             <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
               {other.map((x, i) => (
                 <li key={x.slug}>
@@ -145,7 +149,7 @@ export default function ProjectsContent() {
           </div>
         </section>
 
-        {/* Photos from our own sites */}
+        {/* Illustrations based on site photos */}
         <section data-reveal="off" id="photos" className={`${GUTTER} scroll-mt-[150px] py-24 md:py-36`}>
           <SectionHead label={t('photosLabel')} title={t('photosTitle')} text={t('photosText')} />
           <ul className="grid grid-cols-2 md:grid-cols-4 auto-rows-[150px] sm:auto-rows-[200px] lg:auto-rows-[240px] grid-flow-dense gap-3 md:gap-4">
@@ -158,7 +162,7 @@ export default function ProjectsContent() {
                   type="button"
                   onClick={() => setOpen(i)}
                   aria-label={`${t('openPhoto')}: ${ph.caption[locale]}`}
-                  className="group relative block w-full h-full overflow-hidden rounded-[10px] md:rounded-[14px] bg-foreground/10 cursor-zoom-in focus-ring"
+                  className="group relative block w-full h-full overflow-clip rounded-[10px] md:rounded-[14px] bg-foreground/10 cursor-zoom-in focus-ring"
                 >
                   <Drift amount={5}>
                     <Image src={ph.src} alt={ph.caption[locale]} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
@@ -171,23 +175,6 @@ export default function ProjectsContent() {
             ))}
           </ul>
         </section>
-
-        {/* Videos, shown once company films are added */}
-        {siteVideos.length > 0 && (
-          <section data-reveal="off" id="videos" className={`${GUTTER} scroll-mt-[150px] pb-24 md:pb-36`}>
-            <SectionHead label={t('videosLabel')} title={t('videosTitle')} text={t('videosText')} />
-            <ul className="grid md:grid-cols-2 gap-6">
-              {siteVideos.map((v) => (
-                <li key={v.src}>
-                  <video controls preload="none" poster={v.poster} className="w-full aspect-video rounded-[12px] bg-foreground object-cover">
-                    <source src={v.src} type="video/mp4" />
-                  </video>
-                  <p className="mt-3 text-[14px] font-medium text-foreground/75">{v.title[locale]}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
 
         <div className="border-t border-foreground/[0.12] mx-[18px] md:mx-6 lg:mx-8" />
         <BigQuote label={p('fromChairman')} quote={a('chairmanMotto')} name={a('chairmanName')} role={`${a('chairmanTitle')} · ${a('chairmanOrg')}`} img="/images/team/sasikumar-chairman.png" />
@@ -207,7 +194,7 @@ export default function ProjectsContent() {
 }
 
 // Dotted label, serif title and one line of text over each part
-function SectionHead({ label, title, text }: { label: string; title: string; text: string }) {
+function SectionHead({ label, title, text, note }: { label: string; title: string; text: string; note?: string }) {
   return (
     <div className="mb-10 md:mb-14 grid md:grid-cols-12 gap-x-6 gap-y-5 items-end">
       <div className="md:col-span-7">
@@ -218,6 +205,7 @@ function SectionHead({ label, title, text }: { label: string; title: string; tex
       </div>
       <Rise delay={0.1} className="md:col-span-5">
         <p className="text-[15px] md:text-[16px] leading-[1.55] font-medium text-foreground/70 max-w-[46ch]">{text}</p>
+        {note && <p className="mt-3 text-sm text-muted-foreground">{note}</p>}
       </Rise>
     </div>
   );
@@ -227,7 +215,7 @@ function SectionHead({ label, title, text }: { label: string; title: string; tex
 function SmallCard({ x }: { x: LocalizedProject }) {
   return (
     <Link href={`/projects/${x.slug}`} className="group block focus-ring rounded-[12px]">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] md:rounded-[12px] bg-foreground/10">
+      <div className="relative aspect-[4/3] overflow-clip rounded-[10px] md:rounded-[12px] bg-foreground/10">
         <Drift amount={7}>
           <Image src={x.image} alt={x.title} fill sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
         </Drift>
@@ -244,10 +232,11 @@ function SmallCard({ x }: { x: LocalizedProject }) {
   );
 }
 
-// Full-screen view of one site photograph, with previous and next
+// Full-screen view of one project illustration, with previous and next
 function Lightbox({
   index, onClose, onStep, closeLabel, prevLabel, nextLabel, locale,
 }: { index: number | null; onClose: () => void; onStep: (dir: 1 | -1) => void; closeLabel: string; prevLabel: string; nextLabel: string; locale: Locale }) {
+  const t = useTranslations('ProjectsPage');
   const shown = index !== null;
   useEffect(() => {
     if (!shown) return;
@@ -292,7 +281,7 @@ function Lightbox({
             <button type="button" onClick={() => onStep(-1)} aria-label={prevLabel} className={BTN}>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="rtl:rotate-180"><path d="M10 3L5 8l5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
-            <p className="text-center text-[14px] font-medium text-white/85">{ph.caption[locale]}</p>
+            <p className="text-center text-[14px] font-medium text-white/85">{ph.caption[locale]} · {t('illustration')}</p>
             <button type="button" onClick={() => onStep(1)} aria-label={nextLabel} className={BTN}>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="rtl:rotate-180"><path d="M6 3l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
@@ -307,7 +296,7 @@ function Lightbox({
 function Featured({ x, badge, valueLabel, cta }: { x: LocalizedProject; badge: string; valueLabel: string; cta: string }) {
   return (
     <Rise>
-      <Link href={`/projects/${x.slug}`} className="group relative block overflow-hidden rounded-[16px] md:rounded-[22px] aspect-[4/5] sm:aspect-[16/10] lg:aspect-[21/9] bg-foreground text-card focus-ring">
+      <Link href={`/projects/${x.slug}`} className="group relative block overflow-clip rounded-[16px] md:rounded-[22px] aspect-[4/5] sm:aspect-[16/10] lg:aspect-[21/9] bg-foreground text-card focus-ring">
         <Drift amount={8}>
           <Image src={x.image} alt={x.title} fill priority sizes="100vw" className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.03]" />
         </Drift>
@@ -345,7 +334,7 @@ function Featured({ x, badge, valueLabel, cta }: { x: LocalizedProject; badge: s
 function Card({ x, n, tall, valueLabel }: { x: LocalizedProject; n: number; tall: boolean; valueLabel: string }) {
   return (
     <Link href={`/projects/${x.slug}`} className="group block focus-ring rounded-[14px]">
-      <div className={`relative overflow-hidden rounded-[12px] md:rounded-[16px] bg-muted ${tall ? 'aspect-[4/5]' : 'aspect-[3/2]'}`}>
+      <div className={`relative overflow-clip rounded-[12px] md:rounded-[16px] bg-muted ${tall ? 'aspect-[4/5]' : 'aspect-[3/2]'}`}>
         <Drift>
           <Image
             src={x.image}

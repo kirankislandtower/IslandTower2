@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue, type Variants } from 'framer-motion';
 import { Link } from '@/i18n/navigation';
 import { Photo, Rise, useReducedMotion } from '../era/kit';
@@ -89,13 +89,22 @@ export default function EvServices() {
   const { scrollYProgress } = useScroll({ target: gallery, offset: pinned
     ? ['start 112px', 'end 112px'] : ['start center', 'end center'] });
   const progress = useTransform(scrollYProgress, v => v * works.length);
+  // Leaving the section on a large screen: the photos slip away to their
+  // side and the copy to the other, fading, as the next section comes up
+  const block = useRef<HTMLElement>(null);
+  const side = useLocale() === 'ar' ? -1 : 1;
+  const { scrollYProgress: out } = useScroll({ target: block, offset: ['end 62%', 'end 12%'] });
+  const toStart = useTransform(out, [0, 1], ['0vw', `${-14 * side}vw`]);
+  const toEnd = useTransform(out, [0, 1], ['0vw', `${14 * side}vw`]);
+  const leave = useTransform(out, [0.2, 1], [1, 0]);
+  const away = (x: MotionValue<string>) => (pinned ? { x, opacity: leave } : undefined);
   useMotionValueEvent(progress, 'change', value => {
     setActive(Math.min(works.length - 1, pinned ? Math.round(value) : Math.floor(value)));
   });
 
   return (
-    <section data-section="services" className="relative mt-10 mb-16 grid md:grid-cols-12 gap-x-8 gap-y-6 items-start">
-      <aside className="md:col-start-8 md:col-span-5 md:row-start-1 md:sticky md:top-28 lg:ps-5">
+    <section ref={block} data-section="services" className="relative mt-10 mb-16 grid md:grid-cols-12 gap-x-8 gap-y-6 items-start">
+      <motion.aside style={away(toEnd)} className="md:col-start-8 md:col-span-5 md:row-start-1 md:sticky md:top-28 lg:ps-5">
         <Rise y={14}><h3 className="text-xs uppercase tracking-widest">{who('label')}</h3></Rise>
         <Rise as="p" delay={0.07} className="mt-4 text-[clamp(17px,1.55vw,25px)] leading-[1.35] rtl:leading-relaxed">{who('text')}</Rise>
         <Rise delay={0.14} y={14} className="flex flex-wrap items-center gap-4 mt-5">
@@ -118,9 +127,9 @@ export default function EvServices() {
             </Rise>
           ))}
         </ol>
-      </aside>
+      </motion.aside>
 
-      <div ref={gallery} className={`relative md:col-start-2 md:col-span-6 md:row-start-1 ${pinned ? 'h-[225svh]' : 'grid auto-rows-fr'}`}>
+      <motion.div ref={gallery} style={away(toStart)} className={`relative md:col-start-1 md:col-span-7 md:row-start-1 ${pinned ? 'h-[225svh]' : 'grid auto-rows-fr'}`}>
         {pinned ? (
           <>
             {works.map((work, i) => (
@@ -154,8 +163,8 @@ export default function EvServices() {
             {i === 0 && <Rise as="p" delay={0.18} y={14} className="mt-2 text-sm text-muted-foreground">{intro('text')}</Rise>}
           </article>
         ))}
-      </div>
-      {pinned && <p className="md:col-start-2 md:col-span-6 text-sm text-muted-foreground">{intro('text')}</p>}
+      </motion.div>
+      {pinned && <motion.p style={away(toStart)} className="md:col-start-1 md:col-span-7 text-sm text-muted-foreground">{intro('text')}</motion.p>}
     </section>
   );
 }

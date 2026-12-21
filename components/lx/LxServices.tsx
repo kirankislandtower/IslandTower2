@@ -11,10 +11,10 @@ import { DISPLAY, FRAME, MaskLines, Rise, useReducedMotion } from './kit';
 // a line brings up a photograph of that work beside the pointer, tilting
 // slightly as it follows. Under the list, the four figures that prove it.
 const ROWS = [
-  { k: 's1', href: '/services#district-cooling', img: '/images/site/large-diameter-pipe-install.jpg' },
-  { k: 's2', href: '/services#district-cooling', img: '/images/projects/saadiyat-flushing-equipment.jpg' },
+  { k: 's1', href: '/services#district-cooling', img: '/images/project-illustrations/large-diameter-pipe-install.webp' },
+  { k: 's2', href: '/services#district-cooling', img: '/images/project-illustrations/saadiyat-flushing-equipment.webp' },
   { k: 's3', href: '/services#district-cooling', img: '/images/home/ets-valves.jpg' },
-  { k: 's4', href: '/industries/infrastructure', img: '/images/projects/shindagha-pipe-trench-shoring.jpg' },
+  { k: 's4', href: '/industries/infrastructure', img: '/images/project-illustrations/shindagha-pipe-trench-shoring.webp' },
   { k: 's5', href: '/services#mep', img: '/images/projects/tecom-mechanical-room.jpg' },
 ] as const;
 

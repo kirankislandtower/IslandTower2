@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { SplitText } from 'gsap/SplitText';
 import flow from '../era/flow.module.css';
+import { arriveOnView } from './arrive';
 
 if (typeof window !== 'undefined') gsap.registerPlugin(SplitText);
 
@@ -29,6 +30,12 @@ export default function GrowText({
     if (!node || !('IntersectionObserver' in window)) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reduced.matches) return;
+    // A section heading further down the page rises in whole, a beat after
+    // its label; hero titles (h1, or already on screen) keep the line split
+    if (onView && !node.closest('h1')) {
+      const stop = arriveOnView(node, delay + 0.08);
+      if (stop) return stop;
+    }
 
     let split: SplitText | undefined;
     let timeline: gsap.core.Timeline | undefined;

@@ -30,7 +30,7 @@ export default function ContactContent() {
 
   return (
     <PageShell>
-      <TitleHero image="/images/values/innovation.jpg" label={t('eyebrow')} title={t('title')} sub={t('subtitle')} />
+      <TitleHero image="/images/scenes/engineering-plans.webp" label={t('eyebrow')} title={t('title')} sub={t('subtitle')} />
 
       <section className={`${GUTTER} pb-28 md:pb-44`}>
         <Rise className="grid lg:grid-cols-3 gap-6">
@@ -53,10 +53,9 @@ export default function ContactContent() {
       <section className={`${GUTTER} pb-28 md:pb-44`}>
         <div className="grid lg:grid-cols-[0.75fr_1.25fr] gap-3 min-h-[520px]">
           <Rise className="h-full">
-            <div className="relative h-full min-h-[420px] rounded-[10px] overflow-hidden bg-foreground">
-              <Drift amount={6}>
-                <Image src="/images/site/rebar-formwork-crew.jpg" alt="" fill sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover opacity-30" />
-              </Drift>
+            <div className="relative h-full min-h-[420px] rounded-[10px] overflow-clip bg-foreground">
+              <Image src="/images/site/dubai-office-view.webp" alt="" fill sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover object-[82%_top]" />
+              <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,12,10,0.84),rgba(12,12,10,0.62)_58%,rgba(12,12,10,0.12))] rtl:-scale-x-100" />
               <div className="relative h-full flex flex-col justify-between p-6 text-card">
                 <div>
                   <Label light>{p('hqLabel')}</Label>
@@ -64,11 +63,11 @@ export default function ContactContent() {
                 </div>
                 <div className="flex flex-col gap-6">
                   <div>
-                    <p className="text-[11px] tracking-[0.08em] uppercase font-medium text-card/60">{t('headOffice')} · {t('dubaiCity')}</p>
+                    <p className="text-[11px] tracking-[0.08em] uppercase font-medium text-card/85">{t('headOffice')} · {t('dubaiCity')}</p>
                     <p className="mt-2 text-[18px] leading-[1.35] font-medium max-w-[26ch]">{t('dubaiLine')}</p>
                   </div>
                   <div>
-                    <p className="text-[11px] tracking-[0.08em] uppercase font-medium text-card/60">{t('regionalOffice')}</p>
+                    <p className="text-[11px] tracking-[0.08em] uppercase font-medium text-card/85">{t('regionalOffice')}</p>
                     <p className="mt-2 text-[16px] font-medium">{t('riyadhLine')}</p>
                   </div>
                   <a href={MAP} target="_blank" rel="noopener noreferrer" className="group inline-flex w-fit items-center gap-2 text-[13px] font-medium focus-ring">
@@ -79,9 +78,9 @@ export default function ContactContent() {
             </div>
           </Rise>
           <Rise delay={0.06} className="h-full">
-            <div className="relative h-full min-h-[320px] rounded-[10px] overflow-hidden">
+            <div className="relative h-full min-h-[320px] rounded-[10px] overflow-clip">
               <Drift amount={12}>
-                <Image src="/images/site/utility-tunnel-corridor.jpg" alt="" fill sizes="(min-width: 1024px) 62vw, 100vw" className="object-cover" />
+                <Image src="/images/project-illustrations/utility-tunnel-corridor.webp" alt="" fill sizes="(min-width: 1024px) 62vw, 100vw" className="object-cover" />
               </Drift>
             </div>
           </Rise>

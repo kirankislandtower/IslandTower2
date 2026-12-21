@@ -2,6 +2,7 @@
 
 import { FRAME as GUTTER } from '@/components/era/kit';
 
+import BrandedScene from './BrandedScene';
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
@@ -19,6 +20,7 @@ export default function ProjectDetailContent({ project }: { project: LocalizedPr
 
 function Detail({ project }: { project: LocalizedProject }) {
   const t = useTranslations('ProjectDetail');
+  const visuals = useTranslations('ProjectsPage');
   const p = useTranslations('Pages');
   const locale = useLocale() as Locale;
   const openQuote = useQuote();
@@ -48,7 +50,10 @@ function Detail({ project }: { project: LocalizedProject }) {
           </h1>
 
           <div className="mt-12 grid md:grid-cols-[1.2fr_1fr] gap-8 md:gap-12 items-start">
-            <Photo src={project.image} alt={project.title} className="aspect-[4/3]" sizes="(min-width: 768px) 50vw, 100vw" priority />
+            <figure>
+              <Photo src={project.image} alt={project.title} className="aspect-[4/3]" sizes="(min-width: 768px) 50vw, 100vw" priority />
+              <figcaption className="mt-3 text-sm text-card/70">{visuals('illustration')}</figcaption>
+            </figure>
             <dl className="grid grid-cols-2 md:grid-cols-1 xl:grid-cols-2 gap-x-6 gap-y-6">
               {facts.map((f) => (
                 <div key={f.k} className="border-t border-white/25 pt-4">
@@ -62,7 +67,15 @@ function Detail({ project }: { project: LocalizedProject }) {
 
         <section className={`${GUTTER} py-28 md:py-44`}>
           <div className="grid md:grid-cols-2 gap-10">
-            <Rise><Label light>{t('scopeOfWork')}</Label></Rise>
+            <div>
+              <Rise><Label light>{t('scopeOfWork')}</Label></Rise>
+              {project.illustration && (
+                <figure className="mt-6">
+                  <BrandedScene scene={project.illustration} alt={project.title} />
+                  <figcaption className="mt-2 text-xs text-card/70">{t('illustration')}</figcaption>
+                </figure>
+              )}
+            </div>
             <div className="max-w-[580px]">
               <Rise delay={0.04}><p className="text-[20px] md:text-[22px] leading-[1.4] font-medium">{project.description}</p></Rise>
               <Rise delay={0.08}><p className="mt-6 text-[16px] leading-[24px] font-medium text-card/75">{project.scope}</p></Rise>
@@ -72,7 +85,12 @@ function Detail({ project }: { project: LocalizedProject }) {
           {project.gallery.length > 0 && (
             <div className="mt-16 md:mt-24 grid sm:grid-cols-2 gap-3">
               {project.gallery.slice(0, 4).map((src, i) => (
-                <Photo key={src + i} src={src} alt={project.title} className="aspect-[4/3]" sizes="(min-width: 640px) 50vw, 100vw" />
+                <figure key={src + i}>
+                  <Photo src={src} alt={project.title} className="aspect-[4/3]" sizes="(min-width: 640px) 50vw, 100vw" />
+                  {src.startsWith('/images/project-illustrations/') && (
+                    <figcaption className="mt-3 text-sm text-card/70">{visuals('illustration')}</figcaption>
+                  )}
+                </figure>
               ))}
             </div>
           )}
@@ -81,7 +99,7 @@ function Detail({ project }: { project: LocalizedProject }) {
           <Rise className="mt-16 md:mt-24 flex justify-center">
             <div className="w-full max-w-[560px] rounded-[12px] bg-card/[0.06] border border-card/10 p-4 flex gap-5 items-center">
               <span className="relative shrink-0 w-[96px] h-[120px] rounded-[8px] overflow-hidden">
-                <Image src="/images/projects/hse-safety-briefing-difc.jpg" alt="" fill sizes="96px" className="object-cover" />
+                <Image src="/images/project-illustrations/hse-safety-briefing-difc.webp" alt="" fill sizes="96px" className="object-cover" />
               </span>
               <div>
                 <Label light>{p('readyLabel')}</Label>

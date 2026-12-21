@@ -126,11 +126,11 @@ export function EraProjects() {
 }
 
 const SITE: { k: string; art: DrawingKey; image: string }[] = [
-  { k: 'i1', art: 'trench', image: '/images/site/large-diameter-pipe-install.jpg' },
-  { k: 'i2', art: 'chamber', image: '/images/projects/shindagha-valve-chamber-formwork.jpg' },
-  { k: 'i3', art: 'flushing', image: '/images/home/flushing-pumps.jpg' },
-  { k: 'i4', art: 'ets', image: '/images/home/ets-valves.jpg' },
-  { k: 'i5', art: 'plant', image: '/images/home/plant-room.jpg' },
+  { k: 'i1', art: 'trench', image: '/images/scenes/trench-inspection.webp' },
+  { k: 'i2', art: 'chamber', image: '/images/scenes/single-valve-chamber.webp' },
+  { k: 'i3', art: 'flushing', image: '/images/scenes/flushing.webp' },
+  { k: 'i4', art: 'ets', image: '/images/scenes/connection.webp' },
+  { k: 'i5', art: 'plant', image: '/images/scenes/plant.webp' },
 ];
 
 export function EraSite() {

@@ -15,19 +15,19 @@ const RAYS = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8'] as const;
 
 const PHOTOS = [
   '/images/projects/chilled-water-flushing-works.jpg',
-  '/images/projects/jvt-tank-installation.jpg',
-  '/images/projects/weld-inspection-tecom.jpg',
-  '/images/projects/rta-shindagha-valve-chamber.jpg',
-  '/images/projects/hse-safety-briefing-difc.jpg',
-  '/images/projects/saadiyat-flushing-equipment.jpg',
+  '/images/project-illustrations/jvt-tank-installation.webp',
+  '/images/project-illustrations/weld-inspection-tecom.webp',
+  '/images/project-illustrations/rta-shindagha-valve-chamber.webp',
+  '/images/project-illustrations/hse-safety-briefing-difc.webp',
+  '/images/project-illustrations/saadiyat-flushing-equipment.webp',
   '/images/projects/fabrication-piping-skid.jpg',
   '/images/projects/tecom-mechanical-room.jpg',
-  '/images/projects/chilled-water-pump-replacement.jpg',
+  '/images/project-illustrations/chilled-water-pump-replacement.webp',
   '/images/site/scaffolding-piping-install.jpg',
-  '/images/site/mep-corridor-interior.jpg',
-  '/images/site/large-diameter-pipe-install.jpg',
-  '/images/projects/shindagha-pipe-trench-shoring.jpg',
-  '/images/projects/green-field-plant-piping.jpg',
+  '/images/project-illustrations/mep-corridor-interior.webp',
+  '/images/project-illustrations/large-diameter-pipe-install.webp',
+  '/images/project-illustrations/shindagha-pipe-trench-shoring.webp',
+  '/images/project-illustrations/green-field-plant-piping.webp',
 ];
 
 const COUNTERS = ['c1', 'c2', 'c3', 'c4'] as const;

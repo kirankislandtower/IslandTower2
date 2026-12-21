@@ -5,6 +5,7 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import SmoothScroll from "@/components/SmoothScroll";
+import TextArrive from '@/components/TextArrive';
 import PageCurtain from "@/components/PageCurtain";
 import { routing } from "@/i18n/routing";
 import "lenis/dist/lenis.css";
@@ -102,9 +103,7 @@ export async function generateMetadata({
       description,
       images: [
         {
-          url: "https://www.islandtoweruae.ae/images/site/large-diameter-pipe-install.jpg",
-          width: 1200,
-          height: 630,
+          url: "https://www.islandtoweruae.ae/images/project-illustrations/large-diameter-pipe-install.webp",
           alt: "Island Tower Electro Mechanical Works",
         },
       ],
@@ -136,7 +135,7 @@ const organizationJsonLd = {
   alternateName: "Island Tower",
   url: siteUrl,
   logo: `${siteUrl}/images/logo/island-tower-logo-full.png`,
-  image: `${siteUrl}/images/site/large-diameter-pipe-install.jpg`,
+  image: `${siteUrl}/images/project-illustrations/large-diameter-pipe-install.webp`,
   description: siteDescription,
   telephone: "+971-4-257-3677",
   email: "info@islandtoweruae.ae",
@@ -207,6 +206,7 @@ export default async function LocaleLayout({
           <WhatsAppButton />
           <SmoothScroll />
           <PageCurtain />
+          <TextArrive />
         </NextIntlClientProvider>
       </body>
     </html>

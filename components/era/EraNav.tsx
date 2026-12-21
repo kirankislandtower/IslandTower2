@@ -19,6 +19,7 @@ export default function EraNav({ onQuote }: { onQuote: () => void }) {
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
   const pathname = usePathname();
+  const navTop = ['/', '/about', '/services', '/projects'].includes(pathname) ? 'top-4 md:top-5' : 'top-3 md:top-4';
   const menuBtn = useRef<HTMLButtonElement>(null);
   const first = useRef<HTMLAnchorElement>(null);
 
@@ -91,7 +92,7 @@ export default function EraNav({ onQuote }: { onQuote: () => void }) {
 
   return (
     <>
-      <header className={`fixed top-3 inset-x-3 md:top-4 md:inset-x-8 z-50 rounded-2xl transition-[transform,background-color] duration-300 ease-out motion-reduce:transition-none focus-within:translate-y-0 ${hidden && !open ? '-translate-y-[calc(100%+2rem)]' : 'translate-y-0'} ${solid && !open ? 'bg-background/95 shadow-sm backdrop-blur-md' : 'bg-muted'}`}>
+      <header className={`fixed ${navTop} inset-x-3 md:inset-x-8 z-50 rounded-2xl transition-[transform,background-color] duration-300 ease-out motion-reduce:transition-none focus-within:translate-y-0 ${hidden && !open ? '-translate-y-[calc(100%+2rem)]' : 'translate-y-0'} ${solid && !open ? 'bg-background/95 shadow-sm backdrop-blur-md' : 'bg-muted'}`}>
         <div className="h-[56px] md:h-[60px] px-3 md:px-5 grid grid-cols-[1fr_auto_1fr] items-center text-foreground">
           <button
             ref={menuBtn}
@@ -156,7 +157,7 @@ export default function EraNav({ onQuote }: { onQuote: () => void }) {
             role="dialog"
             aria-modal="true"
             aria-label={t('menu')}
-            className="fixed top-3 inset-x-3 bottom-3 md:top-4 md:inset-x-8 md:bottom-4 z-40 rounded-2xl overflow-hidden pointer-events-none"
+            className={`fixed ${navTop} inset-x-3 bottom-3 md:inset-x-8 md:bottom-4 z-40 rounded-2xl overflow-hidden pointer-events-none`}
             initial={{ opacity: 1 }}
             exit={{ opacity: 1, transition: { duration: DROP.duration } }}
           >

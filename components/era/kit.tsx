@@ -8,6 +8,7 @@ import { useReducedMotion } from '../lx/kit';
 
 export { Rise, MaskLines, useReducedMotion } from '../lx/kit';
 
+export const HERO_CLIP = '[clip-path:inset(8px_round_12px)]';
 export const FRAME = 'px-5 md:px-[5.5vw]';
 export const DECO = 'font-deco uppercase font-light tracking-[0.01em] leading-[0.9]';
 export const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -113,9 +114,11 @@ export function CountUp({ value, className = '' }: { value: string; className?: 
 }
 
 // Original horizontal logo, including the company descriptor.
+export const BRAND_LOGO = '/images/logo/island-tower-logo-dark.png';
+
 export function BrandLogo({ className = '', priority }: { className?: string; priority?: boolean }) {
   return (
-    <Image src="/images/logo/island-tower-logo-dark.png" alt="Island Tower Electromechanical Works LLC"
+    <Image src={BRAND_LOGO} alt="Island Tower Electromechanical Works LLC"
       width={267} height={39} unoptimized priority={priority} className={`block h-auto ${className}`} />
   );
 }

@@ -42,7 +42,7 @@ export const industries: Industry[] = [
     slug: 'infrastructure',
     title: { en: 'Infrastructure', ar: 'البنية التحتية' },
     headline: { en: 'The networks under the UAE\'s roads', ar: 'الشبكات تحت طرق الإمارات' },
-    image: '/images/projects/shindagha-pipe-trench-shoring.jpg',
+    image: '/images/project-illustrations/shindagha-pipe-trench-shoring.webp',
     overview: {
       en: 'Infrastructure is where our work starts. We excavate, shore and build valve chambers inside Dubai\'s right of way, lay and commission large diameter chilled water mains, and reinstate the road behind us, approved by the RTA and working alongside traffic, other utilities and live networks.',
       ar: 'البنية التحتية هي نقطة انطلاق عملنا. نحفر وندعّم الخنادق ونبني غرف الصمامات ضمن حرم الطرق في دبي، ونمدّد خطوط المياه المبردة كبيرة القطر ونشغّلها، ثم نعيد تأهيل الطريق خلفنا، باعتماد هيئة الطرق والمواصلات وبالتنسيق مع حركة المرور والمرافق الأخرى والشبكات العاملة.',
@@ -94,7 +94,7 @@ export const industries: Industry[] = [
     slug: 'commercial',
     title: { en: 'Commercial', ar: 'القطاع التجاري' },
     headline: { en: 'District cooling for the UAE\'s commercial landmarks', ar: 'التبريد المركزي لأبرز المعالم التجارية في الإمارات' },
-    image: '/images/site/mep-corridor-interior.jpg',
+    image: '/images/project-illustrations/mep-corridor-interior.webp',
     overview: {
       en: 'From corporate campuses to mixed-use towers, we deliver structural, civil, and MEP fit-out work to the tighter finish tolerances and compressed schedules that commercial developments demand.',
       ar: 'من المجمعات المؤسسية إلى الأبراج متعددة الاستخدامات، ننفذ الأعمال الإنشائية والمدنية وأعمال التجهيز الكهروميكانيكي وفق معايير تشطيب دقيقة وجداول زمنية مضغوطة تتطلبها المشاريع التجارية.',
@@ -112,7 +112,7 @@ export const industries: Industry[] = [
     slug: 'residential',
     title: { en: 'Residential', ar: 'القطاع السكني' },
     headline: { en: 'Chilled water networks for whole communities', ar: 'شبكات المياه المبردة لمجتمعات سكنية كاملة' },
-    image: '/images/site/rebar-formwork-crew.jpg',
+    image: '/images/project-illustrations/rebar-formwork-crew.webp',
     overview: {
       en: 'We handle the full mechanical and electrical scope for residential towers and communities, coordinating floor-by-floor through BIM so occupied floors can hand over while upper levels are still in fit-out.',
       ar: 'نتولى النطاق الكامل للأعمال الميكانيكية والكهربائية للأبراج والمجمعات السكنية، بتنسيق طابق بطابق عبر نمذجة معلومات البناء (BIM) بما يتيح تسليم الطوابق المشغولة بينما لا تزال الطوابق العليا قيد التجهيز.',
@@ -130,7 +130,7 @@ export const industries: Industry[] = [
     slug: 'industrial',
     title: { en: 'Industrial', ar: 'القطاع الصناعي' },
     headline: { en: 'Process piping and MEP for industrial facilities', ar: 'أنابيب العمليات والأعمال الكهروميكانيكية للمنشآت الصناعية' },
-    image: '/images/site/steel-structure-piping.jpg',
+    image: '/images/project-illustrations/steel-structure-piping.webp',
     overview: {
       en: 'We deliver construction and MEP integration for industrial and process facilities, where hazardous-area classification and safety documentation shape every routing and installation decision from day one.',
       ar: 'ننفذ أعمال الإنشاء والتكامل الكهروميكانيكي للمنشآت الصناعية والتشغيلية، حيث يشكّل تصنيف المناطق الخطرة وتوثيق السلامة كل قرار توجيه وتركيب منذ اليوم الأول.',
@@ -147,7 +147,7 @@ export const industries: Industry[] = [
     slug: 'aviation',
     title: { en: 'Aviation', ar: 'القطاع الجوي' },
     headline: { en: 'Chilled water for the UAE\'s airports', ar: 'المياه المبردة لمطارات الإمارات' },
-    image: '/images/site/rooftop-cooling-equipment.jpg',
+    image: '/images/project-illustrations/rooftop-cooling-equipment.webp',
     overview: {
       en: 'We deliver civil and MEP works adjacent to live airside operations, planning every site access and lift jointly with aviation safety teams so construction moves around approved windows, not the other way around.',
       ar: 'ننفذ الأعمال المدنية والكهروميكانيكية المجاورة للعمليات الجوية النشطة، بتخطيط كل عملية دخول ورفع بالتعاون مع فرق السلامة الجوية بحيث يتكيف الإنشاء مع النوافذ الزمنية المعتمدة وليس العكس.',

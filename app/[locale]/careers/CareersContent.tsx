@@ -74,7 +74,7 @@ export default function CareersContent() {
               <Rise><Label>{t('processEyebrow')}</Label></Rise>
               <Rise delay={0.04}><h2 className={`${SERIF} mt-6 text-[30px] md:text-[40px] leading-[1.15]`}>{t('processHeadline')}</h2></Rise>
             </div>
-            <Photo src="/images/projects/hse-safety-briefing-difc.jpg" alt="" className="hidden md:block aspect-[4/3] max-h-[44vh]" sizes="50vw" />
+            <Photo src="/images/project-illustrations/hse-safety-briefing-difc.webp" alt="" className="hidden md:block aspect-[4/3] max-h-[44vh]" sizes="50vw" />
           </div>
           <div>
             <ul className="flex flex-col gap-3">

@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { motion, useReducedMotion as useFramerReducedMotion } from 'framer-motion';
 import { Link } from '@/i18n/navigation';
+import { useArrive } from '../page/useArrive';
 
 // The home page's shared parts, after the studio-site reference: a cool
 // light ground, near-black ink, Island Tower's red as the only accent, one
@@ -66,20 +67,19 @@ export function Btn({ children, href, onClick, tone = 'ink', size = 'md', classN
 // only after hydration, through framer's initial state.
 export function Rise({ children, delay = 0, y = 28, className = '', as = 'div' }: { children: ReactNode; delay?: number; y?: number; className?: string; as?: 'div' | 'li' | 'p' }) {
   const reduce = useReducedMotion();
-  const M = as === 'li' ? motion.li : as === 'p' ? motion.p : motion.div;
+  const M = (as === 'li' ? motion.li : as === 'p' ? motion.p : motion.div) as typeof motion.div;
   // a plain element, so any hidden starting style is dropped with the remount
   if (reduce) {
     const Plain = as;
     return <Plain className={className}>{children}</Plain>;
   }
+  return <Arrive M={M} className={className} delay={delay} y={y}>{children}</Arrive>;
+}
+
+function Arrive({ M, className, delay, y, children }: { M: typeof motion.div; className: string; delay: number; y: number; children: ReactNode }) {
+  const { ref, controls } = useArrive({ delay, duration: 1.1, ease: EASE, margin: '0px 0px -10% 0px' });
   return (
-    <M
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-      transition={{ duration: 1.1, delay, ease: EASE }}
-    >
+    <M ref={ref as React.RefObject<HTMLDivElement>} className={className} initial={{ opacity: 0, y }} animate={controls}>
       {children}
     </M>
   );

@@ -4,22 +4,36 @@ import flow from './flow.module.css';
 
 import { useRef, useState } from 'react';
 import EvServices from '../home/EvServices';
-import { useInView } from 'framer-motion';
-import { useTranslations } from 'next-intl';
+import { motion, useInView, useScroll, useTransform } from 'framer-motion';
+import { useLocale, useTranslations } from 'next-intl';
 import GrowText from '../page/GrowText';
 import ScrollWords from '@/components/page/ScrollWords';
-import { DECO, DecoFan, FRAME, Photo, Pill } from './kit';
+import { DECO, DecoFan, FRAME, Photo, Pill, useReducedMotion } from './kit';
 
 export function EraIntro() {
   const t = useTranslations('Era.intro');
+  const reduce = useReducedMotion();
+  const rtl = useLocale() === 'ar';
+  // As the section scrolls up into view, the heading glides in from its
+  // side and the diagram from the other, both fading up, meeting in place
+  // by the time the row is a third of the way up the screen
+  const row = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: p } = useScroll({ target: row, offset: ['start end', 'start 35%'] });
+  const side = rtl ? -1 : 1;
+  const fromStart = useTransform(p, [0, 1], [`${-14 * side}vw`, '0vw']);
+  const fromEnd = useTransform(p, [0, 1], [`${14 * side}vw`, '0vw']);
+  const fade = useTransform(p, [0, 0.75], [0, 1]);
   return (
     <section data-section="who" className="relative bg-background text-foreground pt-20 md:pt-28 pb-4 overflow-clip">
       <div className={FRAME}>
-        <div className="grid md:grid-cols-[1.9fr_1fr] items-end gap-7 md:gap-[3vw]">
-          <h2 className={`${DECO} min-w-0 text-[13vw] md:text-[8.25vw] !tracking-[-0.045em] rtl:leading-[1.28] text-balance`}>
+        <div ref={row} className="grid md:grid-cols-[1.9fr_1fr] items-end gap-7 md:gap-[3vw]">
+          <motion.h2 style={reduce ? undefined : { x: fromStart, opacity: fade }}
+            className={`${DECO} min-w-0 text-[13vw] md:text-[8.25vw] !tracking-[-0.045em] rtl:leading-[1.28] text-balance`}>
             <GrowText text={t('title')} />
-          </h2>
-          <NetworkSection />
+          </motion.h2>
+          <motion.div style={reduce ? undefined : { x: fromEnd, opacity: fade }}>
+            <NetworkSection />
+          </motion.div>
         </div>
         <EvServices />
       </div>
@@ -81,8 +95,8 @@ export function EraStatement() {
 }
 
 const capabilities = [
-  { key: 'mains', image: '/images/home/networks-trench.jpg' },
-  { key: 'chambers', image: '/images/projects/rta-shindagha-valve-chamber.jpg' },
+  { key: 'mains', image: '/images/scenes/mains.webp' },
+  { key: 'chambers', image: '/images/scenes/single-valve-chamber.webp' },
   { key: 'connections', image: '/images/home/ets-valves.jpg' },
 ] as const;
 

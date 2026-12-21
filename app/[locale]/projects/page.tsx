@@ -2,9 +2,7 @@ import type { Metadata } from 'next';
 import ProjectsContent from './ProjectsContent';
 
 const ogImage = {
-  url: '/images/site/tunnel-piping-run.jpg',
-  width: 1200,
-  height: 630,
+  url: '/images/project-illustrations/tunnel-piping-run.webp',
   alt: 'Island Tower — Projects',
 };
 

@@ -47,32 +47,12 @@ html:has(:target) .opening { display: none; }
 
 .name {
   position: absolute;
-  inset: 0 0 0 4em;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-weight: 500;
-  text-transform: uppercase;
+  left: 3.6em;
+  top: 50%;
+  width: 12.4em;
+  translate: 0 -50%;
+  animation: lettering .95s var(--ease) .92s both;
 }
-
-.name::before {
-  content: '';
-  position: absolute;
-  left: 52%;
-  width: 1px;
-  height: 1.8em;
-  background: currentColor;
-  opacity: .65;
-  animation: divider .46s var(--ease) 1s both;
-}
-
-.name span {
-  /* Preserve the Latin lockup inside the Arabic page's spacing reset. */
-  letter-spacing: .31em !important;
-  animation: lettering .7s var(--ease) .82s both;
-}
-
-.name span + span { animation-delay: 1.12s; }
 
 .frame {
   position: absolute;
@@ -108,7 +88,7 @@ html:has(:target) .opening { display: none; }
 .frame::after,
 .frame span::before {
   background: linear-gradient(transparent, rgb(0 0 0 / .38)),
-    url('/images/hero-v4-poster.jpg') 64% center / cover;
+    url('/images/scenes/daylight.jpg') 64% center / cover;
 }
 
 .frame span:nth-child(2) { animation-delay: 2.18s; }
@@ -151,11 +131,11 @@ html:has(:target) .opening { display: none; }
 }
 
 @keyframes lettering {
-  from { clip-path: inset(0 100% 0 0); transform: translateX(.6em); }
-  to { clip-path: inset(0); transform: translateX(0); }
+  0% { clip-path: inset(0 100% 0 0); }
+  46% { clip-path: inset(0 52% 0 0); }
+  100% { clip-path: inset(0); }
 }
 
-@keyframes divider { from { transform: scaleY(0); } }
 @keyframes leave { to { opacity: 0; transform: translateY(-12%) scale(.96); } }
 @keyframes rise { from { transform: translateY(170%); } }
 @keyframes join { from { opacity: 0; } to { opacity: 1; } }

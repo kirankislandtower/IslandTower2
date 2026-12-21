@@ -1,7 +1,5 @@
 'use client';
 
-import GrowText from '@/components/page/GrowText';
-
 import { useRef } from 'react';
 import flow from '../era/flow.module.css';
 import Image from 'next/image';
@@ -19,19 +17,28 @@ export default function EvApproach() {
 
   return (
     <section id="approach" data-section="approach" aria-labelledby="approach-title" className="bg-background text-foreground pb-20 md:pb-32">
-      <div ref={ref} className={`${flow.expand} relative isolate overflow-hidden bg-foreground text-white ${FRAME} flex flex-col justify-end min-h-[clamp(460px,44vw,780px)] py-9 md:py-14`}>
+      <div className="px-3 md:px-8">
+      <div ref={ref} className={`${flow.expand} relative isolate overflow-hidden rounded-[20px] md:rounded-[32px] bg-foreground text-white px-5 md:px-[calc(5.5vw-2rem)] flex flex-col justify-end min-h-[clamp(400px,36vw,640px)] py-9 md:py-14`}>
         <motion.div className="absolute inset-x-0 -inset-y-[9%] -z-20" style={{ y: reduce ? 0 : y }}>
           <Image src="/images/home/cooling-engineers-v2.webp" alt="" fill sizes="100vw"
             className="object-cover object-[88%_center] md:object-[80%_center] rtl:-scale-x-100" />
         </motion.div>
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/35 to-black/45 md:bg-gradient-to-r md:from-black/55 md:via-black/25 md:to-transparent rtl:-scale-x-100" />
-        <div>
+        {/* The photo holds the screen alone for a moment, then the words
+            rise into it once most of the panel is in view */}
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 48 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 1.1, delay: 1, ease: [0.22, 1, 0.36, 1] }}
+        >
           <Label light className="mb-5">{t('label')}</Label>
-          <h2 id="approach-title" className={`${SERIF} max-w-[14ch] text-balance text-[clamp(42px,5.6vw,108px)] leading-[1.02] rtl:leading-tight`}><GrowText text={t('title')} /></h2>
+          <h2 id="approach-title" className={`${SERIF} max-w-[14ch] text-balance text-[clamp(42px,5.6vw,108px)] leading-[1.02] rtl:leading-tight`}>{t('title')}</h2>
           <div className="mt-7 md:mt-10">
             <Pill href="/services" variant="ghost-light">{t('cta')} <span aria-hidden="true" className="ms-4 rtl:-scale-x-100">↗</span></Pill>
           </div>
-        </div>
+        </motion.div>
+      </div>
       </div>
       <div className={`${FRAME} grid gap-8 lg:grid-cols-[1.5fr_2fr] lg:gap-[7vw] pt-9 md:pt-14`}>
         <p className="max-w-[44ch] text-lg md:text-xl leading-relaxed">{t('body')}</p>

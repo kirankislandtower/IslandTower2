@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import DecoCity from './DecoCity';
 import CursorTrail from './CursorTrail';
-import { DECO, FRAME, useReducedMotion } from './kit';
+import { DECO, FRAME, HERO_CLIP, useReducedMotion } from './kit';
 
 // Stagger the fall along the line. Keep joined Arabic lettering intact.
 function Glyph({ text, index, progress }: { text: string; index: number; progress: MotionValue<number> }) {
@@ -77,8 +77,8 @@ export default function EraHero() {
   );
 
   return (
-    <section ref={track} data-section="home" className={`relative min-h-[520px] bg-muted-foreground ${reduce ? '' : 'h-[185svh]'}`}>
-      <div className={`${reduce ? 'relative' : 'sticky top-0'} h-[100svh] min-h-[520px] isolate overflow-hidden text-[#ffffff]`}>
+    <section ref={track} data-section="home" className={`relative min-h-[520px] bg-white ${reduce ? '' : 'h-[185svh]'}`}>
+      <div className={`${reduce ? 'relative' : 'sticky top-0'} h-[100svh] min-h-[520px] isolate overflow-hidden bg-muted-foreground text-[#ffffff] ${HERO_CLIP}`}>
         <style>{`
           @media (prefers-reduced-motion: no-preference) {
             @keyframes city-arrive {
@@ -91,12 +91,12 @@ export default function EraHero() {
           }
         `}</style>
         <motion.div className="absolute inset-0 pointer-events-none" style={{ y: reduce ? 0 : filmY }}>
-          <div aria-hidden="true" className="absolute inset-0 bg-[url('/images/hero-v4-poster.jpg')] bg-[64%_center] bg-cover" />
+          <div aria-hidden="true" className="absolute inset-0 bg-[url('/images/scenes/daylight.jpg')] bg-[64%_center] bg-cover" />
           {!reduce && (
             <video ref={video} aria-hidden="true" muted loop playsInline preload="none"
               className="absolute inset-0 w-full h-full object-cover object-[64%_center]">
-              <source src="/videos/hero-v4-720.mp4" media="(max-width: 767px)" type="video/mp4" />
-              <source src="/videos/hero-v4-1080.mp4" type="video/mp4" />
+              <source src="/videos/daylight-720.mp4" media="(max-width: 767px)" type="video/mp4" />
+              <source src="/videos/daylight-1080.mp4" type="video/mp4" />
             </video>
           )}
         </motion.div>
@@ -140,7 +140,6 @@ export default function EraHero() {
           <span className="ms-3 md:ms-4 text-[11px] md:text-[12px] font-semibold tracking-[0.1em] uppercase">{t('cta')}</span>
         </Link>
       </div>
-      <div aria-hidden="true" className="absolute bottom-[-1px] inset-x-0 h-[min(5vw,10svh)] pointer-events-none bg-background [clip-path:ellipse(53%_100%_at_50%_100%)]" />
     </section>
   );
 }

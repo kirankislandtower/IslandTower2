@@ -63,7 +63,7 @@ export function TitleHero({
 // Full-bleed photograph with the title in the lower corner (About)
 export function PhotoHero({ label, title, img, alt }: { label: string; title: string; img: string; alt: string }) {
   return (
-    <section className="relative h-[100svh] min-h-[620px] w-full overflow-hidden bg-foreground text-card">
+    <section className="relative h-[100svh] min-h-[620px] w-full overflow-clip bg-foreground text-card">
       <Drift amount={12}>
         <Image src={img} alt={alt} fill priority sizes="100vw" className="object-cover" />
       </Drift>
@@ -102,8 +102,8 @@ export function StoryCard({
   href, img, tag, title, meta, cta,
 }: { href: string; img: string; tag: string; title: string; meta?: string; cta: string }) {
   return (
-    <Link href={href} className={`group flex flex-col h-full rounded-[10px] ${CARD} overflow-hidden focus-ring`}>
-      <div className="relative aspect-[16/10] overflow-hidden">
+    <Link href={href} className={`group flex flex-col h-full rounded-[10px] ${CARD} overflow-clip focus-ring`}>
+      <div className="relative aspect-[16/10] overflow-clip">
         <Drift amount={6}>
           <Image src={img} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
         </Drift>

@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import ContactContent from './ContactContent';
 
 const ogImage = {
-  url: '/images/site/rebar-formwork-crew.jpg',
-  width: 1200,
-  height: 630,
+  url: '/images/site/dubai-office-view.webp',
+  width: 1536,
+  height: 1024,
   alt: 'Island Tower — Contact',
 };
 

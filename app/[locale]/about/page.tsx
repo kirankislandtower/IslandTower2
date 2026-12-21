@@ -2,9 +2,7 @@ import type { Metadata } from 'next';
 import AboutContent from './AboutContent';
 
 const ogImage = {
-  url: '/images/site/rooftop-piping-install.jpg',
-  width: 1200,
-  height: 630,
+  url: '/images/project-illustrations/rooftop-piping-install.webp',
   alt: 'Island Tower — About Us',
 };
 

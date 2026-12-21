@@ -2,9 +2,7 @@ import type { Metadata } from 'next';
 import NewsContent from './NewsContent';
 
 const ogImage = {
-  url: '/images/site/utility-tunnel-corridor.jpg',
-  width: 1200,
-  height: 630,
+  url: '/images/project-illustrations/utility-tunnel-corridor.webp',
   alt: 'Island Tower — Insights',
 };
 

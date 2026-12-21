@@ -187,7 +187,7 @@ export default function Header({ onDemoClick }: HeaderProps) {
                   className="col-span-12 lg:col-span-4 lg:col-start-9 flex flex-col justify-between gap-14"
                 >
                   <div className="hidden lg:block relative w-[216px] h-[270px] overflow-hidden bg-muted">
-                    <Image src="/images/site/large-diameter-pipe-install.jpg" alt={t('menuImageAlt')} fill sizes="216px" className="object-cover" />
+                    <Image src="/images/project-illustrations/large-diameter-pipe-install.webp" alt={t('menuImageAlt')} fill sizes="216px" className="object-cover" />
                   </div>
 
                   <div className={`flex flex-col gap-10 ${LABEL}`}>

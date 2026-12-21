@@ -27,7 +27,7 @@ export default function EvSafety() {
             <div className="mt-7 [&>a]:min-h-11 [&>a]:px-5"><Pill href="/about">{t('cta')}</Pill></div>
           </Rise>
         </div>
-        <Rise className="relative aspect-[5/4] overflow-hidden rounded-tr-[32%] rtl:rounded-tr-none rtl:rounded-tl-[32%] bg-muted">
+        <Rise className="relative aspect-[5/4] overflow-clip rounded-tr-[32%] rtl:rounded-tr-none rtl:rounded-tl-[32%] bg-muted">
           <Drift amount={3}>
             <Image src="/images/home/site-walk-crew.jpg" alt={t('tag')} fill sizes="(min-width: 1024px) 44vw, 90vw" className="object-cover" />
           </Drift>

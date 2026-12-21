@@ -10,10 +10,10 @@ import { Link } from '@/i18n/navigation';
 // current stop large in the centre, its neighbours smaller and lower at the
 // sides, arrows and swipe to move along the route.
 const STOPS = [
-  { key: 'plant', image: '/images/site/rooftop-cooling-equipment.jpg' },
+  { key: 'plant', image: '/images/project-illustrations/rooftop-cooling-equipment.webp' },
   { key: 'row', image: '/images/projects/shindagha-valve-chamber-formwork.jpg' },
-  { key: 'network', image: '/images/site/large-diameter-pipe-install.jpg' },
-  { key: 'flushing', image: '/images/projects/saadiyat-flushing-equipment.jpg' },
+  { key: 'network', image: '/images/project-illustrations/large-diameter-pipe-install.webp' },
+  { key: 'flushing', image: '/images/project-illustrations/saadiyat-flushing-equipment.webp' },
   { key: 'ets', image: '/images/projects/tecom-mechanical-room.jpg' },
 ] as const;
 

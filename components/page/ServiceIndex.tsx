@@ -52,7 +52,7 @@ export default function ServiceIndex({ items }: { items: ServiceItem[] }) {
               onMouseEnter={() => setOn(i)}
               className="group relative border-t border-foreground/15 py-7 md:py-9"
             >
-              <div className="lg:hidden relative aspect-[16/10] mb-5 overflow-hidden rounded-[10px]">
+              <div className="lg:hidden relative aspect-[16/10] mb-5 overflow-clip rounded-[10px]">
                 <Drift amount={6}>
                   <Image src={s.img} alt={s.title} fill sizes="100vw" className="object-cover" />
                 </Drift>

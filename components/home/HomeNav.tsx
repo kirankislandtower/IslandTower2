@@ -24,8 +24,8 @@ const MEGA_PROJECTS = ['jumeirah-village-south-district-cooling', 'dubai-beachfr
 // The clearest site photo of each kind of work, for the menu cards only
 // (the project pages keep their own cover photos)
 const MEGA_IMAGE: Record<string, string> = {
-  'jumeirah-village-south-district-cooling': '/images/site/large-diameter-pipe-install.jpg',
-  'dubai-beachfront-chilled-water-network': '/images/site/utility-tunnel-corridor.jpg',
+  'jumeirah-village-south-district-cooling': '/images/project-illustrations/large-diameter-pipe-install.webp',
+  'dubai-beachfront-chilled-water-network': '/images/project-illustrations/utility-tunnel-corridor.webp',
 };
 
 export default function HomeNav() {

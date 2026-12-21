@@ -5,6 +5,8 @@ import { type CSSProperties, createContext, useContext, useEffect, useRef, type 
 import { motion, useMotionValue, scroll } from 'framer-motion';
 import { useReducedMotion } from '../lx/kit';
 import { Link } from '@/i18n/navigation';
+import { arriveOnView } from '../page/arrive';
+import { useArrive } from '../page/useArrive';
 
 // Shared parts of the home page: the Evermind-style layout (warm cream
 // ground, serif headings, small dotted labels, pill buttons) carried in
@@ -65,28 +67,40 @@ export function SoftReveal({ children }: { children: ReactNode }) {
 }
 export const SOFT_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
+// Starts as the scroll-linked rise; a block below the first screen switches
+// to the timed section reveal (whole block, 34px, .9s) when it arrives
+function ScrollRise({ children, className, style, delay }: { children: ReactNode; className: string; style: CSSProperties; delay: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const stop = arriveOnView(el, delay);
+    if (!stop) return;
+    el.classList.remove(flow.rise);
+    return () => { stop(); el.classList.add(flow.rise); };
+  }, [delay]);
+  return <div ref={ref} className={`${flow.rise} ${className}`} style={style}>{children}</div>;
+}
+
+function SoftRise({ children, className, delay, y }: { children: ReactNode; className: string; delay: number; y: number }) {
+  const { ref, controls } = useArrive({ delay, duration: 0.82, ease: SOFT_EASE, margin: '0px 0px -6% 0px' });
+  return (
+    <motion.div ref={ref as RefObject<HTMLDivElement>} className={className} initial={{ opacity: 0, y }} animate={controls}>
+      {children}
+    </motion.div>
+  );
+}
+
 export function Rise({ children, delay = 0, className = '', y = 24 }: { children: ReactNode; delay?: number; className?: string; y?: number }) {
   const soft = useContext(SoftRevealOn);
   const reduce = useReducedMotion();
   if (reduce) return <div className={className}>{children}</div>;
-  if (soft) {
-    return (
-      <motion.div
-        className={className}
-        initial={{ opacity: 0, y: Math.max(y, 28) }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '0px 0px -6% 0px' }}
-        transition={{ duration: 0.82, delay, ease: SOFT_EASE }}
-      >
-        {children}
-      </motion.div>
-    );
-  }
+  if (soft) return <SoftRise className={className} delay={delay} y={Math.max(y, 28)}>{children}</SoftRise>;
   const style = {
     '--lag': `${Math.min(14, delay * 48)}svh`,
     '--rise': `${y}px`,
   } as CSSProperties;
-  return <div className={`${flow.rise} ${className}`} style={style}>{children}</div>;
+  return <ScrollRise className={className} style={style} delay={delay}>{children}</ScrollRise>;
 }
 
 // Track a stationary frame. The child pans inside it, leaving hover zoom

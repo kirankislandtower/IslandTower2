@@ -40,8 +40,8 @@ export function EraFigures() {
 export function EraEntry() {
   const t = useTranslations('Era.entry');
   const cards = [
-    { k: 'c1', href: '/projects', img: '/images/site/utility-tunnel-corridor.jpg' },
-    { k: 'c2', href: '/services', img: '/images/home/ets-valves.jpg' },
+    { k: 'c1', href: '/projects', img: '/images/scenes/dubai.webp' },
+    { k: 'c2', href: '/services', img: '/images/scenes/pump.webp' },
   ] as const;
   return (
     <section data-section="explore" className="bg-background text-foreground py-16 md:py-24">

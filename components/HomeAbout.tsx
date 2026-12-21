@@ -12,10 +12,10 @@ import { Link } from '@/i18n/navigation';
 
 const BEATS = [
   { key: 'b1', photo: '/images/projects/chilled-water-flushing-works.jpg' },
-  { key: 'b2', photo: '/images/site/rooftop-cooling-equipment.jpg' },
-  { key: 'b3', photo: '/images/projects/weld-inspection-tecom.jpg' },
-  { key: 'b4', photo: '/images/projects/jvt-tank-installation.jpg' },
-  { key: 'b5', photo: '/images/projects/hse-safety-briefing-difc.jpg' },
+  { key: 'b2', photo: '/images/project-illustrations/rooftop-cooling-equipment.webp' },
+  { key: 'b3', photo: '/images/project-illustrations/weld-inspection-tecom.webp' },
+  { key: 'b4', photo: '/images/project-illustrations/jvt-tank-installation.webp' },
+  { key: 'b5', photo: '/images/project-illustrations/hse-safety-briefing-difc.webp' },
 ] as const;
 
 const LABEL = 'font-mono text-[14px] leading-[1.25] tracking-[0.09em] uppercase';
