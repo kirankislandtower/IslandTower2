@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from 'framer-motion';
+import { m as motion, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from 'framer-motion';
 
 export type FlowNode = { x: number; y: number; at: number };
 

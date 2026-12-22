@@ -573,9 +573,6 @@ export default function DistrictScene3D({ p, labels, legend }: { p: MotionValue<
     const ro = new ResizeObserver(fit);
     ro.observe(host);
 
-    let visible = true;
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
-    io.observe(host);
 
     const tmp = new THREE.Object3D();
     const v = new THREE.Vector3();
@@ -589,7 +586,6 @@ export default function DistrictScene3D({ p, labels, legend }: { p: MotionValue<
 
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
-      if (!visible) { last = now; return; }
       // 30 fps on lite devices
       if (lite && now - last < 30) return;
       const dt = Math.min(0.05, (now - last) / 1000);
@@ -684,11 +680,20 @@ export default function DistrictScene3D({ p, labels, legend }: { p: MotionValue<
     // Prepare the materials while the browser is idle (the scene mounts long
     // before it is scrolled to), so the page does not stall when it first
     // shows. compileAsync is avoided: in three 0.160 it throws on some programs.
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      } else if (!raf && !disposed) {
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+    });
     let disposed = false;
     const start = () => {
       if (disposed) return;
       try { renderer.compile(scene, camera); } catch { /* the first render compiles instead */ }
-      raf = requestAnimationFrame(frame);
+      io.observe(host);
     };
     const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
     if (ric) ric(start, { timeout: 1500 });

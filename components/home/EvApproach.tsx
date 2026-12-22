@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import flow from '../era/flow.module.css';
 import Image from 'next/image';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { m as motion, useScroll, useTransform } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { Label, Pill, Rise, SERIF } from './ui';
 import { FRAME, useReducedMotion } from '../era/kit';

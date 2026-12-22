@@ -1,6 +1,6 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { WORDMARK } from './wordmark';
 import styles from './opening.module.css';
@@ -8,14 +8,11 @@ import styles from './opening.module.css';
 // A hard refresh replays the opening. Internal trips back home do not.
 let played = false;
 
-export default function Opening() {
+export default function Opening({ onDismiss: dismiss }: { onDismiss: () => void }) {
   const t = useTranslations('Era');
-  const [visible, setVisible] = useState(true);
   const claimed = useRef(false);
-  const dismiss = () => setVisible(false);
 
   useLayoutEffect(() => {
-    if (!visible) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     if ((!claimed.current && played) || reduced.matches || location.hash || window.scrollY > 0) {
       dismiss();
@@ -34,9 +31,8 @@ export default function Opening() {
       reduced.removeEventListener('change', dismiss);
       window.clearTimeout(timeout);
     };
-  }, [visible]);
+  }, [dismiss]);
 
-  if (!visible) return null;
   return (
     <div className={styles.opening} onAnimationEnd={event => {
       if (event.target === event.currentTarget) dismiss();

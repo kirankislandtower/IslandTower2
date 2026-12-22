@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { m as motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { useReducedMotion } from '../lx/kit';
 import { Label } from '@/components/home/ui';
 import GrowText, { LIGHT } from '@/components/page/GrowText';
@@ -65,7 +65,17 @@ export default function DistrictStory({ label, title, steps, legend }: { label: 
   const [active, setActive] = useState(0);
   // 3D where the browser can draw it; the flat drawing otherwise
   const [use3d, setUse3d] = useState(false);
-  useEffect(() => { setUse3d(webglAvailable()); }, []);
+  useEffect(() => {
+    const section = track.current;
+    if (!section || reduce || use3d) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setUse3d(webglAvailable());
+    }, { rootMargin: '280px 0px' });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [reduce, use3d]);
   useMotionValueEvent(p, 'change', (v) => setActive(Math.min(3, Math.floor(v * 4))));
 
   if (reduce) {

@@ -2,7 +2,7 @@
 
 import flow from '../era/flow.module.css';
 import { type CSSProperties, createContext, useContext, useEffect, useRef, type ReactNode, type RefObject } from 'react';
-import { motion, useMotionValue, scroll } from 'framer-motion';
+import { m as motion, useMotionValue, scroll } from 'framer-motion';
 import { useReducedMotion } from '../lx/kit';
 import { Link } from '@/i18n/navigation';
 import { arriveOnView } from '../page/arrive';

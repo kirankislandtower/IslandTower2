@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import Image from 'next/image';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { m as motion, useScroll, useTransform } from 'framer-motion';
 import { useReducedMotion } from '../lx/kit';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';

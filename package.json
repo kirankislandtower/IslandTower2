@@ -17,6 +17,7 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "resend": "^6.27.0",
+    "sharp": "^0.34.5",
     "three": "^0.160.0"
   },
   "devDependencies": {

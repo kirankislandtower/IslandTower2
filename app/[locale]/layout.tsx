@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import SmoothScroll from "@/components/SmoothScroll";
 import TextArrive from '@/components/TextArrive';
+import MotionFeatures from '@/components/MotionFeatures';
 import PageCurtain from "@/components/PageCurtain";
 import { routing } from "@/i18n/routing";
 import "lenis/dist/lenis.css";
@@ -13,7 +14,7 @@ import "../globals.css";
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: "variable",
   variable: "--font-sans",
   display: "swap",
 });
@@ -21,6 +22,7 @@ const interTight = Inter_Tight({
 // Headings: Newsreader, a light variable serif. Its weight can animate, so
 // letters grow from thin to regular as headings appear (GrowText).
 const serif = Newsreader({
+  preload: false,
   subsets: ["latin"],
   variable: "--font-serif",
   display: "swap",
@@ -85,7 +87,9 @@ export async function generateMetadata({
     applicationName: siteName,
     authors: [{ name: siteName }],
     icons: {
-      icon: "/images/favicon.png",
+      // the tab icon small (2.5 KB); the full-size mark for home screens
+      icon: [{ url: "/images/favicon-64.png", sizes: "64x64", type: "image/png" }],
+      apple: "/images/favicon.png",
     },
     alternates: {
       canonical: isAr ? "/ar" : "/",
@@ -190,6 +194,11 @@ export default async function LocaleLayout({
       className={`${interTight.variable} ${serif.variable}`}
     >
       <head>
+        {/* Switch the serif on once the page has loaded (see globals.css) */}
+        <script
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: "(function(){function on(){document.documentElement.setAttribute('data-serif','')}if(document.readyState==='complete')on();else addEventListener('load',on)})()" }}
+        />
         {/* Without JavaScript, scroll reveals never run: show their text */}
         <noscript>
           <style>{'[style*=opacity\\:0]{opacity:1!important;transform:none!important}'}</style>
@@ -202,11 +211,13 @@ export default async function LocaleLayout({
       </head>
       <body className="bg-background text-foreground font-sans">
         <NextIntlClientProvider>
+          <MotionFeatures>
           {children}
           <WhatsAppButton />
           <SmoothScroll />
           <PageCurtain />
           <TextArrive />
+          </MotionFeatures>
         </NextIntlClientProvider>
       </body>
     </html>

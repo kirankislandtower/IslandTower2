@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Drift } from '@/components/home/ui';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { useReducedMotion } from '../lx/kit';
 import { LIGHT } from '@/components/page/GrowText';
 

@@ -16,6 +16,13 @@
   --color-on-accent: #ffffff;
 }
 
+/* The serif only appears further down the pages. Until the page has loaded
+   (see the layout's head script) it stands in as Georgia, so its font file
+   doesn't compete with the first screen's photo and text. */
+html:not([data-serif]) {
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
 html[lang="ar"] {
   --font-serif: var(--font-sans), Tahoma, Arial, sans-serif;
 }

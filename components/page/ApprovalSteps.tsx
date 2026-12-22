@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
+import { AnimatePresence, m as motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
 import { useReducedMotion } from '../lx/kit';
 import GrowText, { LIGHT } from '@/components/page/GrowText';
 

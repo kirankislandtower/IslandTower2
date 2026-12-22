@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
+import { AnimatePresence, m as motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { useReducedMotion } from '../lx/kit';
 import { EASE, Label, SERIF } from '@/components/home/ui';
 

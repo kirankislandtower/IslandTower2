@@ -1,13 +1,13 @@
 'use client';
 
-import GrowText from '@/components/page/GrowText';
+import HomeHeading from '@/components/era/HomeHeading';
 
 import Image from 'next/image';
 import flow from './flow.module.css';
 
 import { useRef, useState } from 'react';
 import Drawing, { type DrawingKey } from './Drawings';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m as motion } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { projects as allProjects, localizeProject, type Locale } from '@/lib/projects';
@@ -48,7 +48,7 @@ export function EraProjects() {
       <div className="flex flex-wrap gap-5 justify-between items-end mb-8 md:mb-12">
         <div>
           <h2 id="landmarks" className="font-serif font-light text-[clamp(44px,6.6vw,118px)] tracking-[-0.04em] leading-none rtl:leading-tight">
-            <GrowText text={t('title')} />
+            <HomeHeading text={t('title')} />
           </h2>
           <Rise><p className="mt-4 text-base md:text-lg text-muted-foreground max-w-[62ch]">{t('text')}</p></Rise>
         </div>
@@ -143,7 +143,7 @@ export function EraSite() {
         <div>
           <p className="text-xs uppercase tracking-widest flex items-center gap-3"><span className="size-1.5 rounded-full bg-accent"/>{t('sub')}</p>
           <h2 id="site-title" className={`${DECO} text-[15vw] md:text-[8vw] mt-6 rtl:leading-tight`}>
-            <GrowText text={t('title')} />
+            <HomeHeading text={t('title')} />
           </h2>
           <p className="mt-5 text-base md:text-lg leading-relaxed text-white/70 max-w-[42ch]">{t('text')}</p>
         </div>

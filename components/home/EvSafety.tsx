@@ -1,6 +1,6 @@
 'use client';
 
-import GrowText from '@/components/page/GrowText';
+import HomeHeading from '@/components/era/HomeHeading';
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
@@ -18,7 +18,7 @@ export default function EvSafety() {
       <div className="grid lg:grid-cols-[1fr_1.08fr] items-center gap-10 lg:gap-[6vw]">
         <div>
           <Rise><Label>{t('label')}</Label></Rise>
-          <h2 id="safety-title" className={`${SERIF} mt-6 text-[clamp(39px,4.65vw,82px)] leading-[1.04] rtl:leading-[1.3] text-balance max-w-[16ch]`}><GrowText text={t('title')} /></h2>
+          <h2 id="safety-title" className={`${SERIF} mt-6 text-[clamp(39px,4.65vw,82px)] leading-[1.04] rtl:leading-[1.3] text-balance max-w-[16ch]`}><HomeHeading text={t('title')} /></h2>
           <Rise delay={0.1}>
             <div className="mt-6 space-y-4 max-w-[49ch] text-[16px] lg:text-[17px] leading-[1.6] text-muted-foreground">
               <p>{t('p1')}</p>

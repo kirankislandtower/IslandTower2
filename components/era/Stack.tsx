@@ -1,7 +1,7 @@
 'use client';
 
 import { Children, useRef, type ReactNode } from 'react';
-import { motion, useMotionValueEvent, useTransform } from 'framer-motion';
+import { m as motion, useMotionValueEvent, useTransform } from 'framer-motion';
 import { useStackUnder } from '@/components/home/ui';
 
 // Sections that stack like cards: when a section has been read to its end it

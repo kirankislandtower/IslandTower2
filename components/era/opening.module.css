@@ -41,7 +41,7 @@ html:has(:target) .opening { display: none; }
   inset: 0 auto 0 0;
   width: 3em;
   filter: brightness(1.22);
-  background: url('/images/logo/island-tower-mark.png') center / contain no-repeat;
+  background: url('/images/logo/intro-mark.webp') center / contain no-repeat;
   animation: tower 1.35s var(--ease) .36s both;
 }
 
@@ -88,7 +88,7 @@ html:has(:target) .opening { display: none; }
 .frame::after,
 .frame span::before {
   background: linear-gradient(transparent, rgb(0 0 0 / .38)),
-    url('/images/scenes/daylight.jpg') 64% center / cover;
+    var(--opening-photo, url('/images/scenes/daylight.webp')) 64% center / cover;
 }
 
 .frame span:nth-child(2) { animation-delay: 2.18s; }
@@ -145,4 +145,22 @@ html:has(:target) .opening { display: none; }
 }
 @keyframes handoff {
   to { opacity: 0; visibility: hidden; }
+}
+
+@media (max-width: 767px) and (max-aspect-ratio: 3/4) {
+  .frame { --opening-photo: url('/images/scenes/daylight-phone-light.webp'); }
+}
+
+/* Keep the three-panel reveal, with a shorter wait on phones. */
+@media (max-width: 767px) {
+  .opening { animation-duration: .28s; animation-delay: 1.82s; }
+  .orbit { animation-duration: .48s; }
+  .mark { animation-duration: .72s; animation-delay: .16s; }
+  .name { animation-duration: .5s; animation-delay: .46s; }
+  .brand { animation-duration: .2s; animation-delay: 1s; }
+  .frame { animation-duration: .5s; animation-delay: 1.4s; }
+  .frame span { animation-duration: .4s; animation-delay: 1.04s; }
+  .frame span:nth-child(2) { animation-delay: 1.1s; }
+  .frame span:nth-child(3) { animation-delay: 1.16s; }
+  .frame::after { animation-delay: 1.53s; }
 }

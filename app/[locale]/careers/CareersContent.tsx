@@ -3,7 +3,7 @@
 import { FRAME as GUTTER } from '@/components/era/kit';
 
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m as motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { EASE, Label, Rise, SERIF } from '@/components/home/ui';
 import { Area, CARD, Field, Head, PageShell, Photo, SubmitButton, TitleHero } from '@/components/page/kit';

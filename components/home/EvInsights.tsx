@@ -1,6 +1,6 @@
 'use client';
 
-import GrowText from '@/components/page/GrowText';
+import HomeHeading from '@/components/era/HomeHeading';
 
 import flow from '../era/flow.module.css';
 import Image from 'next/image';
@@ -44,7 +44,7 @@ export default function EvInsights() {
     <section id="insights" data-section="insights" aria-labelledby="insights-title"
       className={`bg-background text-foreground ${FRAME} pb-20 md:pb-32 scroll-mt-20`}>
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-foreground/25 pt-9 md:pt-12 mb-8 md:mb-12">
-        <h2 id="insights-title" className={`${SERIF} text-[clamp(44px,6.5vw,108px)] leading-none rtl:leading-tight`}><GrowText text={t('label')} /></h2>
+        <h2 id="insights-title" className={`${SERIF} text-[clamp(44px,6.5vw,108px)] leading-none rtl:leading-tight`}><HomeHeading text={t('label')} /></h2>
         <Link href="/news" className="group focus-ring inline-flex items-center gap-2 md:gap-4 min-h-11 px-4 md:px-6 border border-foreground/30 rounded-full text-sm hover:bg-foreground hover:text-white transition-colors">
           {t('all')}<Arrow />
         </Link>

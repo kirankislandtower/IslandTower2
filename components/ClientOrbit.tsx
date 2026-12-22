@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { m as motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 
 // Clients and approving authorities on one turn of a spiral around a very

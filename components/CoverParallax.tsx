@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, type ReactNode } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { m as motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
 // Wraps a section so the next one slides over it like a card: as the section
 // leaves the screen it moves up more slowly than the page, shrinks a little

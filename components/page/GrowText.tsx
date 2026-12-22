@@ -1,12 +1,16 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { SplitText } from 'gsap/SplitText';
+import type { gsap } from 'gsap';
+import type { SplitText } from 'gsap/SplitText';
 import flow from '../era/flow.module.css';
 import { arriveOnView } from './arrive';
 
-if (typeof window !== 'undefined') gsap.registerPlugin(SplitText);
+async function loadSplitText() {
+  const [{ gsap }, { SplitText }] = await Promise.all([import('gsap'), import('gsap/SplitText')]);
+  gsap.registerPlugin(SplitText);
+  return { gsap, SplitText };
+}
 
 export const LIGHT = 'font-serif tracking-[-0.03em] [font-weight:360]';
 
@@ -37,6 +41,7 @@ export default function GrowText({
       if (stop) return stop;
     }
 
+    let cancelled = false;
     let split: SplitText | undefined;
     let timeline: gsap.core.Timeline | undefined;
     const observer = new IntersectionObserver(entries => {
@@ -44,6 +49,7 @@ export default function GrowText({
     }, { rootMargin: '0px 0px 30px' });
 
     function finish() {
+      cancelled = true;
       observer.disconnect();
       timeline?.kill();
       split?.revert();
@@ -52,18 +58,21 @@ export default function GrowText({
       reduced.removeEventListener('change', finish);
     }
 
-    function play() {
+    async function play() {
       observer.disconnect();
       if (!node?.isConnected || reduced.matches || !node.offsetWidth) return;
-      // A server-rendered title may already be entering by the time React
-      // hydrates. Let that entrance finish instead of playing it twice.
-      if (node.closest('h1')) {
-        if (getComputedStyle(node).opacity !== '0') return;
-        node.dataset.split = 'true';
-      }
+      const hero = node.closest('h1');
+      // Let the CSS reveal finish if the heading is already visible.
+      if (hero && getComputedStyle(node).opacity !== '0') return;
       window.addEventListener('resize', finish);
       reduced.addEventListener('change', finish);
       try {
+        const { gsap, SplitText } = await loadSplitText();
+        if (cancelled || !node.isConnected) return;
+        if (hero) {
+          if (getComputedStyle(node).opacity !== '0') return finish();
+          node.dataset.split = 'true';
+        }
         const rtl = getComputedStyle(node).direction === 'rtl';
         split = SplitText.create(node, {
           type: rtl ? 'lines' : 'lines,words',

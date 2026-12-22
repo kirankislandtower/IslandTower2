@@ -46,13 +46,11 @@ const nextConfig = {
   // Concurrent previews must serve HTML and browser bundles from the same compilation.
   distDir: process.env.NODE_ENV === 'development' ? `.next-dev-${process.env.PORT || '3000'}` : '.next',
   async rewrites() {
-    return [{ source: '/favicon.ico', destination: '/images/favicon.png' }]
+    return [{ source: '/favicon.ico', destination: '/images/favicon-64.png' }]
   },
   images: {
-    // This machine has no sharp, and the dev fallback resizer hangs on some
-    // photos (blank frames). Locally the already-compressed files are served
-    // as they are; Vercel resizes them with its own sharp in production.
-    unoptimized: process.env.NODE_ENV === 'development',
+    minimumCacheTTL: 86400,
+    deviceSizes: [390, 640, 750, 828, 1080, 1200, 1440, 1920, 2560, 3840],
   },
   async redirects() {
     return legacyRedirects.map(([source, destination]) => ({

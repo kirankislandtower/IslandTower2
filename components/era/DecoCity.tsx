@@ -36,23 +36,27 @@ export default function DecoCity({ progress, reduce, label }: Props) {
     let cleanup = () => {};
     const phone = window.innerWidth < 768;
 
-    Promise.all([
+    // Fetch and build the scene when the page has a moment to spare, so it
+    // never holds up the first screen's text and controls
+    const idle = new Promise<void>((done) => (typeof window.requestIdleCallback === 'function'
+      ? window.requestIdleCallback(() => done(), { timeout: 1200 }) : setTimeout(done, 0)));
+    idle.then(() => Promise.all([
       import('three'),
-      import('three/examples/jsm/postprocessing/EffectComposer.js'),
-      import('three/examples/jsm/postprocessing/RenderPass.js'),
-      import('three/examples/jsm/postprocessing/UnrealBloomPass.js'),
-    ])
-      .then(([THREE, { EffectComposer }, { RenderPass }, { UnrealBloomPass }]) => {
+      phone ? null : import('three/examples/jsm/postprocessing/EffectComposer.js'),
+      phone ? null : import('three/examples/jsm/postprocessing/RenderPass.js'),
+      phone ? null : import('three/examples/jsm/postprocessing/UnrealBloomPass.js'),
+    ]))
+      .then(([THREE, effects, passes, glow]) => {
         if (disposed) return;
         let renderer: InstanceType<typeof THREE.WebGLRenderer>;
         try {
           // No antialias: the bloom composer draws through its own (non-MSAA)
           // buffers, so it only cost memory and fill rate
-          renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+          renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: phone ? 'low-power' : 'high-performance' });
         } catch {
           return;
         }
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, phone ? 1.5 : 1.25));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, phone ? 1 : 1.25));
         // Colours here are written as the screen should show them: no colour
         // management, so the navy and copper reach the screen unchanged
         THREE.ColorManagement.enabled = false;
@@ -210,17 +214,17 @@ export default function DecoCity({ progress, reduce, label }: Props) {
         const dustPts = new THREE.Points(dustGeo, dustMat);
         scene.add(dustPts);
 
-        // --- bloom on larger screens: the lines glow like the reference ---
-        const composer = new EffectComposer(renderer);
-        composer.addPass(new RenderPass(scene, camera));
-        const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), phone ? 0.7 : 0.9, 0.5, 0.22);
-        composer.addPass(bloom);
+        // On phones draw the same moving geometry in a single pass.
+        const composer = effects && passes && glow ? new effects.EffectComposer(renderer) : null;
+        if (composer && passes && glow) {
+          composer.addPass(new passes.RenderPass(scene, camera));
+          composer.addPass(new glow.UnrealBloomPass(new THREE.Vector2(256, 256), 0.9, 0.5, 0.22));
+        }
 
         const resize = () => {
           const w = el.clientWidth || 1, h = el.clientHeight || 1;
           renderer.setSize(w, h, false);
-          composer.setSize(w, h);
-          bloom.resolution.set(w / 2, h / 2);
+          composer?.setSize(w, h);
           camera.aspect = w / h;
           camera.fov = w / h < 1 ? 60 : 42;
           camera.updateProjectionMatrix();
@@ -247,7 +251,8 @@ export default function DecoCity({ progress, reduce, label }: Props) {
           camera.lookAt(look);
           ice.opacity = 0.14 + e * 0.3;
           pulseMat.opacity = 0.45 + e * 0.45;
-          composer.render();
+          if (composer) composer.render();
+          else renderer.render(scene, camera);
         }
 
         resize();
@@ -270,6 +275,7 @@ export default function DecoCity({ progress, reduce, label }: Props) {
           // While the menu covers the scene, or a page change is under way,
           // skip drawing so the click and the next page get the main thread
           if (document.documentElement.dataset.menu) { last = now; raf = requestAnimationFrame(frame); return; }
+          if (phone && now - last < 32) { raf = requestAnimationFrame(frame); return; }
           const dt = Math.min(0.05, (now - last) / 1000);
           last = now;
           const t = (now - t0) / 1000;
@@ -298,7 +304,8 @@ export default function DecoCity({ progress, reduce, label }: Props) {
             m.geometry?.dispose();
             m.material?.dispose();
           });
-          composer.dispose();
+          composer?.passes.forEach(pass => pass.dispose());
+          composer?.dispose();
           renderer.dispose();
           canvas.remove();
         };

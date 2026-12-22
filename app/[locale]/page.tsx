@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import EraNav from '@/components/era/EraNav';
-import Opening from '@/components/era/Opening';
 import EraHero from '@/components/era/EraHero';
 import { EraEngineering, EraIntro } from '@/components/era/EraStory';
 import { EraProjects, EraSite } from '@/components/era/EraWork';
@@ -21,7 +20,6 @@ export default function Home() {
 
   return (
     <main className="era-home bg-background text-foreground">
-      <Opening />
       <EraNav onQuote={openQuote} />
       <EraHero />
       {/* A few moments where a section pins and the next slides over it */}

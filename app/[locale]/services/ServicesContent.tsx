@@ -98,8 +98,11 @@ export default function ServicesContent() {
         linkHref="#district-cooling"
         // The film: an excavator digging, a pipe lifted into place, road
         // works from the air; the first frame shows until it plays
-        image="/images/services-poster.jpg"
-        video="/videos/services"
+        poster="/images/services-poster.jpg"
+        portraitPoster="/images/services-poster-phone.jpg"
+        avif
+        video="/videos/services-1080.mp4"
+        phoneVideo="/videos/services-720.mp4"
         compact
       />
 

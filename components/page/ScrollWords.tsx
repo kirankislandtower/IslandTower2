@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { m as motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 
 // A statement that fills in word by word as it is scrolled: every word
 // starts faint and turns to full ink in reading order, following the

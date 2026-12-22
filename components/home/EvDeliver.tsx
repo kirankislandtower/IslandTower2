@@ -1,10 +1,10 @@
 'use client';
 
-import GrowText from '@/components/page/GrowText';
+import HomeHeading from '@/components/era/HomeHeading';
 
 import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { AnimatePresence, motion, useTransform } from 'framer-motion';
+import { AnimatePresence, m as motion, useTransform } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { EASE, Label, Pill, Rise, SERIF, Drift, useStackUnder } from './ui';
 import { FRAME, useReducedMotion } from '../era/kit';
@@ -37,7 +37,7 @@ export default function EvDeliver() {
         <div className="flex flex-col justify-between gap-12">
         <div>
           <Rise><Label>{t('label')}</Label></Rise>
-          <h2 className={`${SERIF} mt-6 text-[40px] md:text-[clamp(42px,4.35vw,82px)] leading-[1.06] rtl:leading-[1.35] text-balance max-w-[16ch]`}><GrowText text={t('title')} /></h2>
+          <h2 className={`${SERIF} mt-6 text-[40px] md:text-[clamp(42px,4.35vw,82px)] leading-[1.06] rtl:leading-[1.35] text-balance max-w-[16ch]`}><HomeHeading text={t('title')} /></h2>
           <Rise delay={0.12} className="mt-7"><Pill href="/projects">{t('cta')}</Pill></Rise>
         </div>
         {/* Accordion */}

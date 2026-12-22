@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import PipeField from './PipeField';
 import { Btn, DISPLAY, EASE, FRAME, MaskLines, useReducedMotion } from './kit';

@@ -1,6 +1,6 @@
 'use client';
 
-import GrowText from '@/components/page/GrowText';
+import HomeHeading from '@/components/era/HomeHeading';
 
 import flow from './flow.module.css';
 
@@ -18,7 +18,7 @@ export function EraFigures() {
   return (
     <section className="bg-background text-foreground pt-28 md:pt-40 pb-20 md:pb-28">
       <div className={FRAME}>
-        <h2 className={`font-serif text-[clamp(42px,5vw,96px)] tracking-[-0.04em] leading-tight`}><GrowText text={t('title')} /></h2>
+        <h2 className={`font-serif text-[clamp(42px,5vw,96px)] tracking-[-0.04em] leading-tight`}><HomeHeading text={t('title')} /></h2>
         <ul className="mt-12 md:mt-20">
           {rows.map((r, i) => (
             <Rise as="li" key={r} delay={i * 0.06} className="grid md:grid-cols-12 gap-x-8 gap-y-3 items-end border-t border-foreground/15 py-8 md:py-10">
@@ -46,7 +46,7 @@ export function EraEntry() {
   return (
     <section data-section="explore" className="bg-background text-foreground py-16 md:py-24">
       <div className={FRAME}>
-        <h2 className={`font-serif text-[clamp(42px,5vw,96px)] tracking-[-0.04em] leading-tight`}><GrowText text={t('title')} /></h2>
+        <h2 className={`font-serif text-[clamp(42px,5vw,96px)] tracking-[-0.04em] leading-tight`}><HomeHeading text={t('title')} /></h2>
         <div className="mt-6 md:mt-9 flex flex-col md:flex-row gap-4 md:h-[clamp(350px,34vw,660px)]">
           {cards.map((c, i) => (
             <Rise key={c.k} delay={i * 0.08} className="min-w-0 md:flex-1 motion-safe:transition-[flex-grow] duration-700 ease-out md:hover:grow-[1.4] md:focus-within:grow-[1.4]">

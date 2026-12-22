@@ -2,11 +2,11 @@
 
 import { FRAME as GUTTER } from '@/components/era/kit';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import ScatterHero from '@/components/page/ScatterHero';
 import GrowText from '@/components/page/GrowText';
 import Image from 'next/image';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m as motion, useInView } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ArrowCircle, Drift, EASE, Label, Rise, SERIF, SoftReveal } from '@/components/home/ui';
@@ -34,36 +34,6 @@ export default function ProjectsContent() {
   const rest = core.slice(1);
   const rows: LocalizedProject[][] = [];
   for (let i = 0; i < rest.length; i += 2) rows.push(rest.slice(i, i + 2));
-
-  const [active, setActive] = useState('core');
-  useEffect(() => {
-    // Track layout positions so the reveal transform cannot move the active boundary.
-    const targets = document.querySelectorAll<HTMLElement>('main > section[id]');
-    const update = () => {
-      let current = 'core';
-      targets.forEach((section) => {
-        if (section.offsetTop <= window.scrollY + Math.max(170, window.innerHeight * 0.35)) current = section.id;
-      });
-      setActive(current);
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
-  }, []);
-
-  // A focused tab may have just scrolled into view before Lenis catches up.
-  // Use the document position and leave native anchors intact without Lenis.
-  const jump = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    const target = document.getElementById(id);
-    if (!target || !window.__lenis || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    event.stopPropagation();
-    window.__lenis.scrollTo(target.offsetTop, { offset: -150 });
-  };
 
   const sections = [
     { id: 'core', label: t('navCore'), count: core.length },
@@ -94,19 +64,7 @@ export default function ProjectsContent() {
         </div>
 
         {/* Jump links to each part of the page */}
-        <nav aria-label={t('navLabel')} className={`${GUTTER} sticky top-[84px] md:top-[96px] z-20 pointer-events-none`}>
-          <ul className="pointer-events-auto mx-auto w-fit max-w-full flex gap-1 p-1 rounded-full bg-card/85 backdrop-blur-md border border-foreground/10 overflow-x-auto no-scrollbar">
-            {sections.map((s) => (
-              <li key={s.id} className="shrink-0">
-                <a href={`#${s.id}`} onClick={(event) => jump(event, s.id)} aria-current={active === s.id ? 'location' : undefined}
-                  className="inline-flex items-center gap-1 md:gap-2 h-10 px-2 md:px-4 rounded-full text-xs md:text-sm font-medium hover:bg-muted aria-[current=location]:bg-foreground aria-[current=location]:text-card transition-colors focus-ring" >
-                  {s.label}
-                  <sup className="text-[10px] tabular-nums opacity-70">{String(s.count).padStart(2, '0')}</sup>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <ProjectNav sections={sections} />
 
         {/* Our core projects */}
         <section data-reveal="off" id="core" className={`${GUTTER} scroll-mt-[150px] pt-14 md:pt-20 pb-24 md:pb-36`}>
@@ -165,7 +123,7 @@ export default function ProjectsContent() {
                   className="group relative block w-full h-full overflow-clip rounded-[10px] md:rounded-[14px] bg-foreground/10 cursor-zoom-in focus-ring"
                 >
                   <Drift amount={5}>
-                    <Image src={ph.src} alt={ph.caption[locale]} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
+                    <Image src={ph.src} alt="" fill sizes={ph.shape === 'wide' ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 50vw'} className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
                   </Drift>
                   <span className="absolute inset-x-0 bottom-0 p-3 md:p-4 bg-gradient-to-t from-black/70 to-transparent text-start text-[12px] md:text-[13px] font-medium leading-snug text-card opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity">
                     {ph.caption[locale]}
@@ -193,6 +151,62 @@ export default function ProjectsContent() {
   );
 }
 
+// Tab changes should only render the navigation, not the entire gallery.
+function ProjectNav({ sections }: { sections: { id: string; label: string; count: number }[] }) {
+  const t = useTranslations('ProjectsPage');
+  const [active, setActive] = useState('core');
+  useEffect(() => {
+    // Track layout positions so the reveal transform cannot move the active boundary.
+    const targets = document.querySelectorAll<HTMLElement>('main > section[id]');
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let current = 'core';
+      targets.forEach((section) => {
+        if (section.offsetTop <= window.scrollY + Math.max(170, window.innerHeight * 0.35)) current = section.id;
+      });
+      setActive(current);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, []);
+
+  // A focused tab may have just scrolled into view before Lenis catches up.
+  // Use the document position and leave native anchors intact without Lenis.
+  const jump = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    const target = document.getElementById(id);
+    if (!target || !window.__lenis || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    event.stopPropagation();
+    window.__lenis.scrollTo(target.offsetTop, { offset: -150 });
+  };
+
+  return (
+    <nav aria-label={t('navLabel')} className={`${GUTTER} sticky top-[84px] md:top-[96px] z-20 pointer-events-none`}>
+      <ul className="pointer-events-auto mx-auto w-fit max-w-full flex gap-1 p-1 rounded-full bg-card/85 backdrop-blur-md border border-foreground/10 overflow-x-auto no-scrollbar">
+        {sections.map((s) => (
+          <li key={s.id} className="shrink-0">
+            <a href={`#${s.id}`} onClick={(event) => jump(event, s.id)} aria-current={active === s.id ? 'location' : undefined}
+              className="inline-flex items-center gap-1 md:gap-2 h-10 px-2 md:px-4 rounded-full text-xs md:text-sm font-medium hover:bg-muted aria-[current=location]:bg-foreground aria-[current=location]:text-card transition-colors focus-ring" >
+              {s.label}
+              <sup className="text-[10px] tabular-nums opacity-70">{String(s.count).padStart(2, '0')}</sup>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 // Dotted label, serif title and one line of text over each part
 function SectionHead({ label, title, text, note }: { label: string; title: string; text: string; note?: string }) {
   return (
@@ -217,7 +231,7 @@ function SmallCard({ x }: { x: LocalizedProject }) {
     <Link href={`/projects/${x.slug}`} className="group block focus-ring rounded-[12px]">
       <div className="relative aspect-[4/3] overflow-clip rounded-[10px] md:rounded-[12px] bg-foreground/10">
         <Drift amount={7}>
-          <Image src={x.image} alt={x.title} fill sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
+          <Image src={x.image} alt="" fill sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
         </Drift>
       </div>
       <div className="mt-4 flex items-start justify-between gap-4">
@@ -298,7 +312,7 @@ function Featured({ x, badge, valueLabel, cta }: { x: LocalizedProject; badge: s
     <Rise>
       <Link href={`/projects/${x.slug}`} className="group relative block overflow-clip rounded-[16px] md:rounded-[22px] aspect-[4/5] sm:aspect-[16/10] lg:aspect-[21/9] bg-foreground text-card focus-ring">
         <Drift amount={8}>
-          <Image src={x.image} alt={x.title} fill priority sizes="100vw" className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.03]" />
+          <Image src={x.image} alt="" fill sizes="100vw" className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.03]" />
         </Drift>
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10" aria-hidden="true" />
         <span className="absolute top-5 start-5 md:top-7 md:start-7 inline-flex items-center gap-2 h-8 px-3 rounded-full bg-black/35 backdrop-blur-md border border-white/15 text-[12px] font-medium">
@@ -332,18 +346,22 @@ function Featured({ x, badge, valueLabel, cta }: { x: LocalizedProject; badge: s
 // One project: the picture (wide or tall), then its number, title, client
 // and value on a hairline
 function Card({ x, n, tall, valueLabel }: { x: LocalizedProject; n: number; tall: boolean; valueLabel: string }) {
+  // Reserve the full card height while the image is still far off screen.
+  const frame = useRef<HTMLDivElement>(null);
+  const near = useInView(frame, { once: true, margin: '1100px 0px' });
+  const image = (
+    <Image
+      src={x.image}
+      alt=""
+      fill
+      sizes={tall ? '(min-width: 768px) 40vw, 100vw' : '(min-width: 768px) 58vw, 100vw'}
+      className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]"
+    />
+  );
   return (
     <Link href={`/projects/${x.slug}`} className="group block focus-ring rounded-[14px]">
-      <div className={`relative overflow-clip rounded-[12px] md:rounded-[16px] bg-muted ${tall ? 'aspect-[4/5]' : 'aspect-[3/2]'}`}>
-        <Drift>
-          <Image
-            src={x.image}
-            alt={x.title}
-            fill
-            sizes={tall ? '(min-width: 768px) 40vw, 100vw' : '(min-width: 768px) 58vw, 100vw'}
-            className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]"
-          />
-        </Drift>
+      <div ref={frame} className={`relative overflow-clip rounded-[12px] md:rounded-[16px] bg-muted ${tall ? 'aspect-[4/5]' : 'aspect-[3/2]'}`}>
+        {near ? <Drift>{image}</Drift> : <noscript>{image}</noscript>}
         <span className="absolute top-4 start-4 inline-flex items-center gap-2 h-7 px-2.5 rounded-full bg-black/35 backdrop-blur-md border border-white/15 text-[11px] font-medium text-card">
           <span className="w-[5px] h-[5px] rounded-full bg-accent" aria-hidden="true" />
           {x.category}

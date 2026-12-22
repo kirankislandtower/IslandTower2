@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { m as motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { useReducedMotion } from '../lx/kit';
 
 export type Frame = { src: string; caption: string; wide?: boolean };

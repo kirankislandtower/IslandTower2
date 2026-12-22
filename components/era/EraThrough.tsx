@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { m as motion, useScroll, useTransform } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { DECO, FRAME, useReducedMotion } from './kit';
 import { WORDMARK } from './wordmark';
@@ -66,7 +66,7 @@ export default function EraThrough() {
   );
 
   const video = (
-    <video ref={film} aria-hidden="true" muted loop playsInline preload="none" poster="/images/services-poster.jpg"
+    <video ref={film} aria-hidden="true" muted loop playsInline preload="none" poster="/images/services-poster.webp"
       className="absolute inset-0 w-full h-full object-cover">
       <source src="/videos/services-720.mp4" media="(max-width: 767px)" type="video/mp4" />
       <source src="/videos/services-1080.mp4" type="video/mp4" />

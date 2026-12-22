@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { AnimatePresence, m as motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
 import { EASE, Pill, SERIF, SOFT_EASE } from './ui';
 import FlowLine from '@/components/page/FlowLine';

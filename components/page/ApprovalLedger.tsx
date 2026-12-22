@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useRef } from 'react';
-import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { m as motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { useReducedMotion } from '../lx/kit';
 import { EASE, SERIF } from '@/components/home/ui';
 

@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { type MotionValue, motion, useScroll, useTransform } from 'framer-motion';
+import Opening from './Opening';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { type MotionValue, m as motion, useScroll, useTransform } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import DecoCity from './DecoCity';
@@ -17,7 +18,27 @@ function Glyph({ text, index, progress }: { text: string; index: number; progres
   return <motion.span className="inline-block" style={{ y, rotate }}>{text}</motion.span>;
 }
 
+const PHONE = '(max-width: 767px) and (max-aspect-ratio: 3/4)';
+const PORTRAIT = '/images/scenes/daylight-phone-light.webp';
+const WIDE = '/images/scenes/daylight.webp';
+
 export default function EraHero() {
+  const [opening, setOpening] = useState(true);
+  const [desktop, setDesktop] = useState(false);
+  useEffect(() => setDesktop(window.matchMedia('(min-width: 768px)').matches), []);
+  const dismiss = useCallback(() => setOpening(false), []);
+  const showMedia = desktop || !opening;
+  return (
+    <>
+      <link rel="preload" as="image" href={PORTRAIT} media={PHONE} fetchPriority="high" />
+      <link rel="preload" as="image" href={WIDE} media={`not all and ${PHONE}`} fetchPriority="high" />
+      {opening && <Opening onDismiss={dismiss} />}
+      <HeroScene showMedia={showMedia} />
+    </>
+  );
+}
+
+function HeroScene({ showMedia }: { showMedia: boolean }) {
   const t = useTranslations('Era.hero');
   const reduce = useReducedMotion();
   const track = useRef<HTMLElement>(null);
@@ -52,7 +73,7 @@ export default function EraHero() {
     });
     observer.observe(film);
     return () => { observer.disconnect(); film.pause(); };
-  }, [reduce]);
+  }, [reduce, showMedia]);
   const rule = useTransform(scrollYProgress, [0, 0.75], [0.38, 1]);
 
   function nextSection() {
@@ -91,17 +112,22 @@ export default function EraHero() {
           }
         `}</style>
         <motion.div className="absolute inset-0 pointer-events-none" style={{ y: reduce ? 0 : filmY }}>
-          <div aria-hidden="true" className="absolute inset-0 bg-[url('/images/scenes/daylight.jpg')] bg-[64%_center] bg-cover" />
-          {!reduce && (
+          <picture>
+            <source media={PHONE} srcSet={PORTRAIT} />
+            <img src={WIDE} alt="" fetchPriority="high" width={1920} height={1080}
+              className="absolute inset-0 w-full h-full object-cover object-[64%_center]" />
+          </picture>
+          {showMedia && !reduce && (
             <video ref={video} aria-hidden="true" muted loop playsInline preload="none"
               className="absolute inset-0 w-full h-full object-cover object-[64%_center]">
+              <source src="/videos/daylight-portrait.mp4" media={PHONE} type="video/mp4" />
               <source src="/videos/daylight-720.mp4" media="(max-width: 767px)" type="video/mp4" />
               <source src="/videos/daylight-1080.mp4" type="video/mp4" />
             </video>
           )}
         </motion.div>
         <motion.div className="absolute inset-0 grayscale brightness-150 mix-blend-screen" style={{ y: reduce ? 0 : cityY }}>
-          <DecoCity progress={scrollYProgress} reduce={reduce} label={t('canvas')} />
+          {showMedia && <DecoCity progress={scrollYProgress} reduce={reduce} label={t('canvas')} />}
         </motion.div>
         <motion.div className="absolute inset-0 bg-foreground" style={{ opacity: reduce ? 0.45 : veil }} aria-hidden="true" />
 
@@ -132,6 +158,7 @@ export default function EraHero() {
         {/* the projects pill, bottom end */}
         <Link
           href="/projects"
+          prefetch={false}
           className="group absolute end-5 md:end-[max(104px,7.5vw)] md:rtl:end-[5.5vw] bottom-24 md:bottom-[max(2.5rem,calc(min(5vw,10svh)_+_1rem))] flex items-center h-12 md:h-14 rounded-full pe-5 md:pe-7 bg-white text-foreground hover:bg-white/90 transition-colors duration-300 active:scale-[0.98] ps-1.5 md:ps-2 focus-ring"
         >
           <span className="w-9 h-9 md:w-10 md:h-10 shrink-0 rounded-full bg-foreground text-white group-hover:bg-accent transition-colors flex items-center justify-center" aria-hidden="true">

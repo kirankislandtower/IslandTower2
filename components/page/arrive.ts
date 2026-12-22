@@ -47,9 +47,12 @@ export function whenArrives(el: Element, show: () => void, hide?: () => void): (
 }
 
 // For plain elements: hide below the fold, rise in on arrival.
-export function arriveOnView(el: HTMLElement, delay = 0): false | (() => void) {
+// `below` lets a caller that has already measured many elements skip the
+// measurement here, so reads and writes don't alternate (one layout, not one
+// per element).
+export function arriveOnView(el: HTMLElement, delay = 0, below?: boolean): false | (() => void) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  if (!el.animate || !belowFold(el)) return false;
+  if (!el.animate || !(below ?? belowFold(el))) return false;
 
   el.dataset.arrive = '';
   let anim: Animation | undefined;

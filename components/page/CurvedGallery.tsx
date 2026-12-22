@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { m as motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { useReducedMotion } from '../lx/kit';
 import { Link } from '@/i18n/navigation';
 import { EASE, SERIF } from '@/components/home/ui';

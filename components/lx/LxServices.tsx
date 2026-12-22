@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion, useInView, useMotionValue, useSpring } from 'framer-motion';
+import { m as motion, useInView, useMotionValue, useSpring } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { DISPLAY, FRAME, MaskLines, Rise, useReducedMotion } from './kit';

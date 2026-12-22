@@ -1,27 +1,34 @@
 'use client';
 
 import { useWideViewport } from './Parallax';
-import GrowText from '@/components/page/GrowText';
 
 import styles from './FilmControl.module.css';
 import flow from '../era/flow.module.css';
 import { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { m as motion, useScroll, useTransform } from 'framer-motion';
 import Image from 'next/image';
 import { Label } from '@/components/home/ui';
 import { FRAME, HERO_CLIP, useReducedMotion } from '@/components/era/kit';
 
 export default function ScatterHero({
-  label, title, line, linkLabel, linkHref, startPaused = false, playbackLabels, video, poster, image, imagePosition = 'center', compact = false, headingClassName,
-}: { label: string; title: string; line?: string; linkLabel?: string; linkHref?: string; startPaused?: boolean; playbackLabels?: { play: string; pause: string; duration: string }; video?: string; poster?: string; image?: string; imagePosition?: string; compact?: boolean; headingClassName?: string }) {
+  label, title, line, linkLabel, linkHref, startPaused = false, playbackLabels, video, phoneVideo, poster, portraitPoster, avif = false, image, imagePosition = 'center', compact = false, headingClassName,
+}: { label: string; title: string; line?: string; linkLabel?: string; linkHref?: string; startPaused?: boolean; playbackLabels?: { play: string; pause: string; duration: string }; video?: string;
+  // a smaller cut of the film for phones
+  phoneVideo?: string; poster?: string; portraitPoster?: string;
+  // the posters also exist as .avif beside the originals: lighter, same look
+  avif?: boolean; image?: string; imagePosition?: string; compact?: boolean; headingClassName?: string }) {
+  const toAvif = (src: string) => src.replace(/\.\w+$/, '.avif');
   const reduce = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
   const film = useRef<HTMLVideoElement>(null);
   const progress = useRef<SVGCircleElement>(null);
   const controlled = Boolean(playbackLabels);
   const [paused, setPaused] = useState(startPaused);
   useEffect(() => {
     const player = film.current;
-    if (!player || !controlled || (reduce && !startPaused)) return;
+    if (!player || (reduce && !startPaused)) return;
+    // Keep the full-resolution poster visible while the first frame buffers.
+    const cover = ref.current?.querySelector('img');
     let active = true;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !paused) {
@@ -32,14 +39,22 @@ export default function ScatterHero({
         player.pause();
       }
     });
-    observer.observe(player);
+    function observe() {
+      if (!active || !player) return;
+      if (portraitPoster && cover?.naturalWidth) player.poster = cover.currentSrc;
+      observer.observe(player);
+    }
+    if (cover && !cover.complete && !controlled) {
+      cover.decode().then(observe, observe);
+    } else {
+      observe();
+    }
     return () => {
       active = false;
       observer.disconnect();
     };
-  }, [paused, reduce, controlled, video, startPaused]);
+  }, [paused, reduce, video, startPaused, controlled, portraitPoster]);
   const wide = useWideViewport();
-  const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['0%', wide ? '46%' : '20%']);
   const scale = useTransform(scrollYProgress, [0, 1], [1, wide ? 1.08 : 1.03]);
@@ -49,23 +64,25 @@ export default function ScatterHero({
     <section ref={ref} className="bg-white">
       <div className={`relative isolate overflow-clip bg-foreground text-white ${HERO_CLIP}`}>
         <motion.div className="absolute inset-0 -z-20" style={reduce ? undefined : { y, scale }}>
-          {(image || poster) && (
-            <Image src={(image || poster) as string} alt="" fill priority unoptimized={controlled || undefined} sizes="100vw" className="object-cover" style={{ objectPosition: imagePosition }} />
+          {portraitPoster && poster ? (
+            <picture>
+              {avif && <source media="(max-width: 767px) and (max-aspect-ratio: 3/4)" type="image/avif" srcSet={toAvif(portraitPoster)} />}
+              <source media="(max-width: 767px) and (max-aspect-ratio: 3/4)" srcSet={portraitPoster} />
+              {avif && <source type="image/avif" srcSet={toAvif(poster)} />}
+              <img src={poster} alt="" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover" />
+            </picture>
+          ) : (image || poster) && (
+            <Image src={(image || poster) as string} alt="" fill priority unoptimized={!!video} sizes="100vw" className="object-cover" style={{ objectPosition: imagePosition }} />
           )}
           {video && (!reduce || (controlled && startPaused)) && (
             <video ref={film} onTimeUpdate={({ currentTarget }) => {
               if (progress.current && currentTarget.duration) {
                 progress.current.style.strokeDashoffset = String(1 - currentTarget.currentTime / currentTarget.duration);
               }
-            }} autoPlay={!playbackLabels} muted loop playsInline preload={startPaused ? "none" : "auto"} poster={poster || image} className="absolute inset-0 w-full h-full object-cover" aria-hidden="true">
-              {video.endsWith('.mp4') ? (
-                <source src={video} type="video/mp4" />
-              ) : (
-                <>
-                  <source src={`${video}-720.mp4`} type="video/mp4" media="(max-width: 767px)" />
-                  <source src={`${video}-1080.mp4`} type="video/mp4" />
-                </>
-              )}
+            }} muted loop playsInline preload="none" poster={portraitPoster ? undefined : poster || image}
+              className="absolute inset-0 w-full h-full object-cover" aria-hidden="true">
+              {phoneVideo && <source src={phoneVideo} media="(max-width: 767px)" type="video/mp4" />}
+              <source src={video} type="video/mp4" />
             </video>
           )}
         </motion.div>
@@ -75,7 +92,7 @@ export default function ScatterHero({
             <Label light>{label}</Label>
             <h1 className={`mt-6 font-deco uppercase font-light tracking-[-0.035em] leading-[0.95] rtl:leading-[1.3] ${headingClassName ?? (compact ? 'text-[11vw] md:text-[min(8vw,13svh)]' : 'text-[15vw] md:text-[min(10.5vw,15svh)] md:rtl:text-[min(10vw,12svh)]')}`}>
               {title.split('|').map((part, i, parts) => (
-                <GrowText key={i} text={part.trim() + (i < parts.length - 1 ? ' ' : '')} delay={i * .115} />
+                <span key={i} className={`block ${flow.heading}`}>{part.trim() + (i < parts.length - 1 ? ' ' : '')}</span>
               ))}
             </h1>
           </motion.div>

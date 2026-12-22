@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { useReducedMotion } from '../lx/kit';
 
 type Labels = { plant: string; mains: string; ets: string; buildings: string };

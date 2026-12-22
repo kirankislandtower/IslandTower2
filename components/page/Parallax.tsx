@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { m as motion, useScroll, useTransform } from 'framer-motion';
 import { useReducedMotion } from '../lx/kit';
 
 const wide = '(min-width: 768px) and (min-height: 560px)';

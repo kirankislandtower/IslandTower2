@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { usePathname } from '@/i18n/navigation';
 
 export default function WhatsAppButton() {

@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { FRAME as GUTTER, useReducedMotion } from '@/components/era/kit';
 
 import Image from 'next/image';
@@ -167,6 +167,18 @@ export default function AboutContent() {
             </Rise>
             <Rise className="relative aspect-square overflow-hidden rounded-xl rounded-ee-[35%]">
               <Image src="/images/about/site-team.webp" alt="" fill sizes="(min-width:1024px) 44vw, 92vw" className="object-cover" />
+              {/* Match the hard hats in the square photo, independent of page direction. */}
+              {['left-[43.6%] top-[27%] rotate-[16deg]', 'left-[67.23%] top-[31.45%] -rotate-[9deg]'].map((position) => (
+                <Image
+                  key={position}
+                  src="/images/logo/island-tower-logo-dark.png"
+                  alt=""
+                  width={267}
+                  height={39}
+                  unoptimized
+                  className={`pointer-events-none absolute h-auto w-[8.5%] -translate-x-1/2 -translate-y-1/2 opacity-90 mix-blend-multiply ${position}`}
+                />
+              ))}
             </Rise>
           </div>
         </section>

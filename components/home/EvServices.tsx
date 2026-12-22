@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
-import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue, type Variants } from 'framer-motion';
+import { m as motion, useInView, useMotionValueEvent, useScroll, useTransform, type MotionValue, type Variants } from 'framer-motion';
 import { Link } from '@/i18n/navigation';
 import { Photo, Rise, useReducedMotion } from '../era/kit';
 import { SERIF } from './ui';
@@ -22,6 +22,7 @@ const caption: Variants = {
 function ServicePhoto({ src }: { src: string }) {
   const frame = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const near = useInView(frame, { once: true, margin: "700px 0px" });
   const { scrollYProgress } = useScroll({ target: frame, offset: ['start end', 'end start'] });
   // Open the frame during entry and keep the subject visible through the centre.
   const clipPath = useTransform(scrollYProgress, [0, 0.31, 0.76, 1], [
@@ -34,8 +35,8 @@ function ServicePhoto({ src }: { src: string }) {
     <motion.div ref={frame} style={reduce ? undefined : { clipPath }}
       className="relative aspect-[4/5] md:aspect-[5/6] md:max-h-[72svh] w-full overflow-hidden">
       <motion.div className="absolute inset-0" style={reduce ? undefined : { y, scale }}>
-        <Photo src={src} sizes="(min-width: 768px) 46vw, 100vw"
-          className="motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.035]" />
+        {near && <Photo src={src} sizes="(min-width: 768px) 46vw, 100vw"
+          className="motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.035]" />}
       </motion.div>
     </motion.div>
   );

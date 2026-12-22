@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
-import { motion, useReducedMotion as useFramerReducedMotion } from 'framer-motion';
+import { useSyncExternalStore, type ReactNode } from 'react';
+import { m as motion } from 'framer-motion';
 import { Link } from '@/i18n/navigation';
 import { useArrive } from '../page/useArrive';
 
@@ -15,15 +15,16 @@ export const FRAME = 'px-4 md:px-8';
 export const DISPLAY = 'font-sans font-medium tracking-[-0.045em] leading-[0.92]';
 export const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-// The visitor's reduced-motion setting, read only after the page has
-// hydrated: the server cannot know it, so the first render always matches
-// the server's markup and the page switches to the still version a moment
-// later.
+const motionQuery = '(prefers-reduced-motion: reduce)';
+function subscribeMotion(notify: () => void) {
+  const query = window.matchMedia(motionQuery);
+  query.addEventListener('change', notify);
+  return () => query.removeEventListener('change', notify);
+}
+
+// Match SSR and only re-render when the preference actually differs.
 export function useReducedMotion() {
-  const pref = useFramerReducedMotion();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  return mounted ? !!pref : false;
+  return useSyncExternalStore(subscribeMotion, () => window.matchMedia(motionQuery).matches, () => false);
 }
 
 type BtnProps = {

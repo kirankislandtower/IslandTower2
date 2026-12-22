@@ -4,9 +4,9 @@ import flow from './flow.module.css';
 
 import { useRef, useState } from 'react';
 import EvServices from '../home/EvServices';
-import { motion, useInView, useScroll, useTransform } from 'framer-motion';
+import { m as motion, useInView, useScroll, useTransform } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
-import GrowText from '../page/GrowText';
+import HomeHeading from '@/components/era/HomeHeading';
 import ScrollWords from '@/components/page/ScrollWords';
 import { DECO, DecoFan, FRAME, Photo, Pill, useReducedMotion } from './kit';
 
@@ -29,7 +29,7 @@ export function EraIntro() {
         <div ref={row} className="grid md:grid-cols-[1.9fr_1fr] items-end gap-7 md:gap-[3vw]">
           <motion.h2 style={reduce ? undefined : { x: fromStart, opacity: fade }}
             className={`${DECO} min-w-0 text-[13vw] md:text-[8.25vw] !tracking-[-0.045em] rtl:leading-[1.28] text-balance`}>
-            <GrowText text={t('title')} />
+            <HomeHeading text={t('title')} />
           </motion.h2>
           <motion.div style={reduce ? undefined : { x: fromEnd, opacity: fade }}>
             <NetworkSection />
@@ -108,7 +108,7 @@ export function EraEngineering() {
       className={`${FRAME} bg-foreground text-white py-14 md:py-24 scroll-mt-20`}>
       <div className="flex flex-wrap items-center justify-between gap-6 mb-8 md:mb-14">
         <h2 id="engineering-title" className={`${DECO} text-[12vw] md:text-[8vw] rtl:leading-tight`}>
-          <GrowText text={t('title')} />
+          <HomeHeading text={t('title')} />
         </h2>
         <div className="hidden md:block"><Pill href="/services" tone="ivory">{t('cta')} ↗</Pill></div>
       </div>

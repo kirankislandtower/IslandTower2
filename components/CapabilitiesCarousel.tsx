@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { m as motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
 export interface Capability {
   title: string;
