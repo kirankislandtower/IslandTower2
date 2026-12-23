@@ -3,14 +3,12 @@
 import { FRAME as GUTTER } from '@/components/era/kit';
 
 import { useState } from 'react';
-import { AnimatePresence, m as motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { EASE, Label, Rise, SERIF } from '@/components/home/ui';
+import { Label, Rise, SERIF } from '@/components/home/ui';
 import { Area, CARD, Field, Head, PageShell, Photo, SubmitButton, TitleHero } from '@/components/page/kit';
 
 export default function CareersContent() {
   const t = useTranslations('CareersPage');
-  const [faq, setFaq] = useState<number | null>(0);
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   const values = [1, 2, 3].map((n) => ({ title: t(`value${n}Title`), desc: t(`value${n}Desc`) }));
@@ -41,15 +39,15 @@ export default function CareersContent() {
             <Head label={t('whyEyebrow')} title={t('whyHeadline')} />
             <ul className="flex flex-col gap-6">
               {values.map((v, i) => (
-                <Rise key={v.title} delay={i * 0.05}>
-                  <li className="flex gap-3.5">
+                <li key={v.title}>
+                  <Rise delay={i * 0.05} className="flex gap-3.5">
                     <span className="mt-0.5 shrink-0 w-8 h-8 rounded-[8px] bg-accent/10 flex items-center justify-center" aria-hidden="true"><span className="w-2 h-2 rounded-full bg-accent" /></span>
                     <div>
                       <h3 className="text-[15px] font-semibold">{v.title}</h3>
                       <p className="mt-1 text-[14px] leading-[1.55] font-medium text-foreground/70 max-w-[46ch]">{v.desc}</p>
                     </div>
-                  </li>
-                </Rise>
+                  </Rise>
+                </li>
               ))}
             </ul>
           </div>
@@ -79,13 +77,13 @@ export default function CareersContent() {
           <div>
             <ul className="flex flex-col gap-3">
               {steps.map((s, i) => (
-                <Rise key={s.title} delay={0.04}>
-                  <li className={`rounded-[10px] ${CARD} p-5 md:p-6`}>
+                <li key={s.title}>
+                  <Rise delay={0.04} className={`rounded-[10px] ${CARD} p-5 md:p-6`}>
                     <span className="text-[11px] tracking-[0.08em] uppercase font-medium text-muted-foreground">{t('processEyebrow')} · {i + 1}/{steps.length}</span>
                     <h3 className="mt-3 text-[18px] md:text-[20px] font-medium tracking-[-0.01em]">{s.title}</h3>
                     <p className="mt-2 text-[14px] leading-[1.55] font-medium text-foreground/70">{s.desc}</p>
-                  </li>
-                </Rise>
+                  </Rise>
+                </li>
               ))}
             </ul>
           </div>
@@ -117,26 +115,17 @@ export default function CareersContent() {
         <div className="border-t border-foreground/[0.12] pt-5 grid lg:grid-cols-2 gap-10">
           <Head label={t('faqEyebrow')} title={t('faqHeadline')} />
           <ul>
-            {faqs.map((f, i) => {
-              const open = faq === i;
-              return (
-                <li key={f.q} className="border-b border-foreground/[0.12]">
-                  <button type="button" onClick={() => setFaq(open ? null : i)} aria-expanded={open} className="w-full flex items-center justify-between gap-6 py-5 text-start text-[16px] font-medium cursor-pointer focus-ring">
+            {faqs.map((f, i) => (
+              <li key={f.q} className="border-b border-foreground/[0.12]">
+                <details open={i === 0} className="group">
+                  <summary className="flex items-center justify-between gap-6 py-5 text-start text-[16px] font-medium cursor-pointer focus-ring [&::-webkit-details-marker]:hidden">
                     {f.q}
-                    <motion.span animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.3, ease: EASE }} className="shrink-0 w-7 h-7 rounded-full bg-foreground/5 flex items-center justify-center" aria-hidden="true">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
-                    </motion.span>
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {open && (
-                      <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease: EASE }} className="overflow-hidden">
-                        <p className="pb-5 text-[15px] leading-[1.6] font-medium text-foreground/70 max-w-[60ch]">{f.a}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </li>
-              );
-            })}
+                    <span aria-hidden="true" className="grid place-items-center shrink-0 w-7 h-7 rounded-full bg-foreground/5 transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="pb-5 text-[15px] leading-[1.6] font-medium text-foreground/70 max-w-[60ch]">{f.a}</p>
+                </details>
+              </li>
+            ))}
           </ul>
         </div>
       </section>

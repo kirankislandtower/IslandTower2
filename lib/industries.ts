@@ -41,11 +41,11 @@ export const industries: Industry[] = [
   {
     slug: 'infrastructure',
     title: { en: 'Infrastructure', ar: 'البنية التحتية' },
-    headline: { en: 'The networks under the UAE\'s roads', ar: 'الشبكات تحت طرق الإمارات' },
+    headline: { en: 'Chilled water networks under UAE roads', ar: 'شبكات المياه المبردة تحت طرق الإمارات' },
     image: '/images/project-illustrations/shindagha-pipe-trench-shoring.webp',
     overview: {
-      en: 'Infrastructure is where our work starts. We excavate, shore and build valve chambers inside Dubai\'s right of way, lay and commission large diameter chilled water mains, and reinstate the road behind us, approved by the RTA and working alongside traffic, other utilities and live networks.',
-      ar: 'البنية التحتية هي نقطة انطلاق عملنا. نحفر وندعّم الخنادق ونبني غرف الصمامات ضمن حرم الطرق في دبي، ونمدّد خطوط المياه المبردة كبيرة القطر ونشغّلها، ثم نعيد تأهيل الطريق خلفنا، باعتماد هيئة الطرق والمواصلات وبالتنسيق مع حركة المرور والمرافق الأخرى والشبكات العاملة.',
+      en: "In Dubai, Island Tower builds valve chambers, lays chilled water mains and reinstates roads under its RTA approval for district cooling works.",
+      ar: "تنفذ جزيرة البرج في دبي غرف الصمامات وخطوط المياه المبردة وتعيد تأهيل الطرق ضمن اعتماد هيئة الطرق والمواصلات لأعمال تبريد المناطق.",
     },
     capabilities: [
       { en: 'RTA-approved excavation, trench shoring and road reinstatement', ar: 'الحفر ودعم الخنادق وإعادة تأهيل الطرق باعتماد هيئة الطرق' },
@@ -62,8 +62,8 @@ export const industries: Industry[] = [
     headline: { en: 'Electromechanical works for power facilities', ar: 'أعمال كهروميكانيكية لمنشآت الطاقة' },
     image: '/images/projects/dragonmart-electrical-panel.jpg',
     overview: {
-      en: "We deliver electro-mechanical works for power generation and distribution facilities, from switchgear installation and high-voltage cabling through to commissioning — built to the safety and testing standards that energized infrastructure demands.",
-      ar: 'ننفذ الأعمال الكهروميكانيكية لمنشآت توليد وتوزيع الطاقة، من تركيب لوحات التحكم والكابلات عالية الجهد وحتى التشغيل التجريبي — وفق معايير السلامة والاختبار التي تتطلبها البنية التحتية المكهربة.',
+      en: "Island Tower installs switchgear and high-voltage cables for power generation and distribution facilities and tests the systems before handover.",
+      ar: "تركّب جزيرة البرج لوحات المفاتيح وكابلات الجهد العالي في منشآت توليد الكهرباء وتوزيعها وتختبر الأنظمة قبل التسليم.",
     },
     capabilities: [
       { en: 'Switchgear installation and high-voltage cabling', ar: 'تركيب لوحات التحكم والكابلات عالية الجهد' },
@@ -79,13 +79,13 @@ export const industries: Industry[] = [
     headline: { en: 'Water treatment works at live facilities', ar: 'أعمال معالجة المياه في المنشآت العاملة' },
     image: '/images/site/pump-filtration-room.jpg',
     overview: {
-      en: "We expand and upgrade water treatment infrastructure at live facilities that can't go offline — building and testing new capacity in isolation before staged tie-ins to the active process stream.",
-      ar: 'نوسّع ونطور البنية التحتية لمعالجة المياه في منشآت تعمل باستمرار ولا يمكن إيقافها — ببناء واختبار السعة الجديدة بشكل منفصل قبل ربطها على مراحل بالمسار التشغيلي النشط.',
+      en: "We build and test new water treatment capacity separately before connecting it to an operating plant in stages.",
+      ar: "ننشئ وحدات معالجة المياه الجديدة ونختبرها بشكل مستقل قبل ربطها بالمحطة العاملة على مراحل.",
     },
     capabilities: [
       { en: 'Clarifier basin and filtration line construction', ar: 'إنشاء أحواض الترسيب وخطوط الترشيح' },
       { en: 'Staged tie-ins to live process streams', ar: 'ربط مرحلي بالمسارات التشغيلية النشطة' },
-      { en: 'Capacity expansion with zero unplanned downtime', ar: 'توسعة السعة دون أي توقف غير مخطط له' },
+      { en: 'Staged connections to operating treatment plants', ar: 'ربط الوحدات الجديدة بمحطات المعالجة العاملة على مراحل' },
       { en: 'Full process and commissioning documentation', ar: 'توثيق تشغيلي كامل لعمليات التشغيل التجريبي' },
     ],
     relatedProjectSlugs: [],
@@ -96,8 +96,8 @@ export const industries: Industry[] = [
     headline: { en: 'District cooling for the UAE\'s commercial landmarks', ar: 'التبريد المركزي لأبرز المعالم التجارية في الإمارات' },
     image: '/images/project-illustrations/mep-corridor-interior.webp',
     overview: {
-      en: 'From corporate campuses to mixed-use towers, we deliver structural, civil, and MEP fit-out work to the tighter finish tolerances and compressed schedules that commercial developments demand.',
-      ar: 'من المجمعات المؤسسية إلى الأبراج متعددة الاستخدامات، ننفذ الأعمال الإنشائية والمدنية وأعمال التجهيز الكهروميكانيكي وفق معايير تشطيب دقيقة وجداول زمنية مضغوطة تتطلبها المشاريع التجارية.',
+      en: "For office campuses and mixed-use towers, we coordinate civil works and MEP fit-out with the building structure and the handover schedule.",
+      ar: "ننسّق الأعمال المدنية وتجهيز الأنظمة الكهروميكانيكية في مجمعات المكاتب والأبراج متعددة الاستخدامات مع الهيكل الإنشائي وجدول التسليم.",
     },
     capabilities: [
       { en: 'Chilled water network works for Dragon Mart and the Dubai Beachfront Development', ar: 'أعمال شبكة المياه المبردة لدراغون مارت ومشروع دبي بيتش فرونت' },
@@ -114,8 +114,8 @@ export const industries: Industry[] = [
     headline: { en: 'Chilled water networks for whole communities', ar: 'شبكات المياه المبردة لمجتمعات سكنية كاملة' },
     image: '/images/project-illustrations/rebar-formwork-crew.webp',
     overview: {
-      en: 'We handle the full mechanical and electrical scope for residential towers and communities, coordinating floor-by-floor through BIM so occupied floors can hand over while upper levels are still in fit-out.',
-      ar: 'نتولى النطاق الكامل للأعمال الميكانيكية والكهربائية للأبراج والمجمعات السكنية، بتنسيق طابق بطابق عبر نمذجة معلومات البناء (BIM) بما يتيح تسليم الطوابق المشغولة بينما لا تزال الطوابق العليا قيد التجهيز.',
+      en: "We use building information modelling (BIM) to coordinate mechanical and electrical systems floor by floor in residential towers.",
+      ar: "نستخدم نمذجة معلومات البناء لتنسيق الأنظمة الميكانيكية والكهربائية في الأبراج السكنية طابقاً بطابق.",
     },
     capabilities: [
       { en: 'MEP works delivered for Vantage Tower, DAMAC', ar: 'أعمال كهروميكانيكية منفذة لبرج فانتاج، داماك' },
@@ -132,14 +132,14 @@ export const industries: Industry[] = [
     headline: { en: 'Process piping and MEP for industrial facilities', ar: 'أنابيب العمليات والأعمال الكهروميكانيكية للمنشآت الصناعية' },
     image: '/images/project-illustrations/steel-structure-piping.webp',
     overview: {
-      en: 'We deliver construction and MEP integration for industrial and process facilities, where hazardous-area classification and safety documentation shape every routing and installation decision from day one.',
-      ar: 'ننفذ أعمال الإنشاء والتكامل الكهروميكانيكي للمنشآت الصناعية والتشغيلية، حيث يشكّل تصنيف المناطق الخطرة وتوثيق السلامة كل قرار توجيه وتركيب منذ اليوم الأول.',
+      en: "We coordinate process piping and MEP installations at industrial facilities using the site’s hazardous area classifications to plan routes.",
+      ar: "ننسّق أعمال أنابيب العمليات والأنظمة الكهروميكانيكية في المنشآت الصناعية ونحدّد المسارات وفق تصنيف المناطق الخطرة في الموقع.",
     },
     capabilities: [
       { en: 'MEP integration for process and hazardous-area facilities', ar: 'تكامل كهروميكانيكي للمنشآت التشغيلية والمناطق الخطرة' },
       { en: 'High-voltage switchgear installation with dedicated HSE oversight', ar: 'تركيب لوحات تحكم عالية الجهد بإشراف سلامة مخصص' },
       { en: 'Design coordination from process-safety documentation', ar: 'تنسيق تصميم استناداً إلى توثيق السلامة التشغيلية' },
-      { en: 'Zero lost-time incident installation programs', ar: 'برامج تركيب دون أي حوادث تعطيل عمل' },
+      { en: 'Installation planning and site safety documentation', ar: 'تخطيط أعمال التركيب وتوثيق إجراءات السلامة في الموقع' },
     ],
     relatedProjectSlugs: ['green-field-dubai-process-piping'],
   },
@@ -149,26 +149,26 @@ export const industries: Industry[] = [
     headline: { en: 'Chilled water for the UAE\'s airports', ar: 'المياه المبردة لمطارات الإمارات' },
     image: '/images/project-illustrations/rooftop-cooling-equipment.webp',
     overview: {
-      en: 'We deliver civil and MEP works adjacent to live airside operations, planning every site access and lift jointly with aviation safety teams so construction moves around approved windows, not the other way around.',
-      ar: 'ننفذ الأعمال المدنية والكهروميكانيكية المجاورة للعمليات الجوية النشطة، بتخطيط كل عملية دخول ورفع بالتعاون مع فرق السلامة الجوية بحيث يتكيف الإنشاء مع النوافذ الزمنية المعتمدة وليس العكس.',
+      en: "At operating airports, we schedule civil and MEP work with aviation safety teams. Projects include chilled water networks and fresh air plant rooms.",
+      ar: "ننسّق مواعيد الأعمال المدنية والكهروميكانيكية في المطارات العاملة مع فرق سلامة الطيران. وتشمل مشاريعنا شبكات المياه المبردة وغرف محطات الهواء النقي.",
     },
     capabilities: [
       { en: 'Fresh air plant room works delivered for Dubai International Airport Terminal C3', ar: 'أعمال غرفة محطة الهواء النقي لمبنى C3 في مطار دبي الدولي' },
       { en: 'Civil and MEP works near active airside operations', ar: 'أعمال مدنية وكهروميكانيكية بجوار عمليات جوية نشطة' },
       { en: 'Site logistics planned with aviation safety teams', ar: 'تخطيط لوجستيات الموقع بالتعاون مع فرق السلامة الجوية' },
       { en: 'Access and lift scheduling within approved windows', ar: 'جدولة الدخول والرفع ضمن نوافذ زمنية معتمدة' },
-      { en: 'Zero airside safety incidents across delivery', ar: 'صفر حوادث سلامة جوية طوال فترة التنفيذ' },
+      { en: 'Chilled water installation and flushing at Abu Dhabi Airport', ar: 'تركيب وغسل شبكات المياه المبردة في مطار أبوظبي' },
     ],
     relatedProjectSlugs: ['abu-dhabi-airport-chilled-water-network', 'midfield-terminal-abu-dhabi-chilled-water-flushing', 'dubai-airport-terminal-c3-fresh-air-plant'],
   },
   {
     slug: 'oil-gas',
     title: { en: 'Oil & Gas', ar: 'النفط والغاز' },
-    headline: { en: 'MEP for process-safety facilities', ar: 'أعمال كهروميكانيكية لمنشآت السلامة الصناعية' },
+    headline: { en: 'MEP systems for oil and gas facilities', ar: 'الأنظمة الكهروميكانيكية لمنشآت النفط والغاز' },
     image: '/images/site/scaffolding-piping-install.jpg',
     overview: {
-      en: 'We construct and integrate MEP systems for chemical and process facilities built to strict process-safety requirements, working from hazardous-area documentation from day one rather than retrofitting compliance later.',
-      ar: 'ننفذ ونكامل الأنظمة الكهروميكانيكية للمنشآت الكيميائية والتشغيلية المبنية وفق متطلبات سلامة تشغيلية صارمة، بالعمل استناداً إلى توثيق المناطق الخطرة منذ اليوم الأول بدلاً من معالجة الامتثال لاحقاً.',
+      en: "We plan cable and pipe routes for oil, gas and process facilities using hazardous area drawings before installing and integrating MEP systems.",
+      ar: "نخطط لمسارات الكابلات والأنابيب في منشآت النفط والغاز والمعالجة وفق مخططات المناطق الخطرة قبل تركيب الأنظمة الكهروميكانيكية وربطها.",
     },
     capabilities: [
       { en: 'MEP integration for process-safety-classified facilities', ar: 'تكامل كهروميكانيكي للمنشآت المصنّفة وفق السلامة التشغيلية' },

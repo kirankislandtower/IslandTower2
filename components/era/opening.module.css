@@ -1,3 +1,5 @@
+/* The opening: black, the lockup held for two seconds, then one horizontal aperture
+   slowly opens from the centre onto the hero. ~4s. See Opening.tsx. */
 .opening {
   display: none;
 }
@@ -5,96 +7,78 @@
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .opening {
     --ease: cubic-bezier(.19, 1, .22, 1);
+    --cine: cubic-bezier(.76, 0, .24, 1);
     position: fixed;
     inset: 0;
     z-index: 90;
     display: grid;
     place-items: center;
-    background: #0b0b0a;
     color: var(--color-background);
     overflow: hidden;
-    animation: handoff .46s ease-in-out 3.62s forwards;
+    animation: handoff .2s linear 3.8s forwards;
   }
 }
 
 /* Keep deep links clear even before hydration. */
 html:has(:target) .opening { display: none; }
 
-.brand {
-  position: relative;
-  font-size: clamp(14px, 1.35vw, 25px);
-  width: 16em;
-  height: 3.5em;
-  animation: leave .36s ease-in 1.94s forwards;
+/* data saver: the black simply fades */
+.leaving { opacity: 0; transition: opacity .3s ease; animation: none !important; }
+
+/* The black, with the aperture cut through it. Two rectangles with the
+   even-odd rule: the outer is the screen, the inner is the opening. The
+   inner starts as a short line at the centre, draws out wide, then opens
+   top and bottom until the black is gone. */
+.veil {
+  position: absolute;
+  inset: 0;
+  background: #0b0b0a;
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 40% 50%, 60% 50%, 60% 50%, 40% 50%, 40% 50%);
+  animation: aperture 1.8s var(--cine) 2s forwards;
 }
 
-.orbit {
-  position: absolute;
-  left: calc(50% - 2.6em);
-  top: -.85em;
-  width: 5.2em;
-  animation: spin .86s cubic-bezier(.4, 0, .3, 1) both;
+@keyframes aperture {
+  0% { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 40% 50%, 60% 50%, 60% 50%, 40% 50%, 40% 50%); }
+  35% { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 6% 49.6%, 94% 49.6%, 94% 50.4%, 6% 50.4%, 6% 49.6%); }
+  100% { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 0 0, 100% 0, 100% 100%, 0 100%, 0 0); }
+}
+
+/* The lockup: tower mark beside the two lines, as in the company logo */
+.brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .9em;
+  font-size: clamp(14px, 1.3vw, 24px);
+  animation: leave .8s cubic-bezier(.4, 0, .2, 1) 2.05s forwards;
 }
 
 .mark {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 3em;
+  width: 2.75em;
+  height: 3.3em;
   filter: brightness(1.22);
   background: url('/images/logo/intro-mark.webp') center / contain no-repeat;
-  animation: tower 1.35s var(--ease) .36s both;
+  animation: tower 1s var(--ease) .1s both;
 }
 
-.name {
-  position: absolute;
-  left: 3.6em;
-  top: 50%;
-  width: 12.4em;
-  translate: 0 -50%;
-  animation: lettering .95s var(--ease) .92s both;
-}
-
-.frame {
-  position: absolute;
-  inset: 0;
-  direction: ltr;
+.lockup {
   display: flex;
-  animation: expand .95s cubic-bezier(.72, 0, .18, 1) 2.77s both;
+  flex-direction: column;
+  gap: .42em;
+  width: 19em;
 }
 
-/* Every strip uses the same crop as the hero, including portrait screens. */
-.frame span {
-  position: relative;
-  flex: 1;
-  overflow: hidden;
-  animation: rise .78s var(--ease) 2.05s both;
-}
+.name, .sub { display: block; width: 100%; height: auto; overflow: visible; }
 
-.frame span::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 300%;
-}
+.name { animation: lettering .85s var(--ease) .28s both; }
 
-/* Once aligned, a single image covers subpixel gaps during the zoom. */
-.frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  animation: join .12s linear 3s backwards;
+.sub {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 62px;
+  animation: line .7s var(--ease) .55s both;
 }
-
-.frame::after,
-.frame span::before {
-  background: linear-gradient(transparent, rgb(0 0 0 / .38)),
-    var(--opening-photo, url('/images/scenes/daylight.webp')) 64% center / cover;
-}
-
-.frame span:nth-child(2) { animation-delay: 2.18s; }
-.frame span:nth-child(3) { animation-delay: 2.31s; }
-.frame span:nth-child(2)::before { left: -100%; }
-.frame span:nth-child(3)::before { left: -200%; }
+.sub text { font-size: 62px; }
 
 .skip {
   position: absolute;
@@ -108,7 +92,7 @@ html:has(:target) .opening { display: none; }
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: .12em;
-  text-shadow: 0 1px 5px black;
+  animation: leave .3s ease 1.95s forwards;
 }
 
 .skip:dir(rtl) { font-size: 15px; }
@@ -118,49 +102,33 @@ html:has(:target) .opening { display: none; }
 .skip:hover span { translate: 4px; }
 .skip:dir(rtl):hover span { translate: -4px; }
 
-@keyframes spin {
-  0% { transform: rotate(-75deg) scale(.75); opacity: 0; }
-  18%, 62% { opacity: 1; }
-  100% { transform: rotate(225deg) scale(.45); opacity: 0; }
-}
-
 @keyframes tower {
-  0% { transform: translateX(6.5em) scale(.6); clip-path: inset(100% 0 0); }
-  34% { transform: translateX(6.5em); clip-path: inset(0); }
-  100% { transform: translateX(0); clip-path: inset(0); }
+  from { opacity: 0; transform: translateY(.6em); clip-path: inset(100% 0 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0); }
 }
 
 @keyframes lettering {
-  0% { clip-path: inset(0 100% 0 0); }
-  46% { clip-path: inset(0 52% 0 0); }
-  100% { clip-path: inset(0); }
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 -2% 0 0); }
 }
 
-@keyframes leave { to { opacity: 0; transform: translateY(-12%) scale(.96); } }
-@keyframes rise { from { transform: translateY(170%); } }
-@keyframes join { from { opacity: 0; } to { opacity: 1; } }
-@keyframes expand {
-  from { transform: scale(.5); }
-  to { transform: scale(1); }
+@keyframes line {
+  from { opacity: 0; transform: translateY(.35em); }
+  to { opacity: .82; transform: none; }
 }
+
+@keyframes leave { to { opacity: 0; transform: scale(.97); } }
+
 @keyframes handoff {
   to { opacity: 0; visibility: hidden; }
 }
 
-@media (max-width: 767px) and (max-aspect-ratio: 3/4) {
-  .frame { --opening-photo: url('/images/scenes/daylight-phone-light.webp'); }
-}
 
-/* Keep the three-panel reveal, with a shorter wait on phones. */
+/* Phones: the same sequence, a little shorter (~3s) */
 @media (max-width: 767px) {
-  .opening { animation-duration: .28s; animation-delay: 1.82s; }
-  .orbit { animation-duration: .48s; }
-  .mark { animation-duration: .72s; animation-delay: .16s; }
-  .name { animation-duration: .5s; animation-delay: .46s; }
-  .brand { animation-duration: .2s; animation-delay: 1s; }
-  .frame { animation-duration: .5s; animation-delay: 1.4s; }
-  .frame span { animation-duration: .4s; animation-delay: 1.04s; }
-  .frame span:nth-child(2) { animation-delay: 1.1s; }
-  .frame span:nth-child(3) { animation-delay: 1.16s; }
-  .frame::after { animation-delay: 1.53s; }
+  .opening { animation-delay: 2.9s; }
+  .veil { animation-duration: 1.3s; animation-delay: 1.55s; }
+  .brand { animation-duration: .6s; animation-delay: 1.6s; }
+  .skip { animation-delay: 1.5s; }
+  .lockup { width: 16.5em; }
 }

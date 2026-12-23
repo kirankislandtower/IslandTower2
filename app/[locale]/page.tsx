@@ -13,6 +13,7 @@ import EvSafety from '@/components/home/EvSafety';
 import EvInsights from '@/components/home/EvInsights';
 import QuoteModal from '@/components/QuoteModal';
 import Stack from '@/components/era/Stack';
+import FeaturedProjects from '@/components/home/FeaturedProjects';
 
 export default function Home() {
   const [quoteOpen, setQuoteOpen] = useState(false);
@@ -24,6 +25,8 @@ export default function Home() {
       <EraHero />
       {/* A few moments where a section pins and the next slides over it */}
       <EraIntro />
+      {/* Featured projects, right after Services (handoff, Dec 2026) */}
+      <FeaturedProjects />
       <EvClients />
       <EvApproach />
       <Stack>

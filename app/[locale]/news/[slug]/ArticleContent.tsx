@@ -43,13 +43,14 @@ export default function ArticleContent({ article }: { article: LocalizedArticle 
               <RevealWords text={article.title} />
             </h1>
           </div>
-          <Photo src={article.image} alt={article.title} className="aspect-[5/4] md:aspect-auto md:min-h-[640px]" sizes="(min-width: 768px) 50vw, 100vw" priority />
+          <Photo src={article.image} alt={article.imageAlt} className="aspect-[5/4] md:aspect-auto md:min-h-[640px]" sizes="(min-width: 768px) 50vw, 100vw" priority />
         </div>
       </section>
 
       <section className={`${GUTTER} py-24 md:py-40`}>
         <div className="max-w-[640px] mx-auto">
           <Rise><Label>{p('writtenBy')} · {article.readTime}</Label></Rise>
+          <p className="mt-6 text-lg leading-relaxed text-foreground/80">{article.excerpt}</p>
           {lead && <Rise delay={0.04}><p className="mt-8 text-[20px] md:text-[24px] leading-[1.35] font-medium tracking-[-0.01em]">{lead}</p></Rise>}
           <div className="mt-8 flex flex-col gap-5">
             {body.map((para, i) => (
@@ -87,7 +88,7 @@ export default function ArticleContent({ article }: { article: LocalizedArticle 
 
       <section className={`${GUTTER} pb-28 md:pb-44`}>
         <div className="border-t border-foreground/[0.12] pt-5">
-          <Rise><Label>{t('moreInsights')}</Label></Rise>
+          <Rise><h2><Label>{t('moreInsights')}</Label></h2></Rise>
           <div className="mt-10 grid md:grid-cols-2 gap-3">
             {more.map((a) => (
               <Rise key={a.slug}>

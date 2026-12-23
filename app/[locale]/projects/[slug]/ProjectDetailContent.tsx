@@ -68,7 +68,7 @@ function Detail({ project }: { project: LocalizedProject }) {
         <section className={`${GUTTER} py-28 md:py-44`}>
           <div className="grid md:grid-cols-2 gap-10">
             <div>
-              <Rise><Label light>{t('scopeOfWork')}</Label></Rise>
+              <Rise><h2><Label light>{t('scopeOfWork')}</Label></h2></Rise>
               {project.illustration && (
                 <figure className="mt-6">
                   <BrandedScene scene={project.illustration} alt={project.title} />

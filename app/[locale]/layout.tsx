@@ -1,3 +1,4 @@
+import { organizationId, pageLinks, siteUrl } from '@/lib/seo';
 import type { Metadata } from "next";
 import { Inter_Tight, Newsreader } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -30,13 +31,11 @@ const serif = Newsreader({
   adjustFontFallback: false,
 });
 
-const siteUrl = "https://www.islandtoweruae.ae";
-const siteName = "Island Tower Electro Mechanical Works LLC";
+
+const siteName = "Island Tower Electromechanical Works LLC";
 const FOUNDED_YEAR = 2003;
-const yearsInOperation = new Date().getFullYear() - FOUNDED_YEAR;
-const siteDescription = `District cooling and chilled water network specialist in the UAE since ${FOUNDED_YEAR}, with MEP building services and RTA-approved infrastructure works. ISO 9001, 14001 and 45001 certified.`;
-const siteDescriptionAr =
-  "متخصصون في التبريد المركزي وشبكات المياه المبردة في الإمارات منذ 2003، مع خدمات كهروميكانيكية متكاملة للمباني. معتمدون من هيئة الطرق والمواصلات وحاصلون على شهادات ISO 9001 و14001 و45001.";
+const siteDescription = "Island Tower builds district cooling networks, installs MEP systems and carries out chilled water flushing and road utility works in Dubai and across the UAE.";
+const siteDescriptionAr = "تنفذ جزيرة البرج شبكات تبريد المناطق وأعمال غسل أنابيب المياه المبردة والأنظمة الكهروميكانيكية ومرافق الطرق في دبي وسائر الإمارات.";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -61,47 +60,19 @@ export async function generateMetadata({
       template: `%s | ${isAr ? "جزيرة البرج" : "Island Tower"}`,
     },
     description,
-    keywords: [
-      "Island Tower",
-      "Island Tower Electro Mechanical Works",
-      "district cooling contractor Dubai",
-      "chilled water network contractor UAE",
-      "chilled water flushing Dubai",
-      "chilled water flushing UAE",
-      "hot tapping chilled water Dubai",
-      "ETS installation Dubai",
-      "electro mechanical works Dubai",
-      "MEP contractor UAE",
-      "MEP contractor Dubai",
-      "RTA approved contractor Dubai",
-      "civil engineering Dubai",
-      "infrastructure contractor UAE",
-      "EPC contractor Saudi Arabia",
-      "water treatment contractor UAE",
-      "MEP engineering Riyadh",
-      "district cooling plants contracting Dubai",
-      "water pipelines and stations contracting UAE",
-      "steel constructions contracting Dubai",
-      "ISO certified contractor UAE",
-    ],
-    applicationName: siteName,
-    authors: [{ name: siteName }],
+    keywords: isAr
+      ? ["مقاول تبريد المناطق في دبي", "شبكات المياه المبردة", "مقاول أعمال كهروميكانيكية في الإمارات", "البنية التحتية للطرق"]
+      : ["district cooling contractor Dubai", "chilled water networks UAE", "MEP contractor Dubai", "road utility works UAE"],
     icons: {
       // the tab icon small (2.5 KB); the full-size mark for home screens
       icon: [{ url: "/images/favicon-64.png", sizes: "64x64", type: "image/png" }],
       apple: "/images/favicon.png",
     },
-    alternates: {
-      canonical: isAr ? "/ar" : "/",
-      languages: {
-        en: "/",
-        ar: "/ar",
-      },
-    },
+    alternates: pageLinks("/", locale),
     openGraph: {
       type: "website",
-      locale: isAr ? "ar_AE" : "en_US",
-      url: isAr ? `${siteUrl}/ar` : siteUrl,
+      locale: isAr ? "ar_AE" : "en_AE",
+      url: pageLinks("/", locale).canonical,
       siteName,
       title,
       description,
@@ -135,6 +106,8 @@ export async function generateMetadata({
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "GeneralContractor",
+  "@id": organizationId,
+  foundingDate: String(FOUNDED_YEAR),
   name: siteName,
   alternateName: "Island Tower",
   url: siteUrl,
@@ -146,6 +119,7 @@ const organizationJsonLd = {
   address: [
     {
       "@type": "PostalAddress",
+      streetAddress: "Flat 217, Damascus Street",
       addressLocality: "Dubai",
       addressCountry: "AE",
     },
@@ -159,15 +133,10 @@ const organizationJsonLd = {
   sameAs: [
     "https://www.linkedin.com/company/island-tower-electromech/posts/",
   ],
-  makesOffer: [
-    "MEP Engineering",
-    "Infrastructure",
-    "Civil Works",
-    "Energy & Water",
-    "Chemical Facilities",
-    "Water Treatment",
-    "Research & Development",
-  ],
+  makesOffer: ["District cooling networks", "Chilled water flushing", "MEP services", "Road utility works"].map(name => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name, url: siteUrl + "/services" },
+  })),
 };
 
 export default async function LocaleLayout({

@@ -11,12 +11,16 @@ import { Label } from '@/components/home/ui';
 import { FRAME, HERO_CLIP, useReducedMotion } from '@/components/era/kit';
 
 export default function ScatterHero({
-  label, title, line, linkLabel, linkHref, startPaused = false, playbackLabels, video, phoneVideo, poster, portraitPoster, avif = false, image, imagePosition = 'center', compact = false, headingClassName,
+  label, title, line, linkLabel, linkHref, startPaused = false, playbackLabels, video, phoneVideo, poster, portraitPoster, avif = false, image, imagePosition = 'center', compact = false, headingClassName, hideTitle = false, fullBleed = false,
 }: { label: string; title: string; line?: string; linkLabel?: string; linkHref?: string; startPaused?: boolean; playbackLabels?: { play: string; pause: string; duration: string }; video?: string;
   // a smaller cut of the film for phones
   phoneVideo?: string; poster?: string; portraitPoster?: string;
   // the posters also exist as .avif beside the originals: lighter, same look
-  avif?: boolean; image?: string; imagePosition?: string; compact?: boolean; headingClassName?: string }) {
+  avif?: boolean; image?: string; imagePosition?: string; compact?: boolean; headingClassName?: string;
+  // keep the h1 for readers and search, but show only the film
+  hideTitle?: boolean;
+  // edge to edge: no inset frame or rounded corners, lighter shade
+  fullBleed?: boolean }) {
   const toAvif = (src: string) => src.replace(/\.\w+$/, '.avif');
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
@@ -44,6 +48,15 @@ export default function ScatterHero({
       if (portraitPoster && cover?.naturalWidth) player.poster = cover.currentSrc;
       observer.observe(player);
     }
+    // the section, not the film: the film drifts with the parallax
+    const section = controlled ? ref.current : null;
+    const watcher = section ? new IntersectionObserver(([entry]) => {
+      if (!paused && entry.intersectionRatio < 0.5) {
+        player.pause();
+        setPaused(true);
+      }
+    }, { threshold: [0, 0.5] }) : null;
+    if (section && watcher) watcher.observe(section);
     if (cover && !cover.complete && !controlled) {
       cover.decode().then(observe, observe);
     } else {
@@ -52,6 +65,7 @@ export default function ScatterHero({
     return () => {
       active = false;
       observer.disconnect();
+      watcher?.disconnect();
     };
   }, [paused, reduce, video, startPaused, controlled, portraitPoster]);
   const wide = useWideViewport();
@@ -62,7 +76,7 @@ export default function ScatterHero({
 
   return (
     <section ref={ref} className="bg-white">
-      <div className={`relative isolate overflow-clip bg-foreground text-white ${HERO_CLIP}`}>
+      <div className={`relative isolate overflow-clip bg-foreground text-white ${fullBleed ? '' : HERO_CLIP}`}>
         <motion.div className="absolute inset-0 -z-20" style={reduce ? undefined : { y, scale }}>
           {portraitPoster && poster ? (
             <picture>
@@ -86,11 +100,11 @@ export default function ScatterHero({
             </video>
           )}
         </motion.div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
+        <div className={`absolute inset-0 -z-10 bg-gradient-to-t ${fullBleed ? 'from-black/45 via-transparent to-black/10' : 'from-black/85 via-black/35 to-black/20'}`} />
         <div className={`${FRAME} min-h-[100svh] flex flex-col justify-end pt-32 ${controlled ? 'pb-28 md:pb-[max(7rem,13svh)]' : 'pb-10 md:pb-14 gap-10 md:gap-[5svh]'}`}>
           <motion.div style={reduce ? undefined : { y: lift }}>
             <Label light>{label}</Label>
-            <h1 className={`mt-6 font-deco uppercase font-light tracking-[-0.035em] leading-[0.95] rtl:leading-[1.3] ${headingClassName ?? (compact ? 'text-[11vw] md:text-[min(8vw,13svh)]' : 'text-[15vw] md:text-[min(10.5vw,15svh)] md:rtl:text-[min(10vw,12svh)]')}`}>
+            <h1 className={hideTitle ? 'sr-only' : `mt-6 font-deco uppercase font-light tracking-[-0.035em] leading-[0.95] rtl:leading-[1.3] ${headingClassName ?? (compact ? 'text-[11vw] md:text-[min(8vw,13svh)]' : 'text-[15vw] md:text-[min(10.5vw,15svh)] md:rtl:text-[min(10vw,12svh)]')}`}>
               {title.split('|').map((part, i, parts) => (
                 <span key={i} className={`block ${flow.heading}`}>{part.trim() + (i < parts.length - 1 ? ' ' : '')}</span>
               ))}

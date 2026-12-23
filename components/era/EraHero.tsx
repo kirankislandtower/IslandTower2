@@ -24,21 +24,42 @@ const WIDE = '/images/scenes/daylight.webp';
 
 export default function EraHero() {
   const [opening, setOpening] = useState(true);
-  const [desktop, setDesktop] = useState(false);
-  useEffect(() => setDesktop(window.matchMedia('(min-width: 768px)').matches), []);
   const dismiss = useCallback(() => setOpening(false), []);
-  const showMedia = desktop || !opening;
+  // The 3D city and the film wait for the intro (so it plays smoothly) and,
+  // where there is none (phones), for the page to finish loading and the
+  // browser to be idle: the poster photograph covers until then
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    let idle = 0;
+    const go = () => {
+      idle = typeof window.requestIdleCallback === 'function'
+        ? window.requestIdleCallback(() => setSettled(true), { timeout: 2500 })
+        : window.setTimeout(() => setSettled(true), 1200);
+    };
+    if (document.readyState === 'complete') go();
+    else window.addEventListener('load', go, { once: true });
+    return () => {
+      window.removeEventListener('load', go);
+      if (typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idle);
+      clearTimeout(idle);
+    };
+  }, []);
+  const showMedia = !opening && settled;
+  // the intro marker (see opening.module.css) goes when Home does
+  useEffect(() => () => { delete document.documentElement.dataset.intro; }, []);
   return (
     <>
       <link rel="preload" as="image" href={PORTRAIT} media={PHONE} fetchPriority="high" />
       <link rel="preload" as="image" href={WIDE} media={`not all and ${PHONE}`} fetchPriority="high" />
       {opening && <Opening onDismiss={dismiss} />}
-      <HeroScene showMedia={showMedia} />
+      <HeroScene showMedia={showMedia} film={showMedia} />
     </>
   );
 }
 
-function HeroScene({ showMedia }: { showMedia: boolean }) {
+// film: the video is only requested once the intro has finished; the
+// poster photograph is there from the first paint, and stays if it fails
+function HeroScene({ showMedia, film }: { showMedia: boolean; film: boolean }) {
   const t = useTranslations('Era.hero');
   const reduce = useReducedMotion();
   const track = useRef<HTMLElement>(null);
@@ -65,15 +86,15 @@ function HeroScene({ showMedia }: { showMedia: boolean }) {
     (arabic ? [line] : Array.from(line)).map((char, i) =>
       char === ' ' ? ' ' : <Glyph key={i} text={char} index={base + i} progress={scrollYProgress} />);
   useEffect(() => {
-    const film = video.current;
-    if (!film || reduce) return;
+    const player = video.current;
+    if (!player || reduce) return;
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) film.play().catch(() => {});
-      else film.pause();
+      if (entry.isIntersecting) player.play().catch(() => {});
+      else player.pause();
     });
-    observer.observe(film);
-    return () => { observer.disconnect(); film.pause(); };
-  }, [reduce, showMedia]);
+    observer.observe(player);
+    return () => { observer.disconnect(); player.pause(); };
+  }, [reduce, film]);
   const rule = useTransform(scrollYProgress, [0, 0.75], [0.38, 1]);
 
   function nextSection() {
@@ -117,7 +138,7 @@ function HeroScene({ showMedia }: { showMedia: boolean }) {
             <img src={WIDE} alt="" fetchPriority="high" width={1920} height={1080}
               className="absolute inset-0 w-full h-full object-cover object-[64%_center]" />
           </picture>
-          {showMedia && !reduce && (
+          {film && !reduce && (
             <video ref={video} aria-hidden="true" muted loop playsInline preload="none"
               className="absolute inset-0 w-full h-full object-cover object-[64%_center]">
               <source src="/videos/daylight-portrait.mp4" media={PHONE} type="video/mp4" />

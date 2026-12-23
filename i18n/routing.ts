@@ -15,6 +15,8 @@ export const routing = defineRouting({
   // canonical URL stability - keep every route's language tied purely to
   // its URL, never to a cookie or browser header.
   localeDetection: false,
+  // Page metadata supplies the public canonical and language URLs.
+  alternateLinks: false,
 });
 
 export type Locale = (typeof routing.locales)[number];

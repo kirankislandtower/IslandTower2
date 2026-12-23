@@ -117,7 +117,7 @@ export default function DistrictStory({ label, title, steps, legend }: { label: 
                   animate={{ opacity: i === active ? 1 : 0, y: i === active ? 0 : 8 }}
                   transition={{ duration: 0.45 }}
                 >
-                  <span className="font-mono text-[12px] text-accent" dir="ltr">0{i + 1} / 04</span>
+                  <span className="font-mono text-[12px] text-[#c81620]" dir="ltr">0{i + 1} / 04</span>
                   <p className={`${LIGHT} mt-1 text-[24px] leading-[1.1]`}>{s.title}</p>
                   <p className="mt-2 text-[15px] leading-[1.55] font-medium text-foreground/70">{s.text}</p>
                 </motion.div>
@@ -149,7 +149,7 @@ function StepList({ steps, active }: { steps: Step[]; active: number }) {
         const done = active >= 0 && i < active;
         return (
           <li key={s.title} className="relative border-b border-foreground/15 py-4 lg:py-5 grid grid-cols-[2.75rem_1fr] gap-x-2">
-            <span className={`pt-1 font-mono text-[12px] tabular-nums transition-colors duration-500 ${on ? 'text-accent' : 'text-foreground/35'}`} dir="ltr">0{i + 1}</span>
+            <span className={`pt-1 font-mono text-[12px] tabular-nums transition-colors duration-500 ${on ? 'text-[#c81620]' : 'text-foreground/65'}`} dir="ltr">0{i + 1}</span>
             <div>
               <p className={`${LIGHT} text-[22px] lg:text-[24px] leading-[1.1] transition-colors duration-500 ${on ? 'text-foreground' : done ? 'text-foreground/55' : 'text-foreground/30'}`}>{s.title}</p>
               <div className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${on ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>

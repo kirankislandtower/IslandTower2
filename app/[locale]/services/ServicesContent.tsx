@@ -18,7 +18,8 @@ import { projects as allProjects, localizeProject, type Locale } from '@/lib/pro
 // the banner (the headline in three lines over a plant-room photograph),
 // one plain statement set large, district cooling as a numbered index with
 // a framed photograph beside it after a scroll-told drawing of the network, MEP as
-// paired photographs on dark ground, our own equipment carrying its figures, the
+// paired photographs on dark ground, infrastructure (the civil works under
+// the road) as a second index, our own equipment carrying its figures, the
 // recent work, and the form.
 const RELATED_SLUGS = [
   'jumeirah-village-triangle-district-cooling-phase-3',
@@ -57,19 +58,26 @@ function Heading({ label, title, light = false }: { label: string; title: string
   );
 }
 
-export default function ServicesContent() {
+export default function ServicesContent({ children }: { children: React.ReactNode }) {
   const t = useTranslations('ServicesPage');
   const p = useTranslations('Pages');
   const pd = useTranslations('ProjectDetail');
   const locale = useLocale() as Locale;
 
   const dc = [
-    { title: t('dc4Title'), desc: t('dc4Desc'), img: '/images/project-illustrations/shindagha-pipe-trench-shoring.webp' },
     { title: t('s1Title'), desc: t('s1Desc'), img: '/images/scenes/pipe-joint-sealing.webp' },
     { title: t('dc2Title'), desc: t('dc2Desc'), img: '/images/scenes/flushing.webp' },
     { title: t('dc3Title'), desc: t('dc3Desc'), img: '/images/scenes/connection.webp' },
     { title: t('dc5Title'), desc: t('dc5Desc'), img: '/images/scenes/plant.webp' },
     { title: t('dc6Title'), desc: t('dc6Desc'), img: '/images/project-illustrations/weld-inspection-tecom.webp' },
+  ];
+  // Infrastructure: the civil works under the road (from the Infrastructure page)
+  const infra = [
+    { title: t('dc4Title'), desc: t('dc4Desc'), img: '/images/project-illustrations/shindagha-pipe-trench-shoring.webp' },
+    { title: t('infra2'), img: '/images/project-illustrations/rta-shindagha-valve-chamber.webp' },
+    { title: t('infra3'), img: '/images/scenes/mains.webp' },
+    { title: t('infra4'), img: '/images/project-illustrations/difc-trial-pit-excavation.webp' },
+    { title: t('infra5'), img: '/images/project-illustrations/utility-tunnel-corridor.webp' },
   ];
   const mep = [
     { title: t('s3Title'), desc: t('s3Desc'), span: 'lg:col-span-7', img: '/images/scenes/pump.webp' },
@@ -102,7 +110,6 @@ export default function ServicesContent() {
         portraitPoster="/images/services-poster-phone.jpg"
         avif
         video="/videos/services-1080.mp4"
-        phoneVideo="/videos/services-720.mp4"
         compact
       />
 
@@ -168,6 +175,17 @@ export default function ServicesContent() {
         </div>
       </section>
 
+      {/* Infrastructure: the third pillar, the civil works under the road */}
+      <section id="infrastructure" className={`${GUTTER} pt-28 md:pt-44 pb-4 md:pb-6 scroll-mt-0`}>
+        <div className="grid lg:grid-cols-2 gap-8 items-end">
+          <Heading label={t('infraEyebrow')} title={t('infraHeadline')} />
+          <Rise delay={0.1}><p className="text-[16px] md:text-[17px] leading-[1.6] font-medium text-foreground/75 max-w-[52ch]">{t('infraDescription')}</p></Rise>
+        </div>
+        <div className="mt-14 md:mt-20">
+          <ServiceIndex items={infra} />
+        </div>
+      </section>
+
       {/* Our own equipment */}
       <section className={`${GUTTER} py-28 md:py-44`}>
         <div className="grid lg:grid-cols-2 gap-8 items-end">
@@ -207,6 +225,7 @@ export default function ServicesContent() {
             </Rise>
           ))}
         </div>
+        {children}
       </section>
 
       <LetsTalk />

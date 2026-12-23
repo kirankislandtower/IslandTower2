@@ -76,8 +76,8 @@ export const projects: Project[] = [
     location: { en: 'Dubai, UAE', ar: 'دبي، الإمارات العربية المتحدة' },
     category: { en: 'District Cooling', ar: 'التبريد المركزي' },
     description: {
-      en: 'Valve chamber construction and large-diameter GRP chilled water pipe installation for one of the largest district cooling contracts in our portfolio.',
-      ar: 'إنشاء غرف الصمامات وتركيب أنابيب المياه المبردة من الألياف الزجاجية كبيرة القطر، ضمن أحد أكبر عقود التبريد المركزي في أعمالنا.',
+      en: "Island Tower built valve chambers for Empower’s district cooling network in Jumeirah Village South, Dubai.",
+      ar: "أنشأت جزيرة البرج غرف الصمامات لشبكة تبريد المناطق التابعة لإمباور في جنوب قرية جميرا بدبي.",
     },
     image: '/images/project-illustrations/underground-pipe-trench.webp',
     gallery: [
@@ -88,8 +88,8 @@ export const projects: Project[] = [
     consultant: 'DAR Al-Handasah Consultants',
     contractValue: { en: 'AED 45 Million', ar: '45 مليون درهم إماراتي' },
     scope: {
-      en: 'Construction of valve chambers, and installation and commissioning of GRP chilled water pipe up to 1,400mm in diameter, for the Jumeirah Village South district cooling network.',
-      ar: 'إنشاء غرف الصمامات، وتركيب وتشغيل أنابيب المياه المبردة من الألياف الزجاجية بأقطار تصل إلى 1400 مم، لشبكة التبريد المركزي في قرية جميرا الجنوبية.',
+      en: "We installed and commissioned glass-reinforced plastic (GRP) chilled water pipes up to 1,400 mm in diameter.",
+      ar: "ركّبنا وشغّلنا أنابيب مياه مبردة من البلاستيك المقوّى بالألياف الزجاجية بأقطار تصل إلى 1,400 مم.",
     },
   },
   {
@@ -101,8 +101,8 @@ export const projects: Project[] = [
     location: { en: 'Dubai, UAE', ar: 'دبي، الإمارات العربية المتحدة' },
     category: { en: 'District Cooling', ar: 'التبريد المركزي' },
     description: {
-      en: 'Valve chamber construction and 1,200mm chilled water pipe installation for the third phase of the Jumeirah Village Triangle district cooling network.',
-      ar: 'إنشاء غرف الصمامات وتركيب أنابيب مياه مبردة بقطر 1200 مم للمرحلة الثالثة من شبكة التبريد المركزي لقرية جميرا المثلث.',
+      en: "Island Tower delivered phase three of Empower’s district cooling pipework in Jumeirah Village Triangle, Dubai.",
+      ar: "نفذت جزيرة البرج أعمال الأنابيب للمرحلة الثالثة من مشروع إمباور لتبريد المناطق في مثلث قرية جميرا بدبي.",
     },
     image: '/images/project-illustrations/jvt-tank-installation.webp',
     gallery: [],
@@ -111,8 +111,8 @@ export const projects: Project[] = [
     consultant: 'Jouzy Consultant Engineers',
     contractValue: { en: 'AED 20 Million', ar: '20 مليون درهم إماراتي' },
     scope: {
-      en: 'Construction of valve chambers, and installation and commissioning of 1,200mm chilled water pipe, for phase three of the Jumeirah Village Triangle district cooling project.',
-      ar: 'إنشاء غرف الصمامات، وتركيب وتشغيل أنابيب مياه مبردة بقطر 1200 مم، للمرحلة الثالثة من مشروع التبريد المركزي لقرية جميرا المثلث.',
+      en: "Our crews built the valve chambers and installed and commissioned the 1,200 mm chilled water main.",
+      ar: "أنشأت فرقنا غرف الصمامات وركّبت وشغّلت خط المياه المبردة بقطر 1,200 مم.",
     },
   },
   {
@@ -121,8 +121,8 @@ export const projects: Project[] = [
     location: { en: 'Dubai, UAE', ar: 'دبي، الإمارات العربية المتحدة' },
     category: { en: 'District Cooling', ar: 'التبريد المركزي' },
     description: {
-      en: 'Supply, laying, testing, and commissioning of the chilled water network for Emaar\'s Dubai Beachfront development.',
-      ar: 'توريد وتمديد واختبار وتشغيل شبكة المياه المبردة لمشروع دبي بيتش فرونت التابع لإعمار.',
+      en: "Island Tower supplied and laid the chilled water network for Emaar’s Dubai Beachfront development.",
+      ar: "ورّدت جزيرة البرج ومدّت شبكة المياه المبردة لمشروع دبي بيتشفرونت التابع لإعمار.",
     },
     image: '/images/project-illustrations/utility-tunnel-corridor.webp',
     gallery: [],
@@ -131,8 +131,8 @@ export const projects: Project[] = [
     consultant: 'Allied Consultant Ltd',
     contractValue: { en: 'AED 18.39 Million', ar: '18.39 مليون درهم إماراتي' },
     scope: {
-      en: 'Supply, laying, testing, and commissioning of the chilled water network serving the Dubai Beachfront development.',
-      ar: 'توريد وتمديد واختبار وتشغيل شبكة المياه المبردة الخاصة بمشروع دبي بيتش فرونت.',
+      en: "The contract also covered network testing and commissioning, with Allied Consultant Ltd as project consultant.",
+      ar: "شمل العقد أيضاً اختبار الشبكة وتشغيلها، وتولت شركة Allied Consultant Ltd الاستشارات للمشروع.",
     },
   },
   {
@@ -142,8 +142,8 @@ export const projects: Project[] = [
     location: { en: 'Dubai, UAE', ar: 'دبي، الإمارات العربية المتحدة' },
     category: { en: 'District Cooling', ar: 'التبريد المركزي' },
     description: {
-      en: 'Chilled water network installation spanning five major Dubai developments — Dubai International Academic City, Dubai Land Residence Complex, DIFC, Dubai Science Park, and Tecom-A.',
-      ar: 'تركيب شبكة مياه مبردة تمتد عبر خمس مناطق تطوير رئيسية في دبي — مدينة دبي الأكاديمية الدولية، ومجمع دبي للاستثمار السكني، ومركز دبي المالي العالمي، وحديقة دبي للعلوم، وتيكوم-A.',
+      en: "Island Tower supplied, installed and commissioned chilled water networks for Empower across five districts in Dubai.",
+      ar: "ورّدت جزيرة البرج وركّبت وشغّلت شبكات المياه المبردة لإمباور في خمس مناطق بدبي.",
     },
     image: '/images/project-illustrations/difc-trial-pit-excavation.webp',
     gallery: [
@@ -156,8 +156,8 @@ export const projects: Project[] = [
     consultant: 'Khatib & Alami',
     contractValue: { en: 'AED 15 Million', ar: '15 مليون درهم إماراتي' },
     scope: {
-      en: 'Supplying, laying, testing, and commissioning chilled water networks across Dubai International Academic City (DIAC), Dubai Land Residence Complex (DLRC), Dubai International Financial Centre (DIFC), Dubai Science Park (DSP), and Tecom-A.',
-      ar: 'توريد وتمديد واختبار وتشغيل شبكات المياه المبردة في مدينة دبي الأكاديمية الدولية، ومجمع دبي للاستثمار السكني، ومركز دبي المالي العالمي، وحديقة دبي للعلوم، وتيكوم-A.',
+      en: "The work included network testing at Dubai International Academic City, Dubai Land Residence Complex, Dubai International Financial Centre, Dubai Science Park and Tecom-A.",
+      ar: "شملت الأعمال اختبار الشبكات في مدينة دبي الأكاديمية العالمية ومجمع دبي لاند السكني ومركز دبي المالي العالمي ومجمع دبي للعلوم وتيكوم أ.",
     },
   },
   {
@@ -166,8 +166,8 @@ export const projects: Project[] = [
     location: { en: 'Dubai, UAE', ar: 'دبي، الإمارات العربية المتحدة' },
     category: { en: 'District Cooling', ar: 'التبريد المركزي' },
     description: {
-      en: 'Construction and upgrade of chilled water piping networks and the semi-permanent cooling plant serving Dragon Mart.',
-      ar: 'إنشاء وتطوير شبكات أنابيب المياه المبردة ومحطة التبريد شبه الدائمة الخاصة بدراغون مارت.',
+      en: "Island Tower built chilled water pipelines and upgraded the semi-permanent cooling plant serving Dragon Mart in Dubai.",
+      ar: "أنشأت جزيرة البرج خطوط المياه المبردة وطوّرت محطة التبريد شبه الدائمة التي تخدم سوق التنين في دبي.",
     },
     image: '/images/project-illustrations/large-diameter-pipe-install.webp',
     gallery: [
@@ -179,8 +179,8 @@ export const projects: Project[] = [
     consultant: 'Empower',
     contractValue: { en: 'AED 14.6 Million', ar: '14.6 مليون درهم إماراتي' },
     scope: {
-      en: 'Construction, completion, and defects-liability-period maintenance of the chilled water piping networks and upgrade of the existing semi-permanent cooling plant, including dismantling of the legacy air-cooled chiller and primary pumps.',
-      ar: 'إنشاء وإتمام وصيانة شبكات أنابيب المياه المبردة خلال فترة ضمان العيوب، وتطوير محطة التبريد شبه الدائمة القائمة، بما في ذلك تفكيك المبرد الهوائي والمضخات الأساسية القديمة.',
+      en: "The team dismantled the existing air-cooled chiller and primary pumps. The contract included network maintenance during the defects liability period.",
+      ar: "فكّك الفريق المبرّد الهوائي والمضخات الأولية القائمة. وشمل العقد صيانة الشبكة خلال فترة ضمان العيوب.",
     },
   },
   {
@@ -190,8 +190,8 @@ export const projects: Project[] = [
     location: { en: 'Abu Dhabi, UAE', ar: 'أبوظبي، الإمارات العربية المتحدة' },
     category: { en: 'MEP Engineering', ar: 'الهندسة الكهروميكانيكية' },
     description: {
-      en: 'Steam piping installation and commissioning, up to 900mm in diameter, for Cleveland Clinic Abu Dhabi.',
-      ar: 'تركيب وتشغيل أنابيب البخار بأقطار تصل إلى 900 مم لمستشفى كليفلاند كلينك أبوظبي.',
+      en: "Island Tower installed and commissioned steam piping at Cleveland Clinic Abu Dhabi for Mubadala.",
+      ar: "ركّبت جزيرة البرج وشغّلت أنابيب البخار في كليفلاند كلينك أبوظبي لصالح مبادلة.",
     },
     image: '/images/project-illustrations/mep-corridor-interior.webp',
     gallery: [],
@@ -200,8 +200,8 @@ export const projects: Project[] = [
     consultant: 'AECOM / JACOBS',
     contractValue: { en: 'AED 5.2 Million', ar: '5.2 مليون درهم إماراتي' },
     scope: {
-      en: 'Steam piping installation and commissioning works, up to 900mm in diameter, at Cleveland Clinic Abu Dhabi.',
-      ar: 'أعمال تركيب وتشغيل أنابيب البخار بأقطار تصل إلى 900 مم في مستشفى كليفلاند كلينك أبوظبي.',
+      en: "The installation included pipes up to 900 mm in diameter. AECOM and Jacobs were the project consultants.",
+      ar: "وصل قطر الأنابيب إلى 900 مم، وتولت شركتا إيكوم وجاكوبس الاستشارات للمشروع.",
     },
   },
   {
@@ -211,8 +211,8 @@ export const projects: Project[] = [
     location: { en: 'Dubai, UAE', ar: 'دبي، الإمارات العربية المتحدة' },
     category: { en: 'Infrastructure', ar: 'البنية التحتية' },
     description: {
-      en: 'Chilled water network works for the Al Shindagha Corridor double-deck road improvement on Corniche Street, for the RTA.',
-      ar: 'أعمال شبكة المياه المبردة لتحسين طريق شارع الكورنيش المزدوج الطوابق ضمن ممر الشندغة، لصالح هيئة الطرق والمواصلات.',
+      en: "Island Tower delivered the chilled water network for the RTA’s Al Shindagha Corridor Phase 2D road improvements in Dubai.",
+      ar: "نفذت جزيرة البرج شبكة المياه المبردة لهيئة الطرق والمواصلات ضمن المرحلة الثانية «د» من تطوير محور الشندغة بدبي.",
     },
     image: '/images/project-illustrations/rta-shindagha-valve-chamber.webp',
     gallery: [
@@ -224,8 +224,8 @@ export const projects: Project[] = [
     consultant: 'Parsons',
     contractValue: { en: 'AED 4 Million', ar: '4 ملايين درهم إماراتي' },
     scope: {
-      en: 'Supplying, laying, testing, and commissioning of chilled water network for the R1013/2D improvement of Al Shindagha Corridor Phase 2D, a double-deck road project on Corniche Street.',
-      ar: 'توريد وتمديد واختبار وتشغيل شبكة المياه المبردة لمشروع تحسين ممر الشندغة المرحلة 2D، وهو مشروع طريق مزدوج الطوابق على شارع الكورنيش.',
+      en: "The R1013/2D package covered supply, pipe laying, testing and commissioning along the double-deck road on Corniche Street.",
+      ar: "شملت الحزمة R1013/2D توريد الأنابيب ومدّها واختبار الشبكة وتشغيلها على امتداد الطريق ذي المستويين في شارع الكورنيش.",
     },
   },
   {
@@ -234,8 +234,8 @@ export const projects: Project[] = [
     location: { en: 'Dubai, UAE', ar: 'دبي، الإمارات العربية المتحدة' },
     category: { en: 'MEP Engineering', ar: 'الهندسة الكهروميكانيكية' },
     description: {
-      en: 'Fresh air plant room installation works for Dubai Airport Terminal C3.',
-      ar: 'أعمال تركيب غرفة محطة الهواء النقي لمبنى المطار C3 في دبي.',
+      en: "Island Tower carried out the fresh air plant room installation at Dubai Airport Terminal C3.",
+      ar: "نفذت جزيرة البرج أعمال تركيب غرفة محطة الهواء النقي في مبنى C3 بمطار دبي.",
     },
     image: '/images/project-illustrations/tunnel-piping-run.webp',
     gallery: [],
@@ -244,8 +244,8 @@ export const projects: Project[] = [
     consultant: 'DAR / ADPi',
     contractValue: { en: 'AED 800,000', ar: '800,000 درهم إماراتي' },
     scope: {
-      en: 'Fresh air plant room installation works at Dubai Airport Terminal C3.',
-      ar: 'أعمال تركيب غرفة محطة الهواء النقي في مبنى المطار C3 بدبي.',
+      en: "DAAC was the client for the AED 800,000 package, with DAR and ADPi as consultants.",
+      ar: "بلغت قيمة العقد مع DAAC نحو 800 ألف درهم، وتولت DAR وADPi الاستشارات للمشروع.",
     },
   },
   {
@@ -254,8 +254,8 @@ export const projects: Project[] = [
     location: { en: 'Dubai, UAE', ar: 'دبي، الإمارات العربية المتحدة' },
     category: { en: 'MEP Engineering', ar: 'الهندسة الكهروميكانيكية' },
     description: {
-      en: 'ETS room installation and associated chilled water piping works for DAMAC\'s Vantage Tower.',
-      ar: 'تركيب غرفة ETS وأعمال أنابيب المياه المبردة المرتبطة بها لبرج فانتاج التابع لداماك.',
+      en: "Island Tower installed the energy transfer station (ETS) room for DAMAC’s Vantage Tower in Dubai.",
+      ar: "ركّبت جزيرة البرج غرفة محطة نقل الطاقة في برج فانتاج التابع لداماك في دبي.",
     },
     image: '/images/project-illustrations/rooftop-piping-install.webp',
     gallery: [],
@@ -264,8 +264,8 @@ export const projects: Project[] = [
     consultant: 'Engineering Consortium',
     contractValue: { en: 'AED 150,000', ar: '150,000 درهم إماراتي' },
     scope: {
-      en: 'ETS room installation and related chilled water piping works at Vantage Tower.',
-      ar: 'تركيب غرفة ETS وأعمال أنابيب المياه المبردة ذات الصلة في برج فانتاج.',
+      en: "Our scope included the chilled water pipes connecting the station to the building’s cooling system.",
+      ar: "شملت الأعمال أنابيب المياه المبردة التي تصل المحطة بنظام تبريد المبنى.",
     },
   },
   {
@@ -274,8 +274,8 @@ export const projects: Project[] = [
     location: { en: 'Dubai, UAE', ar: 'دبي، الإمارات العربية المتحدة' },
     category: { en: 'MEP Engineering', ar: 'الهندسة الكهروميكانيكية' },
     description: {
-      en: 'Fabrication and installation of industrial process piping, including insulated pipe runs, valve assemblies, and pressure vessels, at the Green Field facility in Dubai.',
-      ar: 'تصنيع وتركيب أنابيب العمليات الصناعية، بما يشمل خطوط الأنابيب المعزولة، ومجموعات الصمامات، وأوعية الضغط، في منشأة جرين فيلد بدبي.',
+      en: "Island Tower fabricated, installed and tested industrial process piping at the Green Field facility in Dubai.",
+      ar: "صنعت جزيرة البرج وركّبت واختبرت أنابيب العمليات الصناعية في منشأة غرين فيلد بدبي.",
     },
     image: '/images/project-illustrations/green-field-plant-piping.webp',
     gallery: [
@@ -285,8 +285,8 @@ export const projects: Project[] = [
     ],
     tier: 'other',
     scope: {
-      en: 'Fabrication, installation, and testing of industrial process piping systems — including insulated pipework, valve assemblies, and pressure vessels — for the Green Field facility.',
-      ar: 'تصنيع وتركيب واختبار أنظمة أنابيب العمليات الصناعية — بما يشمل الأنابيب المعزولة، ومجموعات الصمامات، وأوعية الضغط — لمنشأة جرين فيلد.',
+      en: "The system included insulated pipe runs, valve assemblies and pressure vessels.",
+      ar: "شمل النظام خطوط أنابيب معزولة ومجموعات صمامات وأوعية ضغط.",
     },
   },
   {
@@ -295,8 +295,8 @@ export const projects: Project[] = [
     location: { en: 'Abu Dhabi, UAE', ar: 'أبوظبي، الإمارات العربية المتحدة' },
     category: { en: 'Flushing', ar: 'غسيل المياه المبردة' },
     description: {
-      en: 'Rooftop chilled water flushing works for a development on Saadiyat Island, Abu Dhabi.',
-      ar: 'أعمال غسيل المياه المبردة على سطح مبنى ضمن مشروع تطوير في جزيرة السعديات، أبوظبي.',
+      en: "Island Tower flushed the chilled water system for a development on Saadiyat Island in Abu Dhabi.",
+      ar: "غسلت جزيرة البرج نظام المياه المبردة في مشروع بجزيرة السعديات في أبوظبي.",
     },
     image: '/images/project-illustrations/saadiyat-flushing-equipment.webp',
     gallery: [
@@ -306,8 +306,8 @@ export const projects: Project[] = [
     ],
     tier: 'other',
     scope: {
-      en: 'Chilled water flushing and treatment works for rooftop plant equipment at a Saadiyat Island development.',
-      ar: 'أعمال غسيل ومعالجة المياه المبردة لمعدات المحطة على سطح المبنى في مشروع بجزيرة السعديات.',
+      en: "The work focused on the rooftop plant equipment and included water treatment.",
+      ar: "تركزت الأعمال على معدات المحطة فوق سطح المبنى وشملت معالجة المياه.",
     },
   },
   {
@@ -316,15 +316,15 @@ export const projects: Project[] = [
     location: { en: 'Dubai, UAE', ar: 'دبي، الإمارات العربية المتحدة' },
     category: { en: 'MEP Engineering', ar: 'الهندسة الكهروميكانيكية' },
     description: {
-      en: 'Replacement of chilled water pumps and associated insulated piping within an existing plant room.',
-      ar: 'استبدال مضخات المياه المبردة وأعمال الأنابيب المعزولة المرتبطة بها داخل غرفة محطة قائمة.',
+      en: "Island Tower replaced chilled water pumps in an operating plant room in Dubai.",
+      ar: "استبدلت جزيرة البرج مضخات المياه المبردة في غرفة محطة عاملة بدبي.",
     },
     image: '/images/project-illustrations/chilled-water-pump-replacement.webp',
     gallery: [],
     tier: 'other',
     scope: {
-      en: 'Removal and replacement of chilled water pumps, motors, and associated insulated piping within an operational plant room, minimizing disruption to ongoing building operations.',
-      ar: 'إزالة واستبدال مضخات المياه المبردة والمحركات وأعمال الأنابيب المعزولة المرتبطة بها داخل غرفة محطة تشغيلية، مع تقليل التأثير على عمليات المبنى الجارية.',
+      en: "The team also removed and replaced the motors and insulated pipework while the building remained in use.",
+      ar: "أزال الفريق أيضاً المحركات والأنابيب المعزولة واستبدلها مع استمرار استخدام المبنى.",
     },
   },
   {
@@ -336,16 +336,16 @@ export const projects: Project[] = [
     location: { en: 'Abu Dhabi, UAE', ar: 'أبوظبي، الإمارات العربية المتحدة' },
     category: { en: 'District Cooling', ar: 'التبريد المركزي' },
     description: {
-      en: 'Chilled water network installation delivered directly for Abu Dhabi Airport over a two-year contract.',
-      ar: 'تركيب شبكة المياه المبردة بشكل مباشر لمطار أبوظبي على مدى عقد استمر عامين.',
+      en: "Abu Dhabi Airport contracted Island Tower directly to install the chilled water network serving the airport building.",
+      ar: "تعاقد مطار أبوظبي مباشرة مع جزيرة البرج لتركيب شبكة المياه المبردة التي تخدم مبنى المطار.",
     },
     image: '/images/project-illustrations/excavation-team-trench.webp',
     gallery: [],
     tier: 'core',
     client: 'Abu Dhabi Airport',
     scope: {
-      en: 'Installation and commissioning of the chilled water network (CHWN) serving the airport building, from October 2010 to October 2012.',
-      ar: 'تركيب وتشغيل شبكة المياه المبردة الخاصة بمبنى المطار، من أكتوبر 2010 حتى أكتوبر 2012.',
+      en: "The two-year package ran from October 2010 to October 2012 and included commissioning the network.",
+      ar: "امتد العقد عامين من أكتوبر 2010 إلى أكتوبر 2012 وشمل تشغيل الشبكة.",
     },
   },
   {
@@ -357,8 +357,8 @@ export const projects: Project[] = [
     location: { en: 'Abu Dhabi, UAE', ar: 'أبوظبي، الإمارات العربية المتحدة' },
     category: { en: 'District Cooling', ar: 'التبريد المركزي' },
     description: {
-      en: 'Chilled water network installation, pipe fabrication, welding, and flushing works delivered for the Presidential Palace in Abu Dhabi across multiple contract phases.',
-      ar: 'أعمال تركيب شبكة المياه المبردة وتصنيع الأنابيب واللحام والتنظيف المنفذة للقصر الرئاسي في أبوظبي على مراحل تعاقدية متعددة.',
+      en: "Island Tower installed the chilled water network at the Presidential Palace in Abu Dhabi in 2013.",
+      ar: "ركّبت جزيرة البرج شبكة المياه المبردة في قصر الرئاسة بأبوظبي عام 2013.",
     },
     image: '/images/project-illustrations/steel-structure-piping.webp',
     gallery: [],
@@ -366,8 +366,8 @@ export const projects: Project[] = [
     client: 'Presidential Palace',
     consultant: 'Drake & Scull International',
     scope: {
-      en: 'Chilled water network installation (2013), followed by pipe fabrication, welding, and flushing works carried out under the main contractor across later phases.',
-      ar: 'تركيب شبكة المياه المبردة (2013)، تلتها أعمال تصنيع الأنابيب واللحام والتنظيف المنفذة تحت إشراف المقاول الرئيسي في مراحل لاحقة.',
+      en: "In later phases, our crews fabricated and welded pipework and flushed the system under the main contractor.",
+      ar: "في المراحل اللاحقة، صنعت فرقنا الأنابيب ولحمتها وغسلت النظام تحت إشراف المقاول الرئيسي.",
     },
   },
   {
@@ -380,16 +380,16 @@ export const projects: Project[] = [
     location: { en: 'Abu Dhabi, UAE', ar: 'أبوظبي، الإمارات العربية المتحدة' },
     category: { en: 'Flushing', ar: 'غسيل المياه المبردة' },
     description: {
-      en: "Chilled water piping system flushing for the Midfield Terminal Building, now Zayed International Airport, delivered as part of the main contractor's construction team.",
-      ar: 'تنظيف شبكة أنابيب المياه المبردة لمبنى ميدفيلد الطرفي، المعروف حالياً بمطار زايد الدولي، ضمن فريق المقاول الرئيسي للمشروع.',
+      en: "Island Tower flushed the chilled water piping at Abu Dhabi’s Midfield Terminal, now part of Zayed International Airport.",
+      ar: "غسلت جزيرة البرج أنابيب المياه المبردة في مبنى المطار الأوسط بأبوظبي، وهو اليوم جزء من مطار زايد الدولي.",
     },
     image: '/images/project-illustrations/rooftop-cooling-equipment.webp',
     gallery: [],
     tier: 'core',
     client: 'TCA JV (Arabtec / CCC / TAV)',
     scope: {
-      en: 'Flushing of the chilled water piping system for the Midfield Terminal Building general contract, approved for full compliance with project specifications.',
-      ar: 'تنظيف شبكة أنابيب المياه المبردة ضمن عقد مبنى ميدفيلد الطرفي العام، بعد اعتماد المطابقة الكاملة لمواصفات المشروع.',
+      en: "The work formed part of the main construction contract with TCA JV, a joint venture of Arabtec, CCC and TAV.",
+      ar: "نُفذت الأعمال ضمن عقد الإنشاء الرئيسي مع ائتلاف TCA JV الذي يضم أرابتك وCCC وTAV.",
     },
   },
 ];

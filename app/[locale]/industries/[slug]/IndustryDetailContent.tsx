@@ -31,7 +31,7 @@ function Detail({ industry }: { industry: LocalizedIndustry }) {
       <section className={`${GUTTER} pt-28 md:pt-36`}>
         <div className="grid md:grid-cols-2 gap-8 md:gap-10 items-stretch">
           <div className="flex flex-col justify-center pt-8 md:pt-0">
-            <Link href="/services" className="inline-flex w-fit items-center gap-2 text-[13px] font-medium text-foreground/60 hover:text-foreground transition-colors focus-ring">
+            <Link href="/services#sectors" className="inline-flex w-fit items-center gap-2 text-[13px] font-medium text-foreground/60 hover:text-foreground transition-colors focus-ring">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="rtl:-scale-x-100"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>
               {t('allIndustries')}
             </Link>
@@ -47,11 +47,11 @@ function Detail({ industry }: { industry: LocalizedIndustry }) {
 
       <section className={`${GUTTER} py-28 md:py-44`}>
         <div className="grid md:grid-cols-2 gap-10">
-          <Rise><Label>{t('overview')}</Label></Rise>
+          <Rise><h2><Label>{t('overview')}</Label></h2></Rise>
           <Rise delay={0.04}><p className="text-[20px] md:text-[22px] leading-[1.4] font-medium max-w-[580px]">{industry.overview}</p></Rise>
         </div>
         <div className="mt-16 border-t border-foreground/[0.12] pt-5">
-          <Rise><Label>{t('capabilities')}</Label></Rise>
+          <Rise><h2><Label>{t('capabilities')}</Label></h2></Rise>
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {industry.capabilities.map((c, i) => (
               <Rise key={c} delay={(i % 3) * 0.05}>
@@ -70,7 +70,7 @@ function Detail({ industry }: { industry: LocalizedIndustry }) {
       {related.length > 0 && (
         <section className={`${GUTTER} pb-28 md:pb-44`}>
           <div className="border-t border-foreground/[0.12] pt-5">
-            <Rise><Label>{t('relatedProjects')}</Label></Rise>
+            <Rise><h2><Label>{t('relatedProjects')}</Label></h2></Rise>
             <div className="mt-10 grid md:grid-cols-2 gap-3">
               {related.map((x) => (
                 <Rise key={x.slug}>

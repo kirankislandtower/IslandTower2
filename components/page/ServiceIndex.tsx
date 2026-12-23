@@ -7,7 +7,7 @@ import { m as motion } from 'framer-motion';
 import { useReducedMotion } from '../lx/kit';
 import { LIGHT } from '@/components/page/GrowText';
 
-export type ServiceItem = { title: string; desc: string; img: string };
+export type ServiceItem = { title: string; desc?: string; img: string };
 
 const OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -58,14 +58,14 @@ export default function ServiceIndex({ items }: { items: ServiceItem[] }) {
                 </Drift>
               </div>
               <div className="grid grid-cols-[2.5rem_1fr] md:grid-cols-[3.5rem_1fr] gap-x-2">
-                <span className={`pt-2 font-mono text-[12px] md:text-[13px] tabular-nums transition-colors duration-300 ${active ? 'text-accent' : 'text-foreground/45'}`} dir="ltr">
+                <span className={`pt-2 font-mono text-[12px] md:text-[13px] tabular-nums transition-colors duration-300 ${active ? 'text-[#c81620]' : 'text-foreground/65'}`} dir="ltr">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div>
                   <h3 className={`${LIGHT} text-[28px] md:text-[clamp(30px,2.6vw,42px)] leading-[1.02] transition-colors duration-300 ${active ? 'text-foreground' : 'text-foreground/80'}`}>
                     {s.title}
                   </h3>
-                  <p className="mt-3 text-[15px] md:text-[16px] leading-[1.6] font-medium text-foreground/70 max-w-[56ch]">{s.desc}</p>
+                  {s.desc && <p className="mt-3 text-[15px] md:text-[16px] leading-[1.6] font-medium text-foreground/70 max-w-[56ch]">{s.desc}</p>}
                 </div>
               </div>
               {/* A short accent rule draws along the top of the active row */}

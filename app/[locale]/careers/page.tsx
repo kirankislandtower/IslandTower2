@@ -1,52 +1,19 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import CareersContent from './CareersContent';
 
-const ogImage = {
-  url: '/images/site/scaffolding-piping-install.jpg',
-  width: 1200,
-  height: 630,
-  alt: 'Island Tower — Careers',
-};
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const isAr = locale === 'ar';
-
-  const title = isAr ? 'الوظائف' : 'Careers';
-  const description = isAr
-    ? 'ابنِ مسيرتك المهنية مع شركة جزيرة البرج للأعمال الكهروميكانيكية ذ.م.م. نوظف مهندسين ومختصين ميدانيين في تخصصات الأعمال الكهروميكانيكية والبنية التحتية والأعمال المدنية والطاقة والمياه في الإمارات والسعودية.'
-    : 'Build your career with Island Tower Electro Mechanical Works LLC. We hire engineers and site professionals across MEP, infrastructure, civil works, and energy & water disciplines in the UAE and Saudi Arabia.';
-  const ogDescription = isAr
-    ? 'ابنِ مسيرتك المهنية مع جزيرة البرج — نوظف مهندسين ومختصين ميدانيين في تخصصات متعددة.'
-    : 'Build your career with Island Tower — hiring engineers and site professionals across MEP, infrastructure, civil works, and energy & water disciplines.';
-
-  const keywords = isAr
-    ? ['وظائف هندسة كهروميكانيكية دبي', 'وظائف مهندسين الإمارات', 'وظائف قطاع المقاولات دبي', 'التوظيف في جزيرة البرج']
-    : ['MEP jobs Dubai', 'engineering careers UAE', 'construction jobs Dubai', 'electromechanical jobs UAE', 'Island Tower careers'];
-
-  return {
-    title,
-    description,
-    keywords,
-    alternates: { canonical: isAr ? '/ar/careers' : '/careers' },
-    openGraph: {
-      type: 'website',
-      title: `${title} | Island Tower`,
-      description: ogDescription,
-      url: isAr ? '/ar/careers' : '/careers',
-      images: [ogImage],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${title} | Island Tower`,
-      description: ogDescription,
-      images: [ogImage.url],
-    },
-  };
+export function generateMetadata({ params }: { params: { locale: string } }) {
+  const copy = params.locale === 'ar'
+    ? {
+      title: "الوظائف الهندسية والميدانية في الإمارات",
+      description: "تعرّف على مجالات العمل في تبريد المناطق والأعمال الكهروميكانيكية في جزيرة البرج وخطوات التقديم والتدريب ومراحل التوظيف.",
+      keywords: ["وظائف هندسية في الإمارات", "وظائف تبريد المناطق", "وظائف كهروميكانيكية", "التوظيف في جزيرة البرج"],
+    }
+    : {
+      title: "Engineering and site careers in the UAE",
+      description: "Learn how to apply for engineering and site roles at Island Tower. Explore our district cooling and MEP work, training and recruitment process.",
+      keywords: ["engineering careers UAE", "district cooling jobs Dubai", "MEP site roles", "Island Tower careers"],
+    };
+  return pageMetadata('/careers', params.locale, { ...copy, image: '/images/site/scaffolding-piping-install.jpg' });
 }
 
 export default function CareersPage() {

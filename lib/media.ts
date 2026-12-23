@@ -32,8 +32,8 @@ export const sitePhotos: SitePhoto[] = [
 // The first film plays in the Projects hero.
 export const siteVideos: SiteVideo[] = [
   {
-    src: '/videos/island-tower-projects-clean.mp4',
-    poster: '/images/projects/island-tower-film-clean.webp',
+    src: '/videos/island-tower-through-his-eyes.mp4',
+    poster: '/images/projects/island-tower-through-his-eyes.webp',
     title: { en: 'Island Tower | District cooling projects', ar: 'آيلاند تاور | مشاريع تبريد المناطق' },
   },
 ];

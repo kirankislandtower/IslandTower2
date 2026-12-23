@@ -1,52 +1,42 @@
-import type { Metadata } from 'next';
+import { industries } from '@/lib/industries';
+import Link from 'next/link';
+import { pageMetadata } from '@/lib/seo';
 import ServicesContent from './ServicesContent';
 
-const ogImage = {
-  url: '/images/project-illustrations/steel-structure-piping.webp',
-  alt: 'Island Tower — Services',
-};
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const isAr = locale === 'ar';
-
-  const title = isAr ? 'خدماتنا' : 'Services';
-  const description = isAr
-    ? 'شبكات المياه المبردة وغسيلها والتنظيف الكيميائي ومحطات نقل الطاقة والتوصيل على الخطوط العاملة وأعمال حرم الطرق، إلى جانب الخدمات الكهروميكانيكية الكاملة للمباني.'
-    : 'Chilled water networks, flushing and chemical cleaning, ETS and hot tapping, and RTA right-of-way works, plus full MEP services for buildings.';
-  const ogDescription = isAr
-    ? 'التبريد المركزي وشبكات المياه المبردة أولاً، مع خدمات كهروميكانيكية متكاملة للمباني.'
-    : 'District cooling and chilled water networks first, with full MEP services for buildings.';
-
-  const keywords = isAr
-    ? ['خدمات الهندسة الكهروميكانيكية دبي', 'تنظيف خطوط المياه المبردة', 'مقاول تبريد مركزي دبي', 'خدمات الأعمال المدنية الإمارات', 'الجودة والصحة والسلامة في المقاولات', 'لحام مواسير HDPE دبي', 'تمديد مواسير GRP الإمارات']
-    : ['MEP services Dubai', 'chilled water flushing services UAE', 'district cooling piping installation', 'civil engineering services UAE', 'HSE compliant contractor Dubai', 'sustainable MEP contractor UAE', 'HDPE pipe welding Dubai', 'GRP pipe installation UAE', 'chilled water pump installation Dubai'];
-
-  return {
-    title,
-    description,
-    keywords,
-    alternates: { canonical: isAr ? '/ar/services' : '/services' },
-    openGraph: {
-      type: 'website',
-      title: `${title} | Island Tower`,
-      description: ogDescription,
-      url: isAr ? '/ar/services' : '/services',
-      images: [ogImage],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${title} | Island Tower`,
-      description: ogDescription,
-      images: [ogImage.url],
-    },
-  };
+export function generateMetadata({ params }: { params: { locale: string } }) {
+  const copy = params.locale === 'ar'
+    ? {
+      title: "خدمات تبريد المناطق والأعمال الكهروميكانيكية في دبي",
+      description: "تشمل خدماتنا تركيب أنابيب المياه المبردة والتنظيف الكيميائي ومحطات نقل الطاقة والأنظمة الكهروميكانيكية وأعمال حرم الطريق المعتمدة في دبي.",
+      keywords: ["غسل شبكات المياه المبردة في دبي", "تبريد المناطق", "محطات نقل الطاقة", "الأعمال الكهروميكانيكية", "أعمال حرم الطريق"],
+    }
+    : {
+      title: "District cooling, MEP and utility services in Dubai",
+      description: "Explore chilled water pipe installation, chemical cleaning, energy transfer stations, MEP systems and RTA-approved utility works in Dubai.",
+      keywords: ["chilled water flushing Dubai", "district cooling installation", "energy transfer stations", "MEP services UAE", "RTA right-of-way works"],
+    };
+  return pageMetadata('/services', params.locale, { ...copy, image: '/images/project-illustrations/steel-structure-piping.webp' });
 }
 
-export default function ServicesPage() {
-  return <ServicesContent />;
+export default function ServicesPage({ params }: { params: { locale: string } }) {
+  const locale = params.locale === 'ar' ? 'ar' : 'en';
+  return (
+    <ServicesContent>
+      <section id="sectors" className="scroll-mt-28 border-t border-foreground/15 pt-8 mt-16">
+        <h2 className="font-serif text-3xl md:text-4xl">
+          {locale === 'ar' ? 'القطاعات التي نخدمها' : 'Industries we serve'}
+        </h2>
+        <ul className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8">
+          {industries.map(({ slug, title }) => (
+            <li key={slug} className="border-b border-foreground/15">
+              <Link href={`${locale === 'ar' ? '/ar' : ''}/industries/${slug}`} prefetch={false}
+                className="flex items-center justify-between gap-2 py-4 focus-ring hover:underline">
+                {title[locale]}<span aria-hidden="true" className="rtl:-scale-x-100">↗</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </ServicesContent>
+  );
 }

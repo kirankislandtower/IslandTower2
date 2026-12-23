@@ -7,18 +7,28 @@ import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { Label, Rise, SERIF, SoftReveal } from '@/components/home/ui';
 import { PageShell } from '@/components/page/kit';
-import FocusText from '@/components/page/FocusText';
-import ReadText from '@/components/page/ReadText';
 import ApprovalLedger from '@/components/page/ApprovalLedger';
 import FilmStrip from '@/components/page/FilmStrip';
 import ScatterHero from '@/components/page/ScatterHero';
 import { Link } from '@/i18n/navigation';
+import Story from './Story';
+import PipeBackdrop from './PipeBackdrop';
 import ProjectRail from './ProjectRail';
 
+const DARK = 'relative before:absolute before:inset-0 before:-z-20 before:bg-foreground text-card';
 const SECTION = `${GUTTER} py-20 md:py-28 lg:py-[8vw]`;
 const SPLIT = 'grid items-center gap-10 lg:grid-cols-2 lg:gap-[7vw]';
 const TITLE = `${SERIF} text-[clamp(2.6rem,5vw,6rem)] leading-[1.02] rtl:leading-tight text-balance`;
 const BODY = 'text-base md:text-lg leading-relaxed text-foreground/75 max-w-[52ch]';
+
+const valueSymbols = [
+  'M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 12l3 3 5-6',
+  'M5 9a7 7 0 1 0 14 0 7 7 0 1 0-14 0 M8 15l-1 7 5-3 5 3-1-7 M9 9l2 2 4-4',
+  'M12 2 2 7l10 5 10-5Z M2 12l10 5 10-5 M2 17l10 5 10-5',
+  'M4 18C0 5 14 7 21 2c1 14-5 22-17 16ZM2 22l13-12',
+  'M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2 M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2',
+  'M3 16a9 9 0 0 1 6-9m6 0a9 9 0 0 1 6 9M9 12V5h6v7M2 16h20v4H2Z',
+];
 
 const FOUNDED_YEAR = 2003;
 
@@ -40,7 +50,7 @@ export default function AboutContent() {
     initial: reduce ? false as const : { opacity: 0, y: 20 },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.35 },
-    transition: { delay: reduce ? 0 : 0.65, duration: reduce ? 0 : 1.2, ease: 'easeInOut' as const },
+    transition: { delay: reduce ? 0 : 0.08, duration: reduce ? 0 : 0.8, ease: 'easeInOut' as const },
   };
   const years = new Date().getFullYear() - FOUNDED_YEAR;
 
@@ -78,53 +88,23 @@ export default function AboutContent() {
         imagePosition="center 78%"
       />
 
-      {/* Story on dark ground */}
-      <section id="story" data-reveal="off" className="bg-foreground text-card pt-28 md:pt-44 pb-28 md:pb-44 [overflow-x:clip] scroll-mt-0">
-        <div className={`${GUTTER} grid md:grid-cols-2 gap-10`}>
-          {/* The founding year, carrying the left half */}
-          <div className="flex flex-col">
-            <Rise><Label light>{t('storyEyebrow')}</Label></Rise>
-            <Rise delay={0.06}>
-              <span className={`${SERIF} block mt-8 md:mt-10 text-[96px] md:text-[160px] lg:text-[200px] leading-[0.85] tracking-[-0.04em] text-card`} dir="ltr">
-                2003
-              </span>
-            </Rise>
-            <Rise delay={0.1}>
-              <p className="mt-6 text-[15px] leading-[1.55] font-medium text-card/70 max-w-[38ch]">
-                <span className="text-card">{t('milestone1Label')}.</span> {t('milestone1Text')}
-              </p>
-            </Rise>
-            <Rise delay={0.14} className="mt-8 flex flex-wrap gap-2">
-              {[t('rtaCode'), 'ISO 9001 · 14001 · 45001', `${years}+ ${t('stat1')}`].map((c) => (
-                <span key={c} className="inline-flex items-center gap-2 h-8 px-3.5 rounded-full border border-card/20 text-[12px] font-medium text-card/85">
-                  <span className="w-[5px] h-[5px] rounded-full bg-accent" aria-hidden="true" />
-                  {c}
-                </span>
-              ))}
-            </Rise>
-          </div>
-          <div className="flex flex-col gap-6 max-w-[560px]">
-            <FocusText as="h2" text={t('storyHeadline')} className={`${SERIF} text-[28px] md:text-[34px] leading-[1.2]`} />
-            <ReadText text={t('storyP1')} className="text-[16px] md:text-[18px] leading-[1.6] font-medium text-card" />
-            <ReadText text={t('storyP2')} className="text-[16px] md:text-[18px] leading-[1.6] font-medium text-card" />
-          </div>
-        </div>
+      <div className="relative isolate">
+      <PipeBackdrop />
+      <section id="story" aria-labelledby="story-title" data-reveal="off" className={`${DARK} pb-12 [overflow-x:clip]`}>
+        <Story founded={FOUNDED_YEAR} />
 
-        <div className="mt-8 md:mt-12">
-          <FilmStrip dir={locale === 'ar' ? 'rtl' : 'ltr'} frames={STRIP.map((f) => ({ src: f.src, caption: t(f.key), wide: 'wide' in f }))} />
-        </div>
-
-        {/* Figures in ruled rows */}
-        <div className={`${GUTTER} mt-24 md:mt-32`}>
+        <div className={`${GUTTER} mt-12 md:mt-16 grid grid-cols-2 lg:grid-cols-[1fr_46%_1fr] items-center gap-x-6 gap-y-10`}>
+          <div data-valve aria-hidden="true" className="col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:row-span-2 aspect-square" />
           {stats.map((s, i) => (
-            <Rise key={s.label} delay={i * 0.05}>
-              <div className="grid grid-cols-[1fr_auto] md:grid-cols-2 items-center gap-6 border-t border-card/15 py-6 md:py-7">
-                <Label light>{s.label}</Label>
-                <span className={`${SERIF} text-[40px] md:text-[56px] leading-none`} dir="ltr">{s.value}</span>
-              </div>
+            <Rise key={s.label} delay={i * 0.05} className="border-t border-card/30 pt-5">
+              <span className={`${SERIF} block text-[clamp(2.5rem,5vw,6rem)] leading-none rtl:text-right`} dir="ltr">{s.value}</span>
+              <p className="mt-3 text-sm md:text-base text-card/80">{s.label}</p>
             </Rise>
           ))}
-          <div className="border-t border-card/15" />
+        </div>
+
+        <div className="motion-reduce:mt-14">
+          <FilmStrip dir={locale === 'ar' ? 'rtl' : 'ltr'} frames={STRIP.map((f) => ({ src: f.src, caption: t(f.key), wide: 'wide' in f }))} />
         </div>
       </section>
 
@@ -138,7 +118,7 @@ export default function AboutContent() {
               {[1, 2, 3, 4, 6].map(n => (
                 <li key={n}>
                   <Link href={n === 4 ? '/services#mep' : '/services#district-cooling'}
-                    className="group flex justify-between gap-4 items-center py-4 border-t border-foreground/20 text-lg md:text-xl font-medium hover:text-accent focus-ring transition-colors">
+                    className="group flex justify-between gap-4 items-center py-4 border-t border-foreground/20 text-lg md:text-xl font-medium hover:text-accent motion-safe:hover:ps-3 focus-ring transition-all">
                     {t(`disc${n}`)}
                     <span aria-hidden="true" className="rtl:-scale-x-100 motion-safe:transition-transform group-hover:-translate-y-1">↗</span>
                   </Link>
@@ -146,26 +126,31 @@ export default function AboutContent() {
               ))}
             </ul>
           </Rise>
-          <Rise className="relative aspect-[5/4] lg:aspect-[5/6] overflow-hidden rounded-xl rounded-ss-[42%]">
+          <Rise className="relative aspect-[5/4] lg:aspect-[5/6] overflow-hidden rounded-xl">
             <Image src="/images/about/cooling-plant.webp" alt="" fill sizes="(min-width:1024px) 44vw, 92vw" className="object-cover" />
           </Rise>
         </section>
 
-        <section className={`${SECTION} bg-foreground text-card`}>
+        <section className={`${SECTION} ${DARK}`}>
           <div className={SPLIT}>
             <Rise className="lg:order-last">
               <Label light>{t('valuesEyebrow')}</Label>
               <h2 className={`${TITLE} mt-5`}>{t('valuesHeadline')}</h2>
-              <dl className="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-7 md:gap-y-10">
+              <dl className="mt-9 grid sm:grid-cols-2 gap-x-7 gap-y-6 md:gap-y-8">
                 {values.map((v, i) => (
                   <Rise key={v.title} delay={(i % 2) * 0.08} className="border-t border-card/25 pt-4">
-                    <dt className={`${SERIF} text-3xl`}>{v.title}</dt>
+                    <dt className={`${SERIF} flex items-center gap-3 text-[clamp(1.5rem,2vw,2.25rem)] leading-tight`}>
+                      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6 shrink-0 text-card/80" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+                        <path d={valueSymbols[i]} />
+                      </svg>
+                      {v.title}
+                    </dt>
                     <dd className="mt-2 text-card/75 text-[15px] leading-relaxed max-w-[44ch]">{v.desc}</dd>
                   </Rise>
                 ))}
               </dl>
             </Rise>
-            <Rise className="relative aspect-square overflow-hidden rounded-xl rounded-ee-[35%]">
+            <Rise className="relative aspect-square overflow-hidden rounded-xl max-lg:order-first max-lg:mx-auto w-full max-lg:max-w-[500px]">
               <Image src="/images/about/site-team.webp" alt="" fill sizes="(min-width:1024px) 44vw, 92vw" className="object-cover" />
               {/* Match the hard hats in the square photo, independent of page direction. */}
               {['left-[43.6%] top-[27%] rotate-[16deg]', 'left-[67.23%] top-[31.45%] -rotate-[9deg]'].map((position) => (
@@ -217,17 +202,17 @@ export default function AboutContent() {
           <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-[7vw]">
             <motion.div
               {...directorReveal}
-              className="order-last lg:order-first"
+              className="lg:self-start"
             >
               <figure className="mx-auto max-w-[540px]">
-                <div className="relative aspect-[5/6] rounded-t-full overflow-hidden bg-[radial-gradient(ellipse_at_center,#555650,#151613_75%)]">
-                  <Image src="/images/team/sasikumar-chairman-bw.png" alt={t('chairmanName')} fill sizes="(min-width:1024px) 38vw, 90vw" className="object-contain object-bottom pt-6" />
+                <div className="relative aspect-square rounded-xl overflow-hidden bg-[radial-gradient(ellipse_at_center,#555650,#151613_75%)]">
+                  <Image src="/images/team/sasikumar-chairman-bw.png" alt={t('chairmanName')} fill sizes="(min-width:1024px) 38vw, 90vw" className="object-contain object-bottom" />
                 </div>
-                <figcaption className="mt-5">
+                <figcaption className="mt-5 ps-4 border-s-2 border-accent">
                   <p className="text-xl font-medium">{t('chairmanName')}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{t('chairmanTitle')} · {t('chairmanOrg')}</p>
                   <details className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                    <summary className="cursor-pointer w-fit focus-ring">{t('bioLabel')}</summary>
+                    <summary className="cursor-pointer w-fit focus-ring py-2 font-medium text-foreground hover:text-accent">{t('bioLabel')}</summary>
                     <p className="pt-2">{t('chairmanBio')}</p>
                   </details>
                 </figcaption>
@@ -235,19 +220,19 @@ export default function AboutContent() {
             </motion.div>
             <motion.div
               {...directorReveal}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ ...directorReveal.transition, delay: reduce ? 0 : 1.8, duration: reduce ? 0 : 1.4 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ ...directorReveal.transition, delay: reduce ? 0 : 0.25, duration: reduce ? 0 : 0.85 }}
             >
               <Label>{p('fromChairman')}</Label>
-              <h2 className={`${TITLE} mt-6 max-w-[16ch]`}>&ldquo;{t('chairmanMotto')}&rdquo;</h2>
+              <h2 className={`${TITLE} mt-6 max-w-[16ch]`}><span className="text-accent">&ldquo;</span>{t('chairmanMotto')}<span className="text-accent">&rdquo;</span></h2>
               <blockquote className="mt-7 space-y-4 text-foreground/75 leading-relaxed max-w-[60ch]">
                 {letter.map((para, i) => <p key={i} className={i === 0 ? 'text-xl leading-snug text-foreground' : ''}>{para}</p>)}
               </blockquote>
             </motion.div>
           </div>
-          <div className="mt-16 md:mt-24 grid md:grid-cols-2 gap-10 md:gap-[7vw]">
+          <div className="mt-16 md:mt-24 grid md:grid-cols-2 bg-muted rounded-xl p-7 md:p-[4vw] gap-9 md:gap-[6vw]">
             {['vision', 'mission'].map(k => (
-              <Rise key={k} className="border-t border-foreground/25 pt-6">
+              <Rise key={k} className="last:border-t last:border-foreground/20 last:pt-8 md:last:border-t-0 md:last:pt-0 md:last:border-s md:last:ps-[5vw]">
                 <h3><Label>{t(`${k}Title`)}</Label></h3>
                 <p className={`${SERIF} mt-5 text-[clamp(1.5rem,2.1vw,2.4rem)] leading-[1.24] rtl:leading-relaxed text-pretty`}>{t(`${k}Text`)}</p>
               </Rise>
@@ -255,20 +240,20 @@ export default function AboutContent() {
           </div>
         </section>
 
-        <section id="quality" className={`${SECTION} ${SPLIT} bg-foreground text-card`}>
+        <section id="quality" className={`${SECTION} ${SPLIT} ${DARK}`}>
           <Rise>
             <Label light>{t('approvalsEyebrow')}</Label>
             <h2 className={`${TITLE} mt-5`}>{t('approvalsHeadline')}</h2>
-            <dl className="mt-10">
+            <dl className="mt-10 border-b border-card/20">
               {approvals.map(([code, desc], i) => (
                 <div key={code} className="border-t border-card/20 py-5 grid sm:grid-cols-[2fr_3fr] gap-2 sm:gap-6 items-baseline">
-                  <dt className={`${SERIF} text-2xl lg:text-3xl`}><bdi dir={i ? 'ltr' : 'auto'}>{code}</bdi></dt>
+                  <dt className={`${SERIF} flex items-center gap-3 text-2xl lg:text-3xl`}><span aria-hidden="true" className="grid place-items-center rounded-full border border-card/40 size-7 shrink-0 font-sans text-sm">✓</span><bdi dir={i ? 'ltr' : 'auto'}>{code}</bdi></dt>
                   <dd className="text-card/75 leading-relaxed">{desc}</dd>
                 </div>
               ))}
             </dl>
           </Rise>
-          <Rise className="relative aspect-[5/4] lg:aspect-[5/6] overflow-hidden rounded-xl rounded-es-[35%]">
+          <Rise className="relative aspect-[5/4] lg:aspect-[5/6] overflow-hidden rounded-xl">
             <Image src="/images/about/commissioning.webp" alt="" fill sizes="(min-width:1024px) 44vw, 92vw" className="object-cover" />
           </Rise>
         </section>
@@ -277,6 +262,7 @@ export default function AboutContent() {
           <ApprovalLedger approvals={[]} commitments={commitments} />
         </section>
       </SoftReveal>
+      </div>
     </PageShell>
   );
 }

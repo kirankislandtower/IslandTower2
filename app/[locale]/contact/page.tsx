@@ -1,52 +1,19 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import ContactContent from './ContactContent';
 
-const ogImage = {
-  url: '/images/site/dubai-office-view.webp',
-  width: 1536,
-  height: 1024,
-  alt: 'Island Tower — Contact',
-};
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const isAr = locale === 'ar';
-
-  const title = isAr ? 'تواصل معنا' : 'Contact';
-  const description = isAr
-    ? 'تواصل مع شركة جزيرة البرج للأعمال الكهروميكانيكية ذ.م.م — مكاتبنا في دبي والرياض. تواصل مع فريقنا لمشاريع الأعمال الكهروميكانيكية والبنية التحتية والهندسة المدنية.'
-    : 'Get in touch with Island Tower Electro Mechanical Works LLC — offices in Dubai, UAE and Riyadh, Saudi Arabia. Reach our team for MEP, infrastructure, and civil engineering projects.';
-  const ogDescription = isAr
-    ? 'تواصل مع شركة جزيرة البرج للأعمال الكهروميكانيكية ذ.م.م — مكاتبنا في دبي والرياض.'
-    : 'Get in touch with Island Tower Electro Mechanical Works LLC — offices in Dubai, UAE and Riyadh, Saudi Arabia.';
-
-  const keywords = isAr
-    ? ['تواصل مع جزيرة البرج', 'مقاول كهروميكانيكي دبي', 'مكتب جزيرة البرج الرياض', 'طلب عرض سعر مقاولات']
-    : ['contact Island Tower', 'MEP contractor Dubai office', 'Island Tower Riyadh office', 'get a quote MEP contractor UAE'];
-
-  return {
-    title,
-    description,
-    keywords,
-    alternates: { canonical: isAr ? '/ar/contact' : '/contact' },
-    openGraph: {
-      type: 'website',
-      title: `${title} | Island Tower`,
-      description: ogDescription,
-      url: isAr ? '/ar/contact' : '/contact',
-      images: [ogImage],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${title} | Island Tower`,
-      description: ogDescription,
-      images: [ogImage.url],
-    },
-  };
+export function generateMetadata({ params }: { params: { locale: string } }) {
+  const copy = params.locale === 'ar'
+    ? {
+      title: "تواصل مع مكتبينا في دبي والرياض",
+      description: "تواصل مع جزيرة البرج بشأن مناقصات تبريد المناطق والأعمال الكهروميكانيكية وطلبات عروض الأسعار. تجد هنا عنوان مكتب دبي ورقم الهاتف والبريد الإلكتروني.",
+      keywords: ["مكتب جزيرة البرج دبي", "جزيرة البرج الرياض", "عرض سعر أعمال كهروميكانيكية", "استفسارات تبريد المناطق"],
+    }
+    : {
+      title: "Contact our Dubai and Riyadh offices",
+      description: "Contact Island Tower in Dubai or Riyadh about district cooling, MEP tenders and project quotations. Find the Dubai office address, phone number and email.",
+      keywords: ["Island Tower Dubai office", "Island Tower Riyadh", "MEP quotation Dubai", "district cooling enquiries"],
+    };
+  return pageMetadata('/contact', params.locale, { ...copy, image: '/images/site/dubai-office-view.webp' });
 }
 
 export default function ContactPage() {

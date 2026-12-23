@@ -1,50 +1,19 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import NewsContent from './NewsContent';
 
-const ogImage = {
-  url: '/images/project-illustrations/utility-tunnel-corridor.webp',
-  alt: 'Island Tower — Insights',
-};
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const isAr = locale === 'ar';
-
-  const title = isAr ? 'المقالات' : 'Insights';
-  const description = isAr
-    ? 'رؤى حول الهندسة الكهروميكانيكية والصحة والسلامة ومعالجة المياه وتنفيذ مشاريع EPC من فريق جزيرة البرج، تغطي دروساً عملية من مشاريع كبرى في الإمارات والسعودية.'
-    : 'Perspectives on MEP engineering, HSE, water treatment, and EPC delivery from the Island Tower team, covering practical lessons from major projects across the UAE and Saudi Arabia.';
-  const ogDescription = isAr
-    ? 'رؤى حول الهندسة الكهروميكانيكية والصحة والسلامة ومعالجة المياه وتنفيذ مشاريع EPC من فريق جزيرة البرج.'
-    : 'Perspectives on MEP engineering, HSE, water treatment, and EPC delivery from the Island Tower team.';
-
-  const keywords = isAr
-    ? ['مقالات هندسة كهروميكانيكية', 'أخبار قطاع المقاولات الإمارات', 'رؤى تنفيذ مشاريع EPC', 'مدونة جزيرة البرج']
-    : ['MEP industry insights UAE', 'construction news Dubai', 'EPC delivery articles UAE', 'Island Tower blog'];
-
-  return {
-    title,
-    description,
-    keywords,
-    alternates: { canonical: isAr ? '/ar/news' : '/news' },
-    openGraph: {
-      type: 'website',
-      title: `${title} | Island Tower`,
-      description: ogDescription,
-      url: isAr ? '/ar/news' : '/news',
-      images: [ogImage],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${title} | Island Tower`,
-      description: ogDescription,
-      images: [ogImage.url],
-    },
-  };
+export function generateMetadata({ params }: { params: { locale: string } }) {
+  const copy = params.locale === 'ar'
+    ? {
+      title: "مقالات الهندسة الكهروميكانيكية والإنشاءات",
+      description: "اقرأ مقالات فريق جزيرة البرج عن تنسيق الأنظمة الكهروميكانيكية والتشغيل المرحلي للأبراج وتخطيط سعة معالجة المياه واختيار مقاول الهندسة والتوريد والإنشاء.",
+      keywords: ["تنسيق الأعمال الكهروميكانيكية", "التشغيل المرحلي", "سعة معالجة المياه", "اختيار مقاول في الإمارات"],
+    }
+    : {
+      title: "MEP engineering and construction insights",
+      description: "Read practical guidance from Island Tower on MEP coordination, commissioning mixed-use towers, water treatment capacity and selecting an EPC contractor.",
+      keywords: ["MEP coordination", "phased commissioning", "water treatment capacity planning", "EPC contractor selection UAE"],
+    };
+  return pageMetadata('/news', params.locale, { ...copy, image: '/images/insights/mep-coordination-branded.webp?v=2' });
 }
 
 export default function NewsPage() {

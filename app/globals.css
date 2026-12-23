@@ -190,3 +190,22 @@ h4 {
   .ld.armed .ld-f, .ld.armed .ld-t { opacity: 1; transition: none; }
   .ld .flow { animation: none; }
 }
+
+/* Home's opening (components/era/Opening.tsx): while it plays,
+   the hero headline waits for the aperture, then its lines rise as always */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  html:has(.it-opening) .city-title .city-row,
+  html[data-intro] .city-title .city-row { animation-delay: 3.2s; }
+  html:has(.it-opening) .city-title .city-row:nth-child(2),
+  html[data-intro] .city-title .city-row:nth-child(2) { animation-delay: 3.32s; }
+  html:has(.it-opening) .city-title .city-row:nth-child(3),
+  html[data-intro] .city-title .city-row:nth-child(3) { animation-delay: 3.44s; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  html:has(.it-opening) .city-title .city-row,
+  html[data-intro] .city-title .city-row { animation-delay: 2.45s; }
+  html:has(.it-opening) .city-title .city-row:nth-child(2),
+  html[data-intro] .city-title .city-row:nth-child(2) { animation-delay: 2.57s; }
+  html:has(.it-opening) .city-title .city-row:nth-child(3),
+  html[data-intro] .city-title .city-row:nth-child(3) { animation-delay: 2.69s; }
+}

@@ -13,6 +13,7 @@ export interface Article {
   date: string;
   readTime: LocalizedText;
   image: string;
+  imageAlt: LocalizedText;
   content: LocalizedText[];
 }
 
@@ -24,6 +25,7 @@ export interface LocalizedArticle {
   date: string;
   readTime: string;
   image: string;
+  imageAlt: string;
   content: string[];
 }
 
@@ -36,6 +38,7 @@ export function localizeArticle(article: Article, locale: Locale): LocalizedArti
     date: article.date,
     readTime: article.readTime[locale],
     image: article.image,
+    imageAlt: article.imageAlt[locale],
     content: article.content.map((c) => c[locale]),
   };
 }
@@ -48,13 +51,17 @@ export const articles: Article[] = [
       ar: 'لماذا يجب أن يبدأ التنسيق الكهروميكانيكي قبل تجميد التصميم الإنشائي',
     },
     excerpt: {
-      en: 'Waiting for structural drawings to lock before starting MEP coordination is the single biggest source of late-stage clashes on tower projects.',
-      ar: 'انتظار اعتماد المخططات الإنشائية قبل بدء التنسيق الكهروميكانيكي هو أكبر مصدر منفرد للتعارضات المتأخرة في مشاريع الأبراج.',
+      en: "Coordinate pipe routes, ducts and structural openings before drawings are approved so the design team can resolve clashes before construction.",
+      ar: "نسّق مسارات الأنابيب ومجاري الهواء والفتحات الإنشائية قبل اعتماد المخططات ليتمكن فريق التصميم من حل التعارضات قبل التنفيذ.",
     },
     category: { en: 'MEP Engineering', ar: 'الهندسة الكهروميكانيكية' },
     date: '2026-08-12',
     readTime: { en: '5 min read', ar: 'قراءة 5 دقائق' },
-    image: '/images/strip/inspection.jpg',
+    image: '/images/insights/mep-coordination-branded.webp?v=2',
+    imageAlt: {
+      en: 'Two engineers compare plans with overhead ducts and pipes on a Dubai construction site.',
+      ar: 'مهندسان يراجعان المخططات ومسارات مجاري الهواء والأنابيب في سقف مبنى قيد الإنشاء في دبي.',
+    },
     content: [
       {
         en: 'On most mixed-use tower projects, MEP coordination is treated as a downstream activity — something that starts once structural drawings are issued for construction. By that point, riser locations, slab penetrations, and ceiling voids are effectively fixed, and every MEP clash becomes a negotiation over an already-poured structure.',
@@ -81,13 +88,17 @@ export const articles: Article[] = [
       ar: 'بروتوكولات الصحة والسلامة التي تقلل فعلياً حوادث تعطيل العمل',
     },
     excerpt: {
-      en: 'Most safety programs look similar on paper. The ones that actually move incident rates share a few specific, unglamorous habits.',
-      ar: 'تبدو معظم برامج السلامة متشابهة على الورق. البرامج التي تخفض معدلات الحوادث فعلياً تشترك في بضع عادات محددة وغير لافتة.',
+      en: "How does a site team follow up on a near miss? This article looks at reporting, stop-work decisions and the time allowed for each task.",
+      ar: "كيف يتابع فريق الموقع حادثاً وشيكاً؟ يناقش المقال آلية الإبلاغ وقرارات إيقاف العمل والوقت المخصص لكل مهمة.",
     },
     category: { en: 'Safety & HSE', ar: 'السلامة والصحة المهنية' },
     date: '2026-07-28',
     readTime: { en: '4 min read', ar: 'قراءة 4 دقائق' },
-    image: '/images/values/safety.jpg',
+    image: '/images/insights/site-safety.webp',
+    imageAlt: {
+      en: 'A hard hat, safety glasses, gloves and reflective vest at a construction site.',
+      ar: 'خوذة ونظارات وقفازات وسترة عاكسة في موقع بناء.',
+    },
     content: [
       {
         en: 'Every EPC contractor publishes a safety policy, and most of them look nearly identical: PPE requirements, toolbox talks, incident reporting procedures. The documents rarely explain what actually separates a site with a strong safety record from one that struggles with recurring near-misses.',
@@ -114,13 +125,17 @@ export const articles: Article[] = [
       ar: 'ما الذي يجب البحث عنه عند اختيار مقاول EPC في الإمارات',
     },
     excerpt: {
-      en: 'Beyond price and past project photos, a handful of specific questions reveal whether a contractor can actually deliver on a complex scope.',
-      ar: 'إلى جانب السعر وصور المشاريع السابقة، تكشف بضعة أسئلة محددة ما إذا كان المقاول قادراً فعلياً على تنفيذ نطاق عمل معقد.',
+      en: "When comparing EPC contractors in the UAE, ask who can approve changes on site and how the team handled delays on a similar project.",
+      ar: "عند مقارنة مقاولي الهندسة والتوريد والإنشاء في الإمارات، اسأل عن صلاحية اعتماد التغييرات في الموقع وكيف تعامل الفريق مع التأخير في مشروع مماثل.",
     },
     category: { en: 'Industry Insight', ar: 'رؤى القطاع' },
     date: '2026-07-05',
     readTime: { en: '6 min read', ar: 'قراءة 6 دقائق' },
-    image: '/images/strip/excavators.jpg',
+    image: '/images/insights/epc-contractor.webp',
+    imageAlt: {
+      en: 'A tracked excavator at a construction site overlooking the Dubai skyline.',
+      ar: 'حفارة مجنزرة في موقع بناء يطل على أفق دبي.',
+    },
     content: [
       {
         en: 'Most EPC contractor shortlists are built around the same three inputs: price, a portfolio of past projects, and a handful of client references. All three matter, but none of them answer the question that actually predicts project outcomes — how the contractor handles the inevitable moment when the schedule, the scope, and the site conditions stop agreeing with each other.',
@@ -147,13 +162,17 @@ export const articles: Article[] = [
       ar: 'تخطيط سعة معالجة المياه للمنشآت المتنامية',
     },
     excerpt: {
-      en: 'Expanding treatment capacity at a live facility comes with constraints that new-build projects never have to think about.',
-      ar: 'توسعة سعة المعالجة في منشأة قائمة تأتي مع قيود لا تحتاج مشاريع الإنشاء الجديدة للتفكير فيها إطلاقاً.',
+      en: "A working treatment plant needs a plan for testing new equipment and connecting it to the existing process while the plant continues to operate.",
+      ar: "تحتاج توسعة محطة معالجة المياه إلى خطة لاختبار المعدات الجديدة وربطها بمراحل المعالجة القائمة مع استمرار تشغيل المحطة.",
     },
     category: { en: 'Water Treatment', ar: 'معالجة المياه' },
     date: '2026-06-18',
     readTime: { en: '5 min read', ar: 'قراءة 5 دقائق' },
-    image: '/images/home/flushing-pumps.jpg',
+    image: '/images/insights/water-treatment.webp',
+    imageAlt: {
+      en: 'Rows of pumps, pipework and pressure gauges in a water treatment facility.',
+      ar: 'صفوف من المضخات والأنابيب ومقاييس الضغط في محطة لمعالجة المياه.',
+    },
     content: [
       {
         en: 'A new-build water treatment facility gets to design its process train from a blank site. A capacity expansion at an existing, operating facility does not have that luxury — every new clarifier basin, filtration line, or pump station has to tie into a process that cannot go offline for the length of a typical construction program.',
@@ -180,13 +199,17 @@ export const articles: Article[] = [
       ar: 'حجة التشغيل المرحلي في الأبراج متعددة الاستخدامات',
     },
     excerpt: {
-      en: 'Commissioning a tower floor by floor, rather than all at once, changes what a compressed handover schedule actually looks like.',
-      ar: 'تشغيل البرج طابقاً بطابق، بدلاً من دفعة واحدة، يغير شكل الجدول الزمني المضغوط للتسليم فعلياً.',
+      en: "Phased commissioning lets teams test MEP systems by zone. The handover plan must account for shared systems that serve several floors.",
+      ar: "يتيح التشغيل المرحلي اختبار الأنظمة الكهروميكانيكية حسب المنطقة. ويجب أن تراعي خطة التسليم الأنظمة المشتركة التي تخدم عدة طوابق.",
     },
     category: { en: 'MEP Engineering', ar: 'الهندسة الكهروميكانيكية' },
     date: '2026-05-22',
     readTime: { en: '4 min read', ar: 'قراءة 4 دقائق' },
-    image: '/images/news/tower-risers.jpg',
+    image: '/images/insights/tower-commissioning.webp',
+    imageAlt: {
+      en: 'A commissioning engineer checks tablet readings beside a control panel in a Dubai tower.',
+      ar: 'مهندس تشغيل يراجع القراءات على جهاز لوحي بجوار لوحة تحكم في برج بدبي.',
+    },
     content: [
       {
         en: 'The default assumption on most tower projects is that commissioning happens once, at the end, across the whole building. That assumption holds up fine on a generous schedule. It breaks down fast on a compressed one, where the developer needs to open retail or lower floors well before upper floors are anywhere near ready.',

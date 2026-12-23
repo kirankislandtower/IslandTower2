@@ -50,7 +50,9 @@ export default function ProjectsContent() {
           video={siteVideos[0]?.src}
           poster={siteVideos[0]?.poster ?? '/images/projects/waterfront-cooling-mains.webp'}
           startPaused
-          playbackLabels={{ play: t('playFilm'), pause: t('pauseFilm'), duration: '00:53' }}
+          hideTitle
+          fullBleed
+          playbackLabels={{ play: t('playFilm'), pause: t('pauseFilm'), duration: '00:27' }}
           headingClassName="text-[8.25vw] md:text-[min(5.6vw,9.4svh)]"
         />
         <div className={`${GUTTER} py-8 md:py-12`}>

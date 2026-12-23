@@ -305,9 +305,17 @@
     "title": "Two decades building the UAE's chilled water networks.",
     "subtitle": "We began by flushing chilled water pipes in Dubai. Our first overseas project took us to Kuwait, and we later became the main contractor for district cooling networks across Dubai.",
     "storyEyebrow": "Our Story",
-    "storyHeadline": "Built on a specialty most contractors didn't have.",
-    "storyP1": "Island Tower was established in 2003 as one of the first companies to establish the chilled water flushing industry in the UAE, taking on a landmark project at Palm Jumeirah the following year. That specialization built the reputation for precision our clients still rely on today.",
-    "storyP2": "Today we build district cooling networks, MEP services and the infrastructure works that connect them, across the UAE — approved by the RTA and Dubai Municipality, with around 90% of our projects still coming through referrals rather than a sales team.",
+    "storyHeadline": "It began with chilled water.",
+    "storyP1": "Island Tower was one of the first contractors in the UAE to specialise in flushing chilled water pipes. In 2004, a year after we opened in Dubai, we took on the flushing work at Palm Jumeirah.",
+    "storyP2": "Today we build district cooling networks, install MEP systems and connect buildings across the UAE. We hold approvals from the RTA and Dubai Municipality. Around 90% of our projects come through referrals.",
+    "storyMepTitle": "Inside the building.",
+    "storyMepText": "From the cooling connection, our work continues into the plant room and above the ceilings. We install chilled water pumps, air conditioning, electrical panels and cabling. Before handover, our teams test and commission the systems.",
+    "storyMepAlt": "Insulated pipes, ductwork and cable trays above a service corridor",
+    "storyInfraTitle": "Beneath the streets.",
+    "storyInfraText": "Before we lay a chilled water main, we locate existing utilities and support the trench walls. Our crews build valve chambers, install and test the pipes, then reinstate the road. In Dubai, we coordinate this work with the RTA.",
+    "storyInfraAlt": "Underground chilled water mains running alongside a road in Dubai",
+    "flushingAlt": "Water flowing through a transparent section of a flushing line",
+    "foundedIn": "Founded in Dubai",
     "timelineEyebrow": "Our Journey",
     "journeyImageAlt": "A flushing pump connected to chilled water mains on a construction site",
     "timelineHeadline": "From flushing to full networks",
@@ -418,7 +426,7 @@
     "title": "Infrastructure first. Networks and MEP built on it.",
     "subtitle": "RTA-approved infrastructure works under the road, the chilled water networks they carry, and MEP services inside the building, built and handed over by one team.",
     "s1Title": "District Cooling & Chilled Water Networks",
-    "s1Desc": "Pioneers of the chilled water flushing industry in the UAE, we design, install, and commission district cooling piping networks and chilled water systems — including temporary cooling plants for interim capacity during construction or upgrades. Our own flushing fleet runs pumps up to 1,600 m³/hr and HDPE welding equipment up to 450mm diameter, verified by ultrasonic flow testing on pipes up to 1,400mm.",
+    "s1Desc": "We design and install insulated chilled water pipes between district cooling plants and buildings. We also install temporary cooling plants during construction or upgrades and verify flow rates with ultrasonic testing.",
     "s2Title": "Power Distribution & Switchgear",
     "s2Desc": "MV and LV switchgear installation, MDB and SMDB distribution board fit-out, and MV cable laying — engineered for straightforward maintenance and built with room for future expansion.",
     "s3Title": "HVAC & Mechanical Works",
@@ -433,11 +441,11 @@
     "s7Desc": "LV panel installation, testing and commissioning, and MV cable laying for site-wide electrical infrastructure — the groundwork every other system depends on.",
     "dcEyebrow": "Our core work",
     "dcHeadline": "Infrastructure & chilled water networks",
-    "dcDescription": "One contractor for every stage under the road: excavation, valve chambers, pipe laying, flushing, connection, testing and commissioning.",
+    "dcDescription": "Island Tower installs chilled water networks in the UAE, from excavation and pipe laying to flushing, testing and commissioning.",
     "dc2Title": "Flushing & Chemical Cleaning",
     "dc2Desc": "Flushing and chemical cleaning of new and existing chilled water networks and systems, using our own high-volume pump fleet, to bring water quality to specification before handover.",
     "dc3Title": "ETS, Valves & Hot Tapping",
-    "dc3Desc": "Energy transfer station installation and upgrades, valve replacement, and hot tapping to add new branches to live networks without shutting them down.",
+    "dc3Desc": "An energy transfer station (ETS) connects a building to the district cooling network. We install and upgrade ETS equipment, replace valves and use hot tapping to connect new branches to live mains.",
     "dc4Title": "RTA Right-of-Way Civil Works",
     "dc4Desc": "Excavation, valve chambers, trench shoring and reinstatement for district cooling networks within Dubai's right of way, approved by the RTA.",
     "dc5Title": "District Cooling Plant Works",
@@ -467,7 +475,14 @@
     "netStep4": "The building stays cool, and the warmer water runs back to the plant to be chilled again.",
     "netOut": "Chilled water out",
     "netBack": "Warmer water back",
-    "netScope": "Island Tower: plant to building"
+    "netScope": "Island Tower: plant to building",
+    "infraEyebrow": "Infrastructure",
+    "infraHeadline": "The networks under the UAE's roads",
+    "infraDescription": "Infrastructure is where our work starts. We excavate, shore and build valve chambers inside Dubai's right of way, lay and commission large diameter chilled water mains, and reinstate the road behind us, approved by the RTA and working alongside traffic, other utilities and live networks.",
+    "infra2": "Valve chamber construction for district cooling networks",
+    "infra3": "Chilled water mains up to 1,400 mm in diameter",
+    "infra4": "Trial pits and utility detection before digging",
+    "infra5": "Work around live networks, traffic and other utilities"
   },
   "ContactPage": {
     "eyebrow": "Contact",
@@ -653,7 +668,7 @@
     },
     "intro": {
       "label": "Who we are",
-      "text": "Since 2003, Island Tower has built district cooling networks across the UAE. One team takes responsibility for the entire route, from the plant to the pipes beneath the road and into each building.",
+      "text": "Island Tower is a Dubai-based district cooling and MEP contractor. Since 2003, our teams have installed and flushed chilled water pipes across the UAE, connecting cooling plants to buildings.",
       "trusted": "Trusted by Empower, Emicool, Emaar and the RTA"
     },
     "services": {
@@ -958,5 +973,51 @@
     "nav": {
       "quote": "Request a quote"
     }
+  },
+  "Featured": {
+    "eyebrow": "Featured projects",
+    "l1": "Engineering",
+    "l2": "in motion.",
+    "intro": "From the networks below our streets to the systems inside the buildings that shape the UAE.",
+    "hint": "Scroll to explore the work",
+    "stageStart": "Island Tower / Selected work",
+    "stageEnd": "UAE · Engineering",
+    "scroll": "Scroll to explore",
+    "service": "Service",
+    "location": "Location",
+    "uae": "United Arab Emirates",
+    "uaeShort": "UAE",
+    "sector1": "Selected",
+    "sector2": "sector",
+    "kicker": "Selected work",
+    "kickerEnd": "UAE · 03 sectors",
+    "illustrative": "illustrative photo",
+    "items": [
+      {
+        "a": "District",
+        "b": "Cooling",
+        "short": "District Cooling",
+        "service": "Chilled Water Networks",
+        "desc": "Connecting cooling infrastructure to the buildings it serves.",
+        "line": "Chilled water networks and cooling infrastructure."
+      },
+      {
+        "a": "MEP",
+        "b": "Engineering",
+        "short": "MEP Engineering",
+        "service": "Mechanical, Electrical & Plumbing",
+        "desc": "The systems that make modern buildings work.",
+        "line": "Mechanical, electrical and plumbing systems."
+      },
+      {
+        "a": "Civil",
+        "b": "Infrastructure",
+        "short": "Infrastructure",
+        "service": "Utilities & Civil Works",
+        "desc": "Building the network beneath tomorrow’s cities.",
+        "line": "Civil works and utility networks."
+      }
+    ],
+    "view": "View details"
   }
 }

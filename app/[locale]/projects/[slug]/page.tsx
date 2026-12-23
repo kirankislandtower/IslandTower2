@@ -1,3 +1,5 @@
+import { pageMetadata } from '@/lib/seo';
+import PageSchema from '@/components/PageSchema';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getProjectBySlug, localizeProject, projects, type Locale } from '@/lib/projects';
@@ -20,7 +22,6 @@ export async function generateMetadata({
   const isAr = locale === 'ar';
   const title = project.title;
   const description = project.description;
-  const ogImage = { url: project.image, alt: project.title };
   // City from the project's own location, so Abu Dhabi work is not tagged "Dubai".
   const city = project.location.split(/[,،]/)[0].trim();
   const isCooling = ['District Cooling', 'Flushing'].includes(raw.category.en);
@@ -28,25 +29,9 @@ export async function generateMetadata({
     ? [project.title, `${project.category} ${city}`, project.location, 'مقاول جزيرة البرج', ...(isCooling ? ['مشروع تبريد مركزي الإمارات'] : [])]
     : [project.title, `${project.category} ${city}`, project.location, 'Island Tower contractor', ...(isCooling ? ['district cooling project UAE'] : [])];
 
-  return {
-    title,
-    description,
-    keywords,
-    alternates: { canonical: `/projects/${project.slug}` },
-    openGraph: {
-      type: 'article',
-      title: `${title} | Island Tower`,
-      description,
-      url: `/projects/${project.slug}`,
-      images: [ogImage],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${title} | Island Tower`,
-      description,
-      images: [ogImage.url],
-    },
-  };
+  return pageMetadata(`/projects/${slug}`, locale, {
+    title, description, keywords, image: project.image,
+  });
 }
 
 export default async function ProjectDetailPage({
@@ -58,5 +43,11 @@ export default async function ProjectDetailPage({
   const raw = getProjectBySlug(slug);
   if (!raw) notFound();
   const project = localizeProject(raw, locale as Locale);
-  return <ProjectDetailContent project={project} />;
+  return (
+    <>
+      <PageSchema path={`/projects/${slug}`} locale={locale} image={project.image}
+        title={project.title} description={project.description} />
+      <ProjectDetailContent project={project} />
+    </>
+  );
 }
