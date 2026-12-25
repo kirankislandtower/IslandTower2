@@ -59,7 +59,10 @@ export default function Story({ founded }: { founded: number }) {
               {i === 0 && <div ref={introEnd} aria-hidden="true" className="h-px" />}
             </article>
             <div className={`${styles.visual} ${i === active ? styles.active : ''}`}>
-              <Image src={`/images/scenes/${image}.webp`} alt={alt} fill sizes="(min-width:1024px) 55vw, 100vw" />
+              {/* fill needs a relative parent; the visual itself is sticky on wide screens */}
+              <div className="absolute inset-0"><div className="relative h-full w-full">
+                <Image src={`/images/scenes/${image}.webp`} alt={alt} fill sizes="(min-width:1024px) 55vw, 100vw" />
+              </div></div>
             </div>
           </Fragment>
         ))}
