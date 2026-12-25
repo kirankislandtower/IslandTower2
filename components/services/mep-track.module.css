@@ -1,0 +1,141 @@
+/* MepTrack: the fan scene, then the sideways row of services */
+.mep { position: relative; overflow: clip; }
+
+.scene {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 120px 20px 48px;
+  isolation: isolate;
+}
+
+/* the headline, huge, in outline; the two lines slide apart on scroll */
+.outline {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1vw;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 300;
+  text-transform: uppercase;
+  line-height: .9;
+  white-space: nowrap;
+  font-size: clamp(64px, 11.5vw, 220px);
+  letter-spacing: -.03em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(239 237 228 / .3);
+}
+.outline span:first-child { align-self: flex-start; padding-inline-start: 3vw; }
+.outline span:last-child { align-self: flex-end; padding-inline-end: 3vw; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .outline span:first-child { animation: toStart linear both; animation-timeline: view(); animation-range: cover; }
+    .outline span:last-child { animation: toEnd linear both; animation-timeline: view(); animation-range: cover; }
+  }
+}
+@keyframes toStart { from { translate: 12vw 0; } to { translate: -12vw 0; } }
+@keyframes toEnd { from { translate: -12vw 0; } to { translate: 12vw 0; } }
+
+.fan { width: min(46vw, 66svh); max-width: 640px; }
+
+.caption {
+  position: absolute;
+  inset-inline: clamp(18px, 5.5vw, 96px);
+  bottom: clamp(28px, 6svh, 72px);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+}
+
+/* the sideways track (sizes and travel are set by the script) */
+.track { position: relative; }
+
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.word {
+  position: absolute;
+  bottom: 4svh;
+  left: 0;
+  white-space: nowrap;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 300;
+  text-transform: uppercase;
+  font-size: clamp(90px, 15vw, 280px);
+  line-height: 1;
+  letter-spacing: -.03em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(239 237 228 / .2);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(24px, 3vw, 56px);
+  padding-inline: clamp(18px, 5.5vw, 96px);
+  will-change: transform;
+}
+
+.lead { flex: none; width: clamp(240px, 22vw, 360px); padding-top: 4svh; }
+
+.card {
+  flex: none;
+  width: clamp(340px, 34vw, 580px);
+  padding: 14px 14px 22px;
+  border-radius: 20px;
+  background: rgb(239 237 228 / .045);
+  border: 1px solid rgb(239 237 228 / .09);
+  transition: background-color .5s ease, border-color .5s ease, transform .6s cubic-bezier(.16, .84, .3, 1);
+}
+.card:nth-child(even) { margin-top: 9svh; }
+.card:hover { background: rgb(239 237 228 / .08); border-color: rgb(237 28 37 / .45); transform: translateY(-4px); }
+.card > div:last-child { padding-inline: 8px; }
+
+.media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  max-height: 46svh;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.progress {
+  position: absolute;
+  inset-inline: clamp(18px, 5.5vw, 96px);
+  top: 13svh;
+  height: 1px;
+  background: rgb(239 237 228 / .14);
+}
+.progress span { position: absolute; inset: 0; background: var(--color-accent); transform: scaleX(0); transform-origin: left; }
+[dir='rtl'] .progress span { transform-origin: right; }
+
+/* narrower screens, or reduced motion: no pin, the row becomes a list */
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
+  .scene { min-height: auto; padding-top: 110px; display: flex; flex-direction: column; gap: 36px; }
+  .outline { font-size: 17vw; justify-content: flex-start; padding-top: 70px; }
+  .fan { width: min(76vw, 420px); }
+  .caption { position: static; flex-direction: column; align-items: flex-start; gap: 20px; width: 100%; }
+  .pin { position: static; height: auto; overflow: visible; display: block; padding-bottom: 96px; }
+  .word, .progress { display: none; }
+  .row { flex-direction: column; gap: 22px; transform: none !important; }
+  .lead { display: none; }
+  .card { width: 100%; }
+  .card:nth-child(even) { margin-top: 0; }
+  .media { max-height: none; }
+}

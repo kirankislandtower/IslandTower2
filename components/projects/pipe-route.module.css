@@ -1,17 +1,17 @@
 /* PipeRoute: valves on the line, photographs that settle when the pipe arrives */
 .valve {
-  width: 14px;
-  height: 14px;
+  width: 11px;
+  height: 11px;
   border-radius: 999px;
   background: var(--color-background);
-  border: 2px solid rgb(26 26 23 / .25);
+  border: 1.5px solid rgb(26 26 23 / .25);
   transition: border-color .5s ease, background-color .5s ease, box-shadow .6s ease;
 }
 
 .lit .valve {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  box-shadow: 0 0 0 6px rgb(237 28 37 / .14);
+  border-color: rgb(26 26 23 / .45);
+  background: rgb(26 26 23 / .45);
+  box-shadow: 0 0 0 5px rgb(26 26 23 / .06);
 }
 
 .frame {
@@ -24,7 +24,7 @@
   transition: color .5s ease;
 }
 
-.lit .count { color: var(--color-accent); }
+.lit .count { color: var(--color-foreground); }
 
 @media (prefers-reduced-motion: no-preference) {
   .tiltLeft { transform: translateY(36px) rotate(-2.6deg); opacity: .55; }

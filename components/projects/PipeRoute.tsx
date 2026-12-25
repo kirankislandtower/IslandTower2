@@ -108,7 +108,7 @@ export default function PipeRoute({ projects, valueLabel, cta, first = 2 }: { pr
         <svg aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-visible" width={geo.w} height={geo.h} viewBox={`0 0 ${geo.w} ${geo.h}`} fill="none">
           {/* the route, faint, then the live pipe over it */}
           <path d={geo.d} stroke="currentColor" className="text-foreground/20" strokeWidth="1" strokeDasharray="5 7" />
-          <path ref={pipe} d={geo.d} stroke="var(--color-accent)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ strokeDashoffset: 99999 }} />
+          <path ref={pipe} d={geo.d} stroke="rgb(26 26 23 / .38)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" style={{ strokeDashoffset: 99999 }} />
         </svg>
       )}
       <ol className="relative flex flex-col gap-20 md:gap-[9vw]">

@@ -4,7 +4,6 @@ import { DisciplineLinks } from '@/components/page/Editorial';
 
 
 import { FRAME as GUTTER } from '@/components/era/kit';
-import Part from '@/components/engineering/Part';
 
 import Image from 'next/image';
 import { useRef } from 'react';
@@ -14,6 +13,7 @@ import { Drift, Label, Pill, Rise } from '@/components/home/ui';
 import { LetsTalk, PageShell, StoryCard, useQuote } from '@/components/page/kit';
 import ScatterHero from '@/components/page/ScatterHero';
 import GrowText, { LIGHT } from '@/components/page/GrowText';
+import MepTrack from '@/components/services/MepTrack';
 import ServiceIndex from '@/components/page/ServiceIndex';
 import DistrictStory from '@/components/page/DistrictStory';
 import { projects as allProjects, localizeProject, type Locale } from '@/lib/projects';
@@ -148,38 +148,21 @@ export default function ServicesContent({ children }: { children: React.ReactNod
         </div>
       </section>
 
-      {/* MEP, on dark ground: photo cards */}
-      <section tabIndex={-1} id="mep" className="bg-foreground text-card py-28 md:py-40 scroll-mt-0">
-        <div className={`${GUTTER}`}>
-          <div className="grid grid-cols-[1fr_auto] gap-x-[5vw] gap-y-6 items-center">
-            <Heading label={t('mepEyebrow')} title={t('mepHeadline')} light />
-            <Part kind="fan" className="w-[27vw] md:row-span-2 md:me-[5vw] max-w-[390px]" />
-            <Rise delay={0.1} className="col-span-2 md:col-span-1 md:self-start"><p className="text-[16px] md:text-[18px] leading-[1.6] text-card/75 max-w-[50ch]">{t('mepDescription')}</p></Rise>
-          </div>
-          <div className="mt-12 grid gap-y-12 md:mt-20 md:grid-cols-2 md:gap-x-[3vw] md:gap-y-20 lg:grid-cols-12">
-            {mep.map((s, i) => (
-              <Rise key={s.title} className={s.span} delay={(i % 2) * 0.08}>
-                <article className="group">
-                  <div className={`relative aspect-[3/2] overflow-hidden rounded-xl md:aspect-auto md:h-[clamp(16rem,26vw,34rem)] ${i === 0 || i === 4 ? 'rounded-se-[clamp(3rem,7vw,9rem)]' : i === 3 ? 'rounded-ss-[clamp(3rem,7vw,9rem)]' : ''}`}>
-                    <Drift amount={5}>
-                      {s.welding ? <WeldingClip poster={s.img} /> : (
-                        <Image src={s.img} alt="" fill sizes="(min-width: 768px) 52vw, 100vw" className="object-cover motion-safe:transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.035]" />
-                      )}
-                    </Drift>
-                  </div>
-                  <div className="mt-5 flex items-baseline gap-4 md:mt-6">
-                    <span className="shrink-0 font-mono text-sm tabular-nums text-card/60" dir="ltr">{String(i + 1).padStart(2, '0')}</span>
-                    <div>
-                      <h3 className={`${LIGHT} text-[clamp(1.75rem,2.55vw,3.25rem)] leading-[1.08] rtl:leading-snug text-balance`}>{s.title}</h3>
-                      <p className="mt-3 max-w-[58ch] text-[15px] lg:text-base leading-relaxed text-card/75 text-pretty">{s.desc}</p>
-                    </div>
-                  </div>
-                </article>
-              </Rise>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* MEP: the fan scene, then the services travelling sideways */}
+      <MepTrack
+        label={t('mepEyebrow')}
+        title={t('mepHeadline')}
+        text={t('mepDescription')}
+        word={t('mepWord')}
+        hint={t('mepHint')}
+        items={mep.map((s) => ({
+          title: s.title,
+          desc: s.desc,
+          media: s.welding ? <WeldingClip poster={s.img} /> : (
+            <Image src={s.img} alt="" fill sizes="(min-width: 1024px) 34vw, 100vw" className="object-cover motion-safe:transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]" />
+          ),
+        }))}
+      />
 
       {/* Infrastructure: the third pillar, the civil works under the road */}
       <section tabIndex={-1} id="infrastructure" className={`${GUTTER} pt-28 md:pt-44 pb-4 md:pb-6 scroll-mt-0`}>

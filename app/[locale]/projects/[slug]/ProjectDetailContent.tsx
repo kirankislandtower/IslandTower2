@@ -28,6 +28,13 @@ function Detail({ project }: { project: LocalizedProject }) {
   const locale = useLocale() as Locale;
   const openQuote = useQuote();
 
+  // Moving to another project (the Next link) starts it at the top, from
+  // its opening, not at the scroll position of the page before.
+  useEffect(() => {
+    window.__lenis?.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, [project.slug]);
+
   const index = projects.findIndex((x) => x.slug === project.slug);
   const next = localizeProject(projects[(index + 1) % projects.length], locale);
 
