@@ -14,6 +14,7 @@ import { LetsTalk, PageShell, StoryCard, useQuote } from '@/components/page/kit'
 import ScatterHero from '@/components/page/ScatterHero';
 import GrowText, { LIGHT } from '@/components/page/GrowText';
 import MepTrack from '@/components/services/MepTrack';
+import StackCards from '@/components/services/StackCards';
 import SoftForm from '@/components/page/SoftForm';
 import ServiceIndex from '@/components/page/ServiceIndex';
 import DistrictStory from '@/components/page/DistrictStory';
@@ -145,8 +146,8 @@ export default function ServicesContent({ children }: { children: React.ReactNod
           ]}
           legend={{ out: t('netOut'), back: t('netBack'), scope: t('netScope') }}
         />
-        <div className="mt-14 md:mt-20">
-          <ServiceIndex items={dc} />
+        <div className="mt-14 md:mt-24">
+          <StackCards items={dc.map((s) => ({ title: s.title, desc: s.desc ?? '', img: s.img }))} label={t('dcEyebrow')} />
         </div>
       </section>
 

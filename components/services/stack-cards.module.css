@@ -1,0 +1,64 @@
+/* StackCards: each card pins a step lower than the last; --under (0..1, set
+   by the script) is how far the next card has covered it. */
+.stack {
+  display: grid;
+  gap: 6svh;
+  padding-bottom: 4svh;
+}
+
+.card {
+  --under: 0;
+  position: sticky;
+  top: calc(104px + var(--i) * 16px);
+  height: min(72svh, 640px);
+}
+
+.inner {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(20px, 3vw, 48px);
+  padding: clamp(16px, 1.6vw, 24px);
+  border-radius: 24px;
+  background: var(--color-card);
+  border: 1px solid rgb(26 26 23 / .08);
+  box-shadow: 0 -18px 50px -30px rgb(26 26 23 / .35), 0 30px 60px -40px rgb(26 26 23 / .3);
+  transform-origin: 50% 0;
+  transform: scale(calc(1 - var(--under) * .06));
+  filter: brightness(calc(1 - var(--under) * .12));
+  will-change: transform, filter;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(8px, 2vw, 40px);
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgb(26 26 23 / .08);
+}
+.photo img { transition: transform 1.4s cubic-bezier(.16, .84, .3, 1); }
+.card:hover .photo img { transform: scale(1.04); }
+
+@media (max-width: 1023px) {
+  .card { height: auto; top: calc(88px + var(--i) * 10px); }
+  .inner { grid-template-columns: 1fr; }
+  .photo { order: -1; aspect-ratio: 16 / 10; }
+  .copy { padding: 6px 6px 10px; }
+}
+
+/* phones: cards are taller than the screen, so they simply follow one another */
+@media (max-width: 767px) {
+  .card { position: relative; top: auto; }
+  .inner { transform: none; filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { position: relative; top: auto; }
+  .inner { transform: none; filter: none; }
+}

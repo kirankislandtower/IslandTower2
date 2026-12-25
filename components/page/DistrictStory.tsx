@@ -98,15 +98,15 @@ export default function DistrictStory({ label, title, steps, legend }: { label: 
   return (
     <div ref={track} className="relative h-[420svh]">
       <div className="sticky top-0 h-[100svh] flex items-start">
-        <div className="w-full grid lg:grid-cols-12 gap-6 lg:gap-14 items-center pt-24 lg:pt-28">
-          <div className="lg:col-span-5">
+        <div className="w-full grid lg:grid-cols-12 gap-6 lg:gap-10 items-center pt-24 lg:pt-28">
+          <div className="lg:col-span-4">
             <Intro label={label} title={title} />
             {/* Wide screens: all four steps, the one being told set dark */}
             <div className="hidden lg:block">
               <StepList steps={steps} active={active} />
             </div>
           </div>
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-8">
             {use3d ? (
               <DistrictScene3D p={p} labels={steps.map((s) => s.title)} legend={legend} />
             ) : (
