@@ -279,13 +279,18 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   [data-scroll-rise]:not(:focus-within):not([data-fade="lines"]),
   [data-scroll-rise]:not(:focus-within)[data-fade="lines"] > span.block {
-    animation: sectionRise linear backwards;
+    /* both, not backwards: once the range is passed the block must stay
+       in its final state, never fall back to a hidden inline start style */
+    animation: sectionRise linear both;
     animation-timeline: view(block);
     animation-range: cover 0% cover 38svh;
   }
 
+  /* framer's starting offset on SoftRise stays inline; the timeline owns the motion */
+  .soft-rise[data-scroll-rise] { transform: none !important; }
+
   [data-scroll-rise][data-fade="photo"] img {
-    animation: photoSettle linear backwards;
+    animation: photoSettle linear both;
     animation-timeline: view(block);
     animation-range: cover 0% cover 60svh;
   }

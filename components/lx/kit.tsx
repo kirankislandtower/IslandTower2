@@ -80,7 +80,7 @@ export function Rise({ children, delay = 0, y = 28, className = '', as = 'div' }
 function Arrive({ M, className, delay, y, children }: { M: typeof motion.div; className: string; delay: number; y: number; children: ReactNode }) {
   const { ref, controls } = useArrive({ delay, duration: 1.1, ease: EASE, margin: '0px 0px -10% 0px' });
   return (
-    <M ref={ref as React.RefObject<HTMLDivElement>} className={className} initial={{ opacity: 0, y }} animate={controls}>
+    <M ref={ref as React.RefObject<HTMLDivElement>} className={`soft-rise ${className}`} initial={{ opacity: 0, y }} animate={controls}>
       {children}
     </M>
   );

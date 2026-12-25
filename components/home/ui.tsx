@@ -84,7 +84,7 @@ function ScrollRise({ children, className, style, delay }: { children: ReactNode
 function SoftRise({ children, className, delay, y }: { children: ReactNode; className: string; delay: number; y: number }) {
   const { ref, controls } = useArrive({ delay, duration: 0.82, ease: SOFT_EASE, margin: '0px 0px -6% 0px' });
   return (
-    <motion.div ref={ref as RefObject<HTMLDivElement>} className={className} initial={{ opacity: 0, y }} animate={controls}>
+    <motion.div ref={ref as RefObject<HTMLDivElement>} className={`soft-rise ${className}`} initial={{ opacity: 0, y }} animate={controls}>
       {children}
     </motion.div>
   );

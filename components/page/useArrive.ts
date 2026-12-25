@@ -28,7 +28,11 @@ export function useArrive(before: Before) {
     }
     const detach = scrollRise(el);
     if (detach) {
+      // the CSS scroll timeline drives it now: drop framer's hidden start
+      // style for good, or the block vanishes once the timeline ends
       controls.set({ opacity: 1, y: 0 });
+      el.style.opacity = '';
+      el.style.transform = '';
       return detach;
     }
     controls.set({ y: ARRIVE_Y });
