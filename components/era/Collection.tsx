@@ -5,6 +5,7 @@ import Image from 'next/image';
 import localFont from 'next/font/local';
 import { m, useInView, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
+import LetterheadSwoosh from '@/components/page/LetterheadSwoosh';
 import { Link } from '@/i18n/navigation';
 import { useReducedMotion } from './kit';
 import s from './collection.module.css';
@@ -129,6 +130,9 @@ export function Fieldwork() {
 export function Leadership() {
   const t = useTranslations('AboutPage');
   return <section data-section="leadership" className={`${script.variable} ${s.leader}`}>
+    {/* the letterhead's swooshes, faint, top right and bottom left as on the company letter */}
+    <LetterheadSwoosh className={s.swooshTop} />
+    <LetterheadSwoosh bottom className={s.swooshBottom} />
     <div data-fade="photo" className={s.portrait}><Picture file="team/sasikumar-chairman-bw.png" sizes="(max-width:760px) 82vw, 42vw"/></div>
     <div>
       <p className={s.label}>{t('leadershipEyebrow')}</p>

@@ -68,7 +68,12 @@
 .details { display:grid; gap:24px; }
 .details h3 { font-size:22px; text-transform:none; line-height:1.15; margin-bottom:.45em; }
 .details p { font-size:15px; color:var(--color-muted-foreground); }
-.leader { display:flex; gap:7vw; align-items:center; padding:9vw; background:var(--color-muted); }
+.leader { display:flex; gap:7vw; align-items:center; padding:9vw; background:var(--color-muted); position:relative; overflow:clip; isolation:isolate; }
+.leader > div { position:relative; }
+/* letterhead swooshes, kept light so they read as paper, not as graphics */
+.swooshTop, .swooshBottom { position:absolute; z-index:-1; width:min(62vw,980px); height:auto; aspect-ratio:600/160; opacity:.14; pointer-events:none; }
+.swooshTop { top:0; right:0; }
+.swooshBottom { bottom:0; left:0; }
 .portrait { position:relative; width:43%; flex:none; aspect-ratio:.9; background:radial-gradient(ellipse at top,#686962,#191917 78%); }
 .portrait img { object-fit:contain; object-position:bottom; }
 .leader blockquote { font-size:5vw; margin:.65em 0; }
