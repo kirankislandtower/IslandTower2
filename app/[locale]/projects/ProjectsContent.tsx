@@ -258,7 +258,7 @@ function Lightbox({
             <button type="button" onClick={() => onStep(-1)} aria-label={prevLabel} className={BTN}>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="rtl:rotate-180"><path d="M10 3L5 8l5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
-            <p className="text-center text-[14px] font-medium text-white/85">{ph.caption[locale]} · {t('illustration')}</p>
+            <p className="text-center text-[14px] font-medium text-white/85">{ph.caption[locale]}</p>
             <button type="button" onClick={() => onStep(1)} aria-label={nextLabel} className={BTN}>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="rtl:rotate-180"><path d="M6 3l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>

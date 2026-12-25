@@ -23,7 +23,6 @@ export default function ProjectDetailContent({ project }: { project: LocalizedPr
 
 function Detail({ project }: { project: LocalizedProject }) {
   const t = useTranslations('ProjectDetail');
-  const visuals = useTranslations('ProjectsPage');
   const p = useTranslations('Pages');
   const locale = useLocale() as Locale;
   const openQuote = useQuote();
@@ -47,7 +46,7 @@ function Detail({ project }: { project: LocalizedProject }) {
 
   return (
     <>
-      <Hero project={project} back={t('allProjects')} note={visuals('illustration')} />
+      <Hero project={project} back={t('allProjects')} />
 
       <div className="bg-foreground text-card">
         {/* the value, then the facts on hairlines */}
@@ -77,7 +76,6 @@ function Detail({ project }: { project: LocalizedProject }) {
           {project.illustration && (
             <figure className="mt-14">
               <BrandedScene scene={project.illustration} alt={project.title} />
-              <figcaption className="mt-2 text-xs text-card/60">{t('illustration')}</figcaption>
             </figure>
           )}
         </Scope>
@@ -91,9 +89,6 @@ function Detail({ project }: { project: LocalizedProject }) {
                   <div className="relative aspect-[4/3] overflow-clip rounded-[12px] md:rounded-[16px] bg-white/5">
                     <Image src={src} alt={project.title} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
                   </div>
-                  {src.startsWith('/images/project-illustrations/') && (
-                    <p className="mt-3 text-sm text-card/60">{visuals('illustration')}</p>
-                  )}
                 </Tilted>
               ))}
             </div>
@@ -125,7 +120,7 @@ function Detail({ project }: { project: LocalizedProject }) {
 
 // The opening: a drawing grid, the photo's own line drawing, then the
 // photograph swept in behind a red scan line; it settles as the page scrolls.
-function Hero({ project, back, note }: { project: LocalizedProject; back: string; note: string }) {
+function Hero({ project, back }: { project: LocalizedProject; back: string }) {
   const box = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = box.current;
@@ -158,7 +153,6 @@ function Hero({ project, back, note }: { project: LocalizedProject; back: string
           <h1 className="mt-5 type-display text-[clamp(2.4rem,5.4vw,6.6rem)] leading-[1.02] rtl:leading-tight max-w-[22ch] text-balance">
             <RevealWords text={project.title} />
           </h1>
-          <p className="mt-5 text-[13px] font-medium text-card/55">{note}</p>
         </div>
       </div>
     </section>
