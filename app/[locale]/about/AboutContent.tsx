@@ -1,5 +1,6 @@
 'use client';
 
+import SoftForm from '@/components/page/SoftForm';
 import { DisplayTitle } from '@/components/page/Editorial';
 import editorial from '@/components/page/editorial.module.css';
 
@@ -114,7 +115,8 @@ export default function AboutContent() {
       </section>
 
       <SoftReveal>
-        <section className={`${LIGHT_SECTION} ${SPLIT}`}>
+        <section className={`${LIGHT_SECTION} ${SPLIT} relative isolate overflow-clip`}>
+          <SoftForm variant="arc" side="right" />
           <Rise>
             <Label>{t('buildLabel')}</Label>
             <h2 className={`${TITLE} mt-5 first-letter:uppercase`}><DisplayTitle text={t('buildTitle').replace('|', ' ')} phrase="every link"/></h2>
@@ -203,7 +205,8 @@ export default function AboutContent() {
 
         <ProjectRail />
 
-        <section className={LIGHT_SECTION}>
+        <section className={`${LIGHT_SECTION} relative isolate overflow-clip`}>
+          <SoftForm variant="sweep" side="left" />
           <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-[7vw]">
             <motion.div
               {...directorReveal}

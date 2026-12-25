@@ -26,7 +26,9 @@
 .more { letter-spacing:.1em; margin-top: 1.6rem; border-bottom: 1px solid; min-height: 44px; gap: 2rem; }
 .more span { font-size: 18px; transition: transform .4s; }
 .more:hover span { transform: translate(3px,-3px); }
-.intro { background: var(--color-background); position:relative; overflow:clip; }
+.intro { background: var(--color-background); position:relative; overflow:clip; isolation:isolate; }
+/* the soft form only behind the heading, above the photo triptych */
+.introForm { bottom: auto !important; height: 120svh; }
 
 .center { text-align:center; padding: clamp(76px,9vw,170px) 5% 0; }
 .center h2 { margin-top: 2.6rem; }

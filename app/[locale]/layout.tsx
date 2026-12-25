@@ -1,6 +1,6 @@
 import { organizationId, pageLinks, siteUrl } from '@/lib/seo';
 import type { Metadata } from "next";
-import { Inter_Tight, Newsreader } from "next/font/google";
+import { Cormorant, Inter_Tight } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -21,10 +21,12 @@ const interTight = Inter_Tight({
   display: "swap",
 });
 
-// Headings: Newsreader, a light variable serif. Its weight can animate, so
-// letters grow from thin to regular as headings appear (GrowText).
-const serif = Newsreader({
+// Headings: Cormorant, a tall high-contrast display serif in the manner of
+// a luxury property site. Variable weight (300 to 700), so headings can still
+// grow from thin to regular as they appear (GrowText).
+const serif = Cormorant({
   subsets: ["latin"],
+  weight: "variable",
   variable: "--font-serif",
   display: "swap",
   fallback: ["Georgia", "Times New Roman", "serif"],

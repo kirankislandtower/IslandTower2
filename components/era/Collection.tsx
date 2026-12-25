@@ -6,6 +6,7 @@ import localFont from 'next/font/local';
 import { m, useInView, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
 import LetterheadSwoosh from '@/components/page/LetterheadSwoosh';
+import SoftForm from '@/components/page/SoftForm';
 import { Link } from '@/i18n/navigation';
 import { useReducedMotion } from './kit';
 import s from './collection.module.css';
@@ -32,6 +33,7 @@ export function Introduction() {
   const right = useTransform(side,v=>`${v}vw`);
   const opacity = useTransform(scrollYProgress,[.72,.98],[0,1]);
   return <section data-section="who" className={`${script.variable} ${s.intro}`}>
+    <SoftForm variant="sweep" side="right" className={s.introForm} />
     <div className={s.center}>
       <p className={s.label}>{t('Home2.intro.label')}</p>
       <h2 data-fade={ar ? "text" : "lines"} className={s.title}>{ar ? t('Era.intro.title') : <><span className="block">The network </span><span className="block">behind the <em>skyline</em></span></>}</h2>

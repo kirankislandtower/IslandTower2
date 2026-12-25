@@ -1,5 +1,6 @@
 'use client';
 
+import SoftForm from '@/components/page/SoftForm';
 import editorial from '@/components/page/editorial.module.css';
 
 
@@ -38,7 +39,8 @@ export default function ContactContent() {
         <a href="#contact-form" className="type-action inline-flex gap-6 items-center border-b border-current pb-2 focus-ring">{nav('getQuote')} <span aria-hidden="true">↓</span></a>
       </TitleHero>
 
-      <section className={`${GUTTER} pb-28 md:pb-44`}>
+      <section className={`${GUTTER} pb-28 md:pb-44 relative isolate overflow-clip`}>
+        <SoftForm variant="arc" side="right" />
         <Rise className="grid lg:grid-cols-3 gap-6">
           <Inbox
             label={p('generalLabel')} value="info@islandtoweruae.ae" href="mailto:info@islandtoweruae.ae" text={p('generalText')}
@@ -56,7 +58,8 @@ export default function ContactContent() {
       </section>
 
       {/* Offices beside a large photograph */}
-      <section className={`${GUTTER} pb-28 md:pb-44`}>
+      <section className={`${GUTTER} pb-28 md:pb-44 relative isolate overflow-clip`}>
+        <SoftForm variant="sweep" side="left" />
         <div className={`${editorial.expand} grid lg:grid-cols-[.95fr_1.25fr] min-h-[560px]`}>
           <Rise className="h-full">
             <div className="relative h-full min-h-[420px] overflow-clip bg-foreground">

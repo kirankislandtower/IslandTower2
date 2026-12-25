@@ -1,0 +1,50 @@
+.row {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 14px 16px;
+  align-items: start;
+  padding: 26px 0;
+}
+
+@media (min-width: 768px) {
+  .row { grid-template-columns: 64px 1fr 220px 44px; gap: 24px; padding: 34px 0; }
+}
+
+.title { transition: transform .6s cubic-bezier(.16, .84, .3, 1), color .4s ease; }
+@media (hover: hover) {
+  .list:hover .title { color: rgb(26 26 23 / .38); }
+  .list .row:hover .title { color: var(--color-foreground); transform: translateX(14px); }
+  [dir='rtl'] .list .row:hover .title { transform: translateX(-14px); }
+}
+
+/* phones: the photograph sits in the row */
+.thumb {
+  grid-column: 2;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* the floating photograph that follows the pointer */
+.float {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(30vw, 380px);
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  scale: .86;
+  transition: opacity .35s ease, scale .5s cubic-bezier(.16, .84, .3, 1);
+  box-shadow: 0 40px 80px -30px rgb(26 26 23 / .55);
+  z-index: 2;
+}
+.on { opacity: 1; scale: 1; }
+.shot { opacity: 0; transition: opacity .35s ease; }
+.shown { opacity: 1; }
+
+@media (hover: none), (pointer: coarse) { .float { display: none; } }
+@media (max-width: 767px) { .float { display: none; } }

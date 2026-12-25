@@ -14,6 +14,7 @@ import { LetsTalk, PageShell, StoryCard, useQuote } from '@/components/page/kit'
 import ScatterHero from '@/components/page/ScatterHero';
 import GrowText, { LIGHT } from '@/components/page/GrowText';
 import MepTrack from '@/components/services/MepTrack';
+import SoftForm from '@/components/page/SoftForm';
 import ServiceIndex from '@/components/page/ServiceIndex';
 import DistrictStory from '@/components/page/DistrictStory';
 import { projects as allProjects, localizeProject, type Locale } from '@/lib/projects';
@@ -118,7 +119,8 @@ export default function ServicesContent({ children }: { children: React.ReactNod
       />
 
 
-      <section className={`${GUTTER} pt-20 md:pt-32 pb-10 md:pb-14`}>
+      <section className={`${GUTTER} relative isolate overflow-clip pt-20 md:pt-32 pb-10 md:pb-14`}>
+        <SoftForm variant="arc" side="left" />
         <div className="mx-auto max-w-[900px] text-center flex flex-col items-center">
           <Rise><Label>{t('eyebrow')}</Label></Rise>
           <p className={`${LIGHT} mt-7 text-[30px] sm:text-[40px] md:text-[clamp(40px,3.6vw,58px)] leading-[1.08] max-w-[22ch]`}>
@@ -165,7 +167,8 @@ export default function ServicesContent({ children }: { children: React.ReactNod
       />
 
       {/* Infrastructure: the third pillar, the civil works under the road */}
-      <section tabIndex={-1} id="infrastructure" className={`${GUTTER} pt-28 md:pt-44 pb-4 md:pb-6 scroll-mt-0`}>
+      <section tabIndex={-1} id="infrastructure" className={`${GUTTER} pt-28 md:pt-44 pb-4 md:pb-6 scroll-mt-0 relative isolate overflow-clip`}>
+        <SoftForm variant="sweep" side="right" tint="red" />
         <div className="grid lg:grid-cols-2 gap-8 items-end">
           <Heading label={t('infraEyebrow')} title={t('infraHeadline')} />
           <Rise delay={0.1}><p className="text-[16px] md:text-[17px] leading-[1.6] font-medium text-foreground/75 max-w-[52ch]">{t('infraDescription')}</p></Rise>
@@ -176,7 +179,8 @@ export default function ServicesContent({ children }: { children: React.ReactNod
       </section>
 
       {/* Our own equipment */}
-      <section className={`${GUTTER} py-28 md:py-44`}>
+      <section className={`${GUTTER} py-28 md:py-44 relative isolate overflow-clip`}>
+        <SoftForm variant="arc" side="left" />
         <div className="grid lg:grid-cols-2 gap-8 items-end">
           <Heading label={t('equipEyebrow')} title={t('equipHeadline')} />
           <Rise delay={0.1}><p className="text-[16px] md:text-[17px] leading-[1.6] font-medium text-foreground/75 max-w-[52ch]">{t('equipDescription')}</p></Rise>

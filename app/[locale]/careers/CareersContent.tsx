@@ -1,5 +1,6 @@
 'use client';
 
+import SoftForm from '@/components/page/SoftForm';
 import Flange from '@/components/page/Flange';
 import { FRAME as GUTTER } from '@/components/era/kit';
 
@@ -34,7 +35,8 @@ export default function CareersContent() {
       </TitleHero>
 
       {/* Why Island Tower */}
-      <section className={`${GUTTER} pb-20 md:pb-32`}>
+      <section className={`${GUTTER} pb-20 md:pb-32 relative isolate overflow-clip`}>
+        <SoftForm variant="arc" side="right" />
         <div className="grid lg:grid-cols-[.9fr_1fr] gap-10 lg:gap-[8vw] items-stretch">
           <div className="flex flex-col justify-center gap-12 lg:order-last">
             <Head label={t('whyEyebrow')} title={t('whyHeadline')} />
@@ -54,7 +56,6 @@ export default function CareersContent() {
           </div>
           <Photo src="/images/site/district-cooling-welder.webp" alt="" className="aspect-[4/5] lg:aspect-auto lg:min-h-[600px]" sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
-
       </section>
 
       <section aria-labelledby="disciplines" className={`${GUTTER} bg-foreground text-card py-14 md:py-24 mb-20 md:mb-32 overflow-clip`}>
@@ -101,7 +102,8 @@ export default function CareersContent() {
       </section>
 
       {/* How we train */}
-      <section className={`${GUTTER} pb-20 md:pb-32`}>
+      <section className={`${GUTTER} pb-20 md:pb-32 relative isolate overflow-clip`}>
+        <SoftForm variant="sweep" side="left" />
         <div className="border-t border-foreground/[0.12] pt-5">
           <Head label={t('trainingEyebrow')} title={t('trainingHeadline')} />
           <div className="mt-12 grid sm:grid-cols-3 gap-3">
@@ -129,10 +131,10 @@ export default function CareersContent() {
               <li key={f.q} className="border-b border-foreground/[0.12]">
                 <details open={i === 0} className="group">
                   <summary className="flex items-center justify-between gap-6 py-5 text-start text-[16px] font-medium cursor-pointer focus-ring [&::-webkit-details-marker]:hidden">
-                    {f.q}
-                    <span aria-hidden="true" className="grid place-items-center shrink-0 w-7 h-7 rounded-full bg-foreground/5 transition-transform group-open:rotate-45">+</span>
+                    <span className="min-w-0 text-pretty">{f.q}</span>
+                    <span aria-hidden="true" className="grid place-items-center shrink-0 w-7 h-7 rounded-full bg-foreground/5"><span className="motion-safe:transition-transform group-open:rotate-45">+</span></span>
                   </summary>
-                  <p className="pb-5 type-summary text-foreground/70 max-w-[60ch]">{f.a}</p>
+                  <p className="motion-safe:animate-[answerIn_.35s_ease-out] pb-5 type-summary text-foreground/70 max-w-[60ch]">{f.a}</p>
                 </details>
               </li>
             ))}

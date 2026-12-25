@@ -9,6 +9,10 @@ import { useEffect, useMemo, useState } from 'react';
 import ScatterHero from '@/components/page/ScatterHero';
 import PipeRoute from '@/components/projects/PipeRoute';
 import DrawnToBuilt from '@/components/projects/DrawnToBuilt';
+import ProjectStats from '@/components/projects/ProjectStats';
+import OtherList from '@/components/projects/OtherList';
+import GalleryRows from '@/components/projects/GalleryRows';
+import SoftForm from '@/components/page/SoftForm';
 import GrowText from '@/components/page/GrowText';
 import Image from 'next/image';
 import { AnimatePresence, m as motion } from 'framer-motion';
@@ -35,6 +39,13 @@ export default function ProjectsContent() {
   const core = all.filter((x) => x.tier === 'core');
   const other = all.filter((x) => x.tier === 'other');
   // The largest contract leads the core projects
+  // the listed contract values, added up and rounded down to a clean figure
+  const contractMillions = Math.floor(allProjects.reduce((sum, x) => {
+    const m = x.contractValue?.en.match(/([\d.,]+)\s*(Million)?/i);
+    if (!m) return sum;
+    const n = parseFloat(m[1].replace(/,/g, ''));
+    return sum + (m[2] ? n : n / 1e6);
+  }, 0) / 10) * 10;
   const featured = core[0];
   // Four core projects become drawing-to-photo stages (their photographs
   // trace cleanly); the rest are stops on the pipe route.
@@ -61,15 +72,16 @@ export default function ProjectsContent() {
           playbackLabels={{ play: t('playFilm'), pause: t('pauseFilm'), duration: '00:27' }}
           headingClassName="text-[8.25vw] md:text-[min(5.6vw,9.4svh)]"
         />
-        <div className={`${GUTTER} py-8 md:py-12`}>
-          <ul className="grid grid-cols-5 items-center gap-x-2 sm:gap-x-4 max-w-[640px] mx-auto isolate">
-            {MARKS.map((m) => (
-              <li key={m} className="relative h-10 md:h-[46px]">
-                <Image src={`/images/clients/${m}.jpg`} alt="" fill sizes="84px" className="object-contain mix-blend-multiply" />
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ProjectStats
+          clientsLabel={t('statsClients')}
+          marks={MARKS}
+          stats={[
+            { value: all.length, label: t('statsProjects') },
+            { value: core.length, label: t('statsCore') },
+            { value: contractMillions, prefix: 'AED', suffix: 'M+', label: t('statsValue') },
+            { value: 2003, from: 1985, year: true, label: t('statsSince') },
+          ]}
+        />
 
         {/* Jump links to each part of the page */}
         <ProjectNav sections={sections} />
@@ -85,46 +97,25 @@ export default function ProjectsContent() {
         <DrawnToBuilt projects={drawn} copy={{ label: t('drawnLabel'), title: t('drawnTitle'), text: t('drawnText'), fig: t('drawnFig'), valueLabel: d('contractValue'), cta: p('readCase') }} />
 
         {/* Our other projects */}
-        <section data-reveal="off" id="other" className="scroll-mt-[150px] bg-muted">
+        <section data-reveal="off" id="other" className="scroll-mt-[150px] bg-muted relative isolate overflow-clip">
+          <SoftForm variant="sweep" side="left" tint="red" />
           <div className={`${GUTTER} py-20 md:py-28`}>
             <SectionHead label={t('otherLabel')} title={t('otherTitle')} text={t('otherText')} note={t('imageNote')} />
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
-              {other.map((x, i) => (
-                <li key={x.slug}>
-                  <Rise delay={(i % 3) * 0.06}>
-                    <SmallCard x={x} />
-                  </Rise>
-                </li>
-              ))}
-            </ul>
+            <OtherList projects={other} />
           </div>
         </section>
 
         {/* Illustrations based on site photos */}
-        <section data-reveal="off" id="photos" className={`${GUTTER} scroll-mt-[150px] py-24 md:py-36`}>
-          <SectionHead label={t('photosLabel')} title={t('photosTitle')} text={t('photosText')} />
-          <ul className="grid grid-cols-2 md:grid-cols-4 auto-rows-[150px] sm:auto-rows-[200px] lg:auto-rows-[240px] grid-flow-dense gap-3 md:gap-4">
-            {sitePhotos.map((ph, i) => (
-              <li
-                key={ph.src}
-                className={ph.shape === 'wide' ? 'col-span-2' : ph.shape === 'tall' ? 'row-span-2' : ''}
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpen(i)}
-                  aria-label={`${t('openPhoto')}: ${ph.caption[locale]}`}
-                  className="group relative block w-full h-full overflow-clip bg-foreground/10 cursor-zoom-in focus-ring"
-                >
-                  <Drift amount={5}>
-                    <Image src={ph.src} alt="" fill sizes={ph.shape === 'wide' ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 50vw'} className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
-                  </Drift>
-                  <span className="absolute inset-x-0 bottom-0 p-3 md:p-4 bg-gradient-to-t from-black/70 to-transparent text-start text-[12px] md:text-[13px] font-medium leading-snug text-card opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity">
-                    {ph.caption[locale]}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
+        <section data-reveal="off" id="photos" className="scroll-mt-[150px] py-24 md:py-36 relative isolate overflow-clip">
+          <SoftForm variant="arc" side="right" />
+          <div className={GUTTER}>
+            <SectionHead label={t('photosLabel')} title={t('photosTitle')} text={t('photosText')} />
+          </div>
+          <GalleryRows
+            photos={sitePhotos.map((ph) => ({ src: ph.src, caption: ph.caption[locale], wide: ph.shape === 'wide' }))}
+            onOpen={setOpen}
+            openLabel={t('openPhoto')}
+          />
         </section>
 
         <div className="border-t border-foreground/[0.12] mx-[18px] md:mx-6 lg:mx-8" />
@@ -215,27 +206,6 @@ function SectionHead({ label, title, text, note }: { label: string; title: strin
         {note && <p className="mt-3 text-sm text-muted-foreground">{note}</p>}
       </Rise>
     </div>
-  );
-}
-
-// A smaller project: picture, category, title and client
-function SmallCard({ x }: { x: LocalizedProject }) {
-  return (
-    <Link href={`/projects/${x.slug}`} className="group block focus-ring rounded-[12px]">
-      <div className="relative aspect-[4/3] overflow-clip rounded-[10px] md:rounded-[12px] bg-foreground/10">
-        <Drift amount={7}>
-          <Image src={x.image} alt="" fill sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
-        </Drift>
-      </div>
-      <div className="mt-4 flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <span className="type-label text-foreground/55">{x.category}</span>
-          <h3 className="mt-1.5 type-card-title">{x.title}</h3>
-          {x.client && <p className="mt-1 text-[13px] font-medium text-foreground/60">{x.client}</p>}
-        </div>
-        <ArrowCircle className="shrink-0 mt-1 bg-foreground text-card transition-colors duration-300 group-hover:bg-accent" />
-      </div>
-    </Link>
   );
 }
 

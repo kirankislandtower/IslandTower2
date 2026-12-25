@@ -1,5 +1,6 @@
 'use client';
 
+import SoftForm from '@/components/page/SoftForm';
 import { DisplayTitle } from '@/components/page/Editorial';
 import editorial from '@/components/page/editorial.module.css';
 
@@ -26,7 +27,8 @@ export default function NewsContent() {
 
   return (
     <PageShell>
-      <section className={`${GUTTER} pt-28 md:pt-36 pb-16 md:pb-24`}>
+      <section className={`${GUTTER} pt-28 md:pt-36 pb-16 md:pb-24 relative isolate overflow-clip`}>
+        <SoftForm variant="sweep" side="right" />
         <div className="text-center"><Label>{t('eyebrow')}</Label></div>
         <h1 className={editorial.masthead}>
           <DisplayTitle text={t('title')} phrase="the field."/>
