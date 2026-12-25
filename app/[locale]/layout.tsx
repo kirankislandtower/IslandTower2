@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import SmoothScroll from "@/components/SmoothScroll";
 import TextArrive from '@/components/TextArrive';
+import CinemaLight from '@/components/CinemaLight';
 import MotionFeatures from '@/components/MotionFeatures';
 import PageCurtain from "@/components/PageCurtain";
 import { routing } from "@/i18n/routing";
@@ -176,6 +177,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <MotionFeatures>
           {children}
+          <CinemaLight />
           <WhatsAppButton />
           <SmoothScroll />
           <PageCurtain />

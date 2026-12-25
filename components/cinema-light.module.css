@@ -1,0 +1,64 @@
+/* Cinema light: fixed over the page, below the menu (z 40/50), multiplied so
+   it shades only light grounds. Both shapes are heavily blurred: window
+   mullions slanting across the page, and one long curved shadow. */
+.light {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  overflow: hidden;
+  contain: strict;
+}
+
+/* slanted window light: bright panes between soft mullion shadows */
+.beams {
+  position: absolute;
+  inset: -30% -40%;
+  background: repeating-linear-gradient(
+    105deg,
+    transparent 0 9vw,
+    rgb(40 38 32 / .085) 11vw 14vw,
+    transparent 16vw 27vw
+  );
+  filter: blur(34px);
+  transform: translate3d(0, 0, 0) rotate(0deg);
+  mask-image: linear-gradient(100deg, #000 0%, #000 38%, transparent 70%);
+}
+
+/* the long curved shadow, like the edge of a chair or a vault, out of focus */
+.curve {
+  position: absolute;
+  width: 120vmax;
+  height: 120vmax;
+  right: -62vmax;
+  top: -18vmax;
+  border-radius: 50%;
+  border: 9vmax solid rgb(40 38 32 / .07);
+  filter: blur(46px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .beams { animation: drift linear both; animation-timeline: scroll(root); }
+    .curve { animation: sway linear both; animation-timeline: scroll(root); }
+  }
+}
+
+@keyframes drift {
+  from { transform: translate3d(-4vw, 0, 0) rotate(-2deg); }
+  to { transform: translate3d(6vw, -8vh, 0) rotate(3deg); }
+}
+
+@keyframes sway {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(-10vw, 14vh, 0) rotate(-14deg); }
+}
+
+/* phones: lighter, so text stays crisp on a small screen */
+@media (max-width: 767px) {
+  .beams { opacity: .7; }
+  .curve { opacity: .6; }
+}
+
+@media print { .light { display: none; } }
