@@ -29,7 +29,8 @@ export default function SmoothScroll() {
   }, []);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Touch scrolling and anchor navigation already have native momentum.
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse), (max-width: 767px)').matches) return;
 
     const lenis = new Lenis({ duration: 1.15, anchors: { offset: -90 }, autoRaf: true });
     window.__lenis = lenis;

@@ -11,6 +11,11 @@ import GrowText, { LIGHT } from '@/components/page/GrowText';
 const DistrictScene3D = dynamic(() => import('@/components/page/DistrictScene3D'), { ssr: false });
 
 function webglAvailable() {
+  // Keep the animated drawing on constrained phones. It tells the same
+  // four steps without allocating the city meshes and shadow maps.
+  const memory = (navigator as Navigator & {deviceMemory?: number}).deviceMemory;
+  if (matchMedia('(pointer: coarse), (max-width: 767px)').matches &&
+      ((memory ?? 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4)) return false;
   try {
     const c = document.createElement('canvas');
     return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));

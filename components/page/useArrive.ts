@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { useAnimationControls } from 'framer-motion';
-import { ARRIVE_EASE, ARRIVE_S, ARRIVE_Y, belowFold, whenArrives } from './arrive';
+import { ARRIVE_EASE, ARRIVE_S, ARRIVE_Y, belowFold, scrollRise, whenArrives } from './arrive';
 
 type Before = { delay: number; duration: number; ease: [number, number, number, number]; margin: string };
 
@@ -25,6 +25,11 @@ export function useArrive(before: Before) {
       }, { rootMargin: margin });
       io.observe(el);
       return () => io.disconnect();
+    }
+    const detach = scrollRise(el);
+    if (detach) {
+      controls.set({ opacity: 1, y: 0 });
+      return detach;
     }
     controls.set({ y: ARRIVE_Y });
     return whenArrives(el, () => {

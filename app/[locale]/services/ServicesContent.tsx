@@ -1,6 +1,10 @@
 'use client';
 
+import { DisciplineLinks } from '@/components/page/Editorial';
+
+
 import { FRAME as GUTTER } from '@/components/era/kit';
+import Part from '@/components/engineering/Part';
 
 import Image from 'next/image';
 import { useRef } from 'react';
@@ -113,8 +117,8 @@ export default function ServicesContent({ children }: { children: React.ReactNod
         compact
       />
 
-      {/* One plain statement, set large, and the one action */}
-      <section className={`${GUTTER} pt-28 md:pt-44 pb-10 md:pb-14`}>
+
+      <section className={`${GUTTER} pt-20 md:pt-32 pb-10 md:pb-14`}>
         <div className="mx-auto max-w-[900px] text-center flex flex-col items-center">
           <Rise><Label>{t('eyebrow')}</Label></Rise>
           <p className={`${LIGHT} mt-7 text-[30px] sm:text-[40px] md:text-[clamp(40px,3.6vw,58px)] leading-[1.08] max-w-[22ch]`}>
@@ -122,10 +126,11 @@ export default function ServicesContent({ children }: { children: React.ReactNod
           </p>
           <Rise delay={0.2} className="mt-10"><QuoteButton label={pd('getQuote')} /></Rise>
         </div>
+        <DisciplineLinks />
       </section>
 
       {/* District cooling: the network, then the services as an index */}
-      <section id="district-cooling" className={`${GUTTER} pb-28 md:pb-44 scroll-mt-28`}>
+      <section tabIndex={-1} id="district-cooling" className={`${GUTTER} pb-28 md:pb-44 scroll-mt-28`}>
         {/* How district cooling works, told step by step with the scroll */}
         <DistrictStory
           label={t('dcEyebrow')}
@@ -144,11 +149,12 @@ export default function ServicesContent({ children }: { children: React.ReactNod
       </section>
 
       {/* MEP, on dark ground: photo cards */}
-      <section id="mep" className="bg-foreground text-card py-28 md:py-40 scroll-mt-0">
+      <section tabIndex={-1} id="mep" className="bg-foreground text-card py-28 md:py-40 scroll-mt-0">
         <div className={`${GUTTER}`}>
-          <div className="grid lg:grid-cols-2 gap-8 items-end">
+          <div className="grid grid-cols-[1fr_auto] gap-x-[5vw] gap-y-6 items-center">
             <Heading label={t('mepEyebrow')} title={t('mepHeadline')} light />
-            <Rise delay={0.1}><p className="text-[16px] md:text-[17px] leading-[1.6] font-medium text-card/70 max-w-[52ch]">{t('mepDescription')}</p></Rise>
+            <Part kind="fan" className="w-[27vw] md:row-span-2 md:me-[5vw] max-w-[390px]" />
+            <Rise delay={0.1} className="col-span-2 md:col-span-1 md:self-start"><p className="text-[16px] md:text-[18px] leading-[1.6] text-card/75 max-w-[50ch]">{t('mepDescription')}</p></Rise>
           </div>
           <div className="mt-12 grid gap-y-12 md:mt-20 md:grid-cols-2 md:gap-x-[3vw] md:gap-y-20 lg:grid-cols-12">
             {mep.map((s, i) => (
@@ -176,7 +182,7 @@ export default function ServicesContent({ children }: { children: React.ReactNod
       </section>
 
       {/* Infrastructure: the third pillar, the civil works under the road */}
-      <section id="infrastructure" className={`${GUTTER} pt-28 md:pt-44 pb-4 md:pb-6 scroll-mt-0`}>
+      <section tabIndex={-1} id="infrastructure" className={`${GUTTER} pt-28 md:pt-44 pb-4 md:pb-6 scroll-mt-0`}>
         <div className="grid lg:grid-cols-2 gap-8 items-end">
           <Heading label={t('infraEyebrow')} title={t('infraHeadline')} />
           <Rise delay={0.1}><p className="text-[16px] md:text-[17px] leading-[1.6] font-medium text-foreground/75 max-w-[52ch]">{t('infraDescription')}</p></Rise>

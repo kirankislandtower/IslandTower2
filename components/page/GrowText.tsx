@@ -12,7 +12,7 @@ async function loadSplitText() {
   return { gsap, SplitText };
 }
 
-export const LIGHT = 'font-serif tracking-[-0.03em] [font-weight:360]';
+export const LIGHT = 'type-display';
 
 type Props = {
   text: string;

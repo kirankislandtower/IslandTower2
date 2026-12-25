@@ -1,5 +1,9 @@
 'use client';
 
+import { DisplayTitle } from '@/components/page/Editorial';
+import editorial from '@/components/page/editorial.module.css';
+
+
 import { m as motion } from 'framer-motion';
 import { FRAME as GUTTER, useReducedMotion } from '@/components/era/kit';
 
@@ -17,6 +21,7 @@ import ProjectRail from './ProjectRail';
 
 const DARK = 'relative before:absolute before:inset-0 before:-z-20 before:bg-foreground text-card';
 const SECTION = `${GUTTER} py-20 md:py-28 lg:py-[8vw]`;
+const LIGHT_SECTION = `${SECTION} bg-card`;
 const SPLIT = 'grid items-center gap-10 lg:grid-cols-2 lg:gap-[7vw]';
 const TITLE = `${SERIF} text-[clamp(2.6rem,5vw,6rem)] leading-[1.02] rtl:leading-tight text-balance`;
 const BODY = 'text-base md:text-lg leading-relaxed text-foreground/75 max-w-[52ch]';
@@ -109,10 +114,10 @@ export default function AboutContent() {
       </section>
 
       <SoftReveal>
-        <section className={`${SECTION} ${SPLIT}`}>
+        <section className={`${LIGHT_SECTION} ${SPLIT}`}>
           <Rise>
             <Label>{t('buildLabel')}</Label>
-            <h2 className={`${TITLE} mt-5 first-letter:uppercase`}>{t('buildTitle').replace('|', ' ')}</h2>
+            <h2 className={`${TITLE} mt-5 first-letter:uppercase`}><DisplayTitle text={t('buildTitle').replace('|', ' ')} phrase="every link"/></h2>
             <p className={`${BODY} mt-5`}>{t('buildText')}</p>
             <ul className="mt-9 border-b border-foreground/20">
               {[1, 2, 3, 4, 6].map(n => (
@@ -126,7 +131,7 @@ export default function AboutContent() {
               ))}
             </ul>
           </Rise>
-          <Rise className="relative aspect-[5/4] lg:aspect-[5/6] overflow-hidden rounded-xl">
+          <Rise className={`${editorial.expand} relative aspect-[5/4] lg:aspect-[5/6] overflow-hidden`}>
             <Image src="/images/about/cooling-plant.webp" alt="" fill sizes="(min-width:1024px) 44vw, 92vw" className="object-cover" />
           </Rise>
         </section>
@@ -168,23 +173,23 @@ export default function AboutContent() {
           </div>
         </section>
 
-        <section className={`${SECTION} grid lg:grid-cols-[0.9fr_1fr] gap-12 lg:gap-[8vw] items-start`}>
+        <section className={`${LIGHT_SECTION} grid lg:grid-cols-[0.9fr_1fr] gap-12 lg:gap-[8vw] items-start`}>
           <div className="[@media(min-width:1024px)_and_(min-height:850px)]:sticky lg:top-28">
             <Label>{t('timelineEyebrow')}</Label>
             <h2 className={`${TITLE} mt-5`}>{t('timelineHeadline')}</h2>
             <p className={`${BODY} mt-5`}>{t('subtitle')}</p>
-            <Rise className="relative mt-8 aspect-[16/9] max-h-[42svh] overflow-hidden rounded-xl rounded-se-[7rem]">
+            <Rise className="relative mt-8 aspect-[16/9] max-h-[42svh] overflow-hidden ">
               <Image src="/images/about/flushing-network.webp" alt={t('journeyImageAlt')} fill sizes="(min-width:1024px) 42vw, 92vw" className="object-cover" />
             </Rise>
           </div>
           <ol className="ms-1">
             {milestones.map((m, i) => (
-              <li key={m.label} className="relative ps-6 md:ps-10 pb-9 last:pb-0 border-s border-foreground/20 last:border-transparent">
+              <li key={m.label} className={`${editorial.milestone} relative ps-6 md:ps-10 pb-14 last:pb-0 border-s border-foreground/20 last:border-transparent`}>
                 <span aria-hidden="true" className="absolute -start-[5px] top-2 size-[9px] rounded-full bg-accent ring-4 ring-card" />
                 <Rise className="grid sm:grid-cols-[7rem_1fr] gap-2 md:gap-6">
                   <span className={`${SERIF} text-[38px] lg:text-[44px] leading-none rtl:text-right`} dir="ltr">{m.year}</span>
                   <div>
-                    <h3 className="text-xl font-medium">{m.label}</h3>
+                    <h3 className="type-card-title">{m.label}</h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{m.text}</p>
                     {i === 2 && <div className="relative mt-4 aspect-[5/2] overflow-hidden rounded-xl">
                       <Image src="/images/scenes/kuwait.webp" alt={m.label} fill sizes="(min-width:1024px) 32vw, 90vw" className="object-cover" />
@@ -198,7 +203,7 @@ export default function AboutContent() {
 
         <ProjectRail />
 
-        <section className={SECTION}>
+        <section className={LIGHT_SECTION}>
           <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-[7vw]">
             <motion.div
               {...directorReveal}
@@ -253,11 +258,11 @@ export default function AboutContent() {
               ))}
             </dl>
           </Rise>
-          <Rise className="relative aspect-[5/4] lg:aspect-[5/6] overflow-hidden rounded-xl">
+          <Rise className={`${editorial.expand} relative aspect-[5/4] lg:aspect-[5/6] overflow-hidden`}>
             <Image src="/images/about/commissioning.webp" alt="" fill sizes="(min-width:1024px) 44vw, 92vw" className="object-cover" />
           </Rise>
         </section>
-        <section className={SECTION}>
+        <section className={LIGHT_SECTION}>
           <h2 className={`${TITLE} mb-10`}>{t('commitmentsTitle')}</h2>
           <ApprovalLedger approvals={[]} commitments={commitments} />
         </section>

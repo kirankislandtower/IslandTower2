@@ -7,18 +7,19 @@ import { useTranslations } from 'next-intl';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import LocaleSwitcher from '../LocaleSwitcher';
 import { EASE, BrandLogo } from './kit';
-import { coverThen } from '../PageCurtain';
+import { showCurtain } from '../PageCurtain';
 
 // The panel's drop: slow out of the bar, quick through the middle, soft landing
 const DROP = { duration: 1, ease: [0.76, 0, 0.24, 1] as [number, number, number, number] };
 
-export default function EraNav({ onQuote }: { onQuote: () => void }) {
+export default function EraNav({ onQuote, transparent = false }: { onQuote: () => void; transparent?: boolean }) {
   const t = useTranslations('Home3.nav');
   const e = useTranslations('Era.nav');
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
   const pathname = usePathname();
+  const overlay = transparent && !open && !solid;
   const navTop = ['/', '/about', '/services', '/projects'].includes(pathname) ? 'top-4 md:top-5' : 'top-3 md:top-4';
   const menuBtn = useRef<HTMLButtonElement>(null);
   const first = useRef<HTMLAnchorElement>(null);
@@ -47,15 +48,33 @@ export default function EraNav({ onQuote }: { onQuote: () => void }) {
     else if (root().menu === 'open') delete root().menu;
   }, [open]);
   useEffect(() => () => { delete document.documentElement.dataset.menu; }, []);
-  // To another page: the curtain settles over the menu, then the route
-  // changes beneath it and it lifts to show the new page
-  const go = (ev: React.MouseEvent, href: string) => {
-    if (isOn(href)) { setOpen(false); return; }
+  const fallback = useRef<number>();
+  useEffect(() => {
+    const reset = () => {
+      window.clearTimeout(fallback.current);
+      delete document.documentElement.dataset.menu;
+      setOpen(false);
+    };
+    window.addEventListener('pageshow', reset);
+    return () => {
+      window.clearTimeout(fallback.current);
+      window.removeEventListener('pageshow', reset);
+    };
+  }, [pathname]);
+
+  // Let Link start immediately. If the client router stalls, use the
+  // localized URL already rendered on the anchor for a document request.
+  const go = (ev: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
-    root().menu = 'leaving';
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setOpen(false); return; }
-    ev.preventDefault();
-    coverThen(() => router.push(href));
+    window.clearTimeout(fallback.current);
+    setOpen(false);
+    if (pathname === href) return;
+    const destination = ev.currentTarget.href;
+    const from = window.location.href;
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) showCurtain();
+    fallback.current = window.setTimeout(() => {
+      if (window.location.href === from) window.location.assign(destination);
+    }, 3000);
   };
   // Fetch the main pages as soon as the visitor reaches for the menu
   const router = useRouter();
@@ -92,8 +111,8 @@ export default function EraNav({ onQuote }: { onQuote: () => void }) {
 
   return (
     <>
-      <header className={`fixed ${navTop} inset-x-3 md:inset-x-8 z-50 rounded-2xl transition-[transform,background-color] duration-300 ease-out motion-reduce:transition-none focus-within:translate-y-0 ${hidden && !open ? '-translate-y-[calc(100%+2rem)]' : 'translate-y-0'} ${solid && !open ? 'bg-background/95 shadow-sm backdrop-blur-md' : 'bg-muted'}`}>
-        <div className="h-[56px] md:h-[60px] px-3 md:px-5 grid grid-cols-[1fr_auto_1fr] items-center text-foreground">
+      <header className={`fixed ${navTop} inset-x-3 md:inset-x-8 z-50 rounded-2xl transition-[transform,background-color] duration-300 ease-out motion-reduce:transition-none focus-within:translate-y-0 ${hidden && !open ? '-translate-y-[calc(100%+2rem)]' : 'translate-y-0'} ${overlay ? 'bg-transparent [&_a[dir]]:hidden [&_button]:border-white/40 [&_button>span]:border-white/40' : solid && !open ? 'bg-background/95 shadow-sm backdrop-blur-md' : 'bg-muted'}`}>
+        <div className={`h-[56px] md:h-[60px] px-3 md:px-5 grid grid-cols-[1fr_auto_1fr] items-center ${overlay ? "text-white" : "text-foreground"}`}>
           <button
             ref={menuBtn}
             aria-label={open ? t('close') : t('menu')}
@@ -115,7 +134,7 @@ export default function EraNav({ onQuote }: { onQuote: () => void }) {
             <span className="hidden sm:inline text-[13px] font-medium tracking-[0.1em] uppercase">{open ? t('close') : t('menu')}</span>
           </button>
 
-          <Link href="/" className="focus-ring rounded-[6px]" aria-label="Island Tower, home">
+          <Link href="/" className="focus-ring rounded-[6px] px-3 py-2" aria-label="Island Tower, home">
             <BrandLogo priority className="w-auto !h-[17px] md:!h-[19px]" />
           </Link>
 
@@ -124,7 +143,7 @@ export default function EraNav({ onQuote }: { onQuote: () => void }) {
             <button
               type="button"
               onClick={onQuote}
-              className="hidden md:inline-flex items-center h-11 px-6 rounded-full border border-foreground/40 text-[12px] font-medium tracking-[0.1em] uppercase hover:bg-foreground hover:text-white transition-colors cursor-pointer focus-ring"
+              className="hidden md:inline-flex items-center h-11 px-6 rounded-full border border-foreground/40 type-action hover:bg-foreground hover:text-white transition-colors cursor-pointer focus-ring"
             >
               {e('quote')}
             </button>
@@ -179,7 +198,7 @@ export default function EraNav({ onQuote }: { onQuote: () => void }) {
             >
               <Image src="/images/logo/island-tower-mark.png" alt="" fill sizes="(min-width: 1024px) 30vw, 40vw" className="object-contain" />
             </motion.div>
-            <div className="relative min-h-full px-5 md:px-[4.5vw] pt-28 md:pt-36 pb-8 grid lg:grid-cols-12 gap-x-10 gap-y-14">
+            <div className="relative min-h-full px-5 md:px-[4.5vw] pt-28 md:pt-36 pb-8 grid lg:grid-cols-12 gap-x-10 gap-y-7 md:gap-y-14">
               <nav className="lg:col-span-7" aria-label={t('menu')}>
                 <ul>
                   {main.map((l, i) => (
@@ -190,7 +209,7 @@ export default function EraNav({ onQuote }: { onQuote: () => void }) {
                           href={l.href}
                           onClick={(ev) => go(ev, l.href)}
                           aria-current={isOn(l.href) ? 'page' : undefined}
-                          className={`font-deco font-light uppercase text-[14vw] sm:text-[10vw] lg:text-[6.4vw] leading-[1.02] transition-colors focus-ring rounded-[6px] ${isOn(l.href) ? 'text-muted-foreground underline decoration-accent decoration-2 underline-offset-8' : 'hover:text-muted-foreground'}`}
+                          className={`type-display uppercase text-[12vw] sm:text-[9vw] lg:text-[5.9vw] leading-[1.02] transition-colors focus-ring rounded-[6px] ${isOn(l.href) ? 'text-muted-foreground underline decoration-accent decoration-2 underline-offset-8' : 'hover:text-muted-foreground'}`}
                         >
                           {l.label}
                         </Link>
@@ -200,7 +219,7 @@ export default function EraNav({ onQuote }: { onQuote: () => void }) {
                 </ul>
               </nav>
               <motion.div
-                className="lg:col-span-4 lg:col-start-9 flex flex-col justify-end gap-10"
+                className="lg:col-span-4 lg:col-start-9 flex flex-col justify-end gap-5 md:gap-10"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.75, ease: EASE }}
@@ -217,7 +236,7 @@ export default function EraNav({ onQuote }: { onQuote: () => void }) {
                 </div>
                 <div className="flex items-center justify-between gap-6">
                   <LocaleSwitcher isScrolled variant="plain-dark" />
-                  <button type="button" onClick={() => { setOpen(false); onQuote(); }} className="inline-flex items-center h-12 px-7 rounded-full bg-foreground text-white text-[13px] font-medium tracking-[0.08em] uppercase hover:bg-muted-foreground transition-colors cursor-pointer focus-ring">
+                  <button type="button" onClick={() => { setOpen(false); onQuote(); }} className="inline-flex items-center h-12 px-7 rounded-full bg-foreground text-white type-action hover:bg-muted-foreground transition-colors cursor-pointer focus-ring">
                     {e('quote')}
                   </button>
                 </div>

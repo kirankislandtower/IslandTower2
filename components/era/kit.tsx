@@ -31,7 +31,7 @@ export function Pill({ children, href, onClick, tone = 'copper', className = '',
     line: 'border border-foreground/55 text-foreground hover:bg-foreground hover:text-white',
     ivory: 'bg-[#ffffff] text-foreground hover:bg-accent',
   }[tone];
-  const cls = `inline-flex items-center justify-center h-12 px-7 rounded-full text-[13px] font-medium tracking-[0.08em] uppercase transition-[background-color,color,transform] duration-300 active:scale-[0.97] cursor-pointer focus-ring ${tones} ${className}`;
+  const cls = `inline-flex items-center justify-center h-12 px-7 rounded-full type-action transition-[background-color,color,transform] duration-300 active:scale-[0.97] cursor-pointer focus-ring ${tones} ${className}`;
   if (href && external) return <a href={href} className={cls}>{children}</a>;
   if (href) return <Link href={href} className={cls}>{children}</Link>;
   return <button type="button" onClick={onClick} className={cls}>{children}</button>;

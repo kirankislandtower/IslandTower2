@@ -9,8 +9,7 @@ import styles from './opening.module.css';
 // ISLAND TOWER, and ELECTROMECHANICAL WORKS LLC beneath it, as in the
 // logo). Then one horizontal aperture opens from the centre to show the
 // hero that has been there all along, the lockup fades, and the headline
-// rises (its timing lives in opening.module.css). The lockup holds for two
-// seconds and the reveal is slow; about four in all.
+// rises into view.
 //
 // Phones get a slightly shorter version. Reduced motion, data saver, a
 // #link or a page already scrolled: no intro. A hard refresh replays it;
@@ -38,14 +37,13 @@ export default function Opening({ onDismiss: dismiss }: { onDismiss: () => void 
     }
     claimed.current = true;
     played = true;
-    // the headline waits for the aperture (see opening.module.css)
-    document.documentElement.dataset.intro = '';
+
 
     // Let wheel, touch and keyboard input continue to the page normally.
     const events = ['wheel', 'touchmove', 'scroll', 'keydown', 'pagehide'];
     events.forEach((event) => window.addEventListener(event, dismiss, { passive: true }));
     reduced.addEventListener('change', dismiss);
-    const timeout = window.setTimeout(dismiss, 4600);
+    const timeout = window.setTimeout(dismiss, 3000);
     return () => {
       events.forEach((event) => window.removeEventListener(event, dismiss));
       reduced.removeEventListener('change', dismiss);

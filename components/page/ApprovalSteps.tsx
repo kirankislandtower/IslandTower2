@@ -70,7 +70,7 @@ export default function ApprovalSteps({ id, label, title, steps }: { id?: string
     return (
       <section id={id} className="relative bg-foreground text-card">
         <div className="flex flex-col items-center text-center px-6 pt-28 md:pt-40 pb-16">
-          <span className="font-mono text-[12px] md:text-[13px] tracking-[0.12em] uppercase text-card/80">{label}</span>
+          <span className="type-label text-card/80">{label}</span>
           <h2 className={`${LIGHT} ${INK} mt-8 text-[36px] md:text-[48px] leading-[0.95] max-w-[14ch]`}>{title}</h2>
         </div>
         <ul className="px-6 md:px-16 pb-28 grid md:grid-cols-2 gap-10">
@@ -98,7 +98,7 @@ export default function ApprovalSteps({ id, label, title, steps }: { id?: string
             the line starts under the label */}
         <div className="sticky top-0 h-[100svh] overflow-hidden [--ft:22svh] [--fh:36svh] [--lt:calc(13svh+24px)] md:[--ft:26svh] md:[--fh:58svh] md:[--lt:calc(11.5svh+26px)]">
           {/* The label, pinned near the top */}
-          <span className="absolute inset-x-0 top-[13svh] md:top-[11.5svh] text-center font-mono text-[12px] md:text-[14px] tracking-[0.08em] uppercase text-card/85">
+          <span className="absolute inset-x-0 top-[13svh] md:top-[11.5svh] text-center type-label text-card/85">
             {label}
           </span>
 

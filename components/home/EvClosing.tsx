@@ -13,14 +13,14 @@ import { Label, Pill, Rise, SERIF } from './ui';
 // screen, and the photograph lifts off it as the page reaches its end, as
 // if the page were a sheet slid up off the footer. A big faint wordmark
 // fills the foot.
-export default function EvClosing({ onQuote }: { onQuote: () => void }) {
+export default function EvClosing({ onQuote, home = false }: { onQuote: () => void; home?: boolean }) {
   const t = useTranslations('Home2.closing');
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress: raw } = useScroll({ target: ref, offset: ['start end', 'end end'] });
   // Function pass-through keeps framer-motion computing scroll-linked values itself.
   const p = useTransform(raw, (v) => v);
-  const bgY = useTransform(p, [0, 1], ['-10%', reduce ? '-10%' : '0%']);
+  const bgY = useTransform(p, [0, 1], [reduce ? '0%' : '-10%', '0%']);
   const arabic = useLocale() === 'ar';
   const company = useTranslations('Footer');
   const gutter = 'px-5 sm:px-8 lg:px-[5vw]';
@@ -49,14 +49,16 @@ export default function EvClosing({ onQuote }: { onQuote: () => void }) {
       </motion.div>
       <div className="absolute inset-0 rtl:-scale-x-100" style={{ background: 'linear-gradient(90deg, rgba(26,26,23,0.84) 0%, rgba(26,26,23,0.48) 55%, rgba(26,26,23,0.20) 100%)' }} aria-hidden="true" />
 
-      <div className={`relative ${gutter} py-28 md:py-[clamp(126px,10vw,190px)]`}>
-        <Rise><Label light>{t('label')}</Label></Rise>
-        <Rise delay={0.06}><h2 className={`${SERIF} mt-6 text-[clamp(36px,4.3vw,76px)] leading-[1.06] rtl:leading-[1.35] max-w-[19ch] text-balance`}>{t('title')}</h2></Rise>
-        <Rise delay={0.12} className="mt-8 flex flex-wrap gap-3 [&>*]:min-h-12 [&>*]:px-5 [&>a]:border [&>a]:border-white/40">
-          <Pill onClick={onQuote} variant="accent">{t('primary')}</Pill>
-          <Pill href="/contact" variant="ghost-light">{t('secondary')}</Pill>
-        </Rise>
-
+      <div className="absolute inset-0 bg-[#0b1014]/55" aria-hidden="true" />
+      <div className={`relative ${gutter} py-12 md:py-20`}>
+        <div className={home ? "text-center mx-auto py-[8svh]" : "w-full md:w-[58%]"}>
+          <Rise><Label light>{t('label')}</Label></Rise>
+          <Rise delay={0.06}><h2 className={`${SERIF} ${home ? "uppercase mx-auto md:!text-[5vw]" : ""} mt-6 text-[clamp(36px,4.3vw,76px)] leading-[1.06] rtl:leading-[1.35] max-w-[19ch] text-balance`}>{t('title')}</h2></Rise>
+          <Rise delay={0.12} className={`mt-8 flex flex-wrap gap-3 [&>*]:min-h-12 [&>*]:px-5 [&>a]:border [&>a]:border-white/40 ${home ? "justify-center" : ""}`}>
+            <Pill onClick={onQuote} variant="accent">{t('primary')}</Pill>
+            <Pill href="/contact" variant="ghost-light">{t('secondary')}</Pill>
+          </Rise>
+        </div>
       </div>
     </section>
 
@@ -68,8 +70,8 @@ export default function EvClosing({ onQuote }: { onQuote: () => void }) {
             <Link href="/" className="inline-block focus-ring" aria-label={t('home')}>
               <Image src="/images/logo/island-tower-logo-dark.png" alt={company('companyName')} width={267} height={39} unoptimized className="w-[176px] md:w-[192px] h-auto" />
             </Link>
-            <p className="mt-5 text-[15px] leading-[1.55] text-muted-foreground max-w-[44ch]">{t('blurb')}</p>
-            <address className="mt-5 not-italic">
+            <p className="mt-5 type-summary text-muted-foreground max-w-[44ch]">{t('blurb')}</p>
+            <address data-fade="mobile" className="mt-5 not-italic">
               <p className="mb-2 text-[14px] text-muted-foreground">{t('address')}</p>
               <div className="flex flex-col items-start text-[17px] font-medium leading-snug">
                 <a href="tel:+97142573677" dir="ltr" className={link}>+971 4 257 3677</a>
@@ -79,9 +81,9 @@ export default function EvClosing({ onQuote }: { onQuote: () => void }) {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-[.85fr_1.25fr_1fr] gap-x-5 gap-y-7 lg:gap-x-8">
             {groups.map(({ title, items }) => (
-              <nav key={title} aria-label={t(title)}
+              <nav data-fade="mobile" key={title} aria-label={t(title)}
                 className={title === 'colServices' ? 'col-span-2 order-last sm:order-none sm:col-span-1' : ''}>
-                <h3 className="border-t border-foreground/20 pt-4 mb-3 text-[12px] font-medium uppercase tracking-[0.09em] rtl:tracking-normal rtl:text-[15px] text-muted-foreground">{t(title)}</h3>
+                <h3 className="border-t border-foreground/20 pt-4 mb-3 type-label text-muted-foreground">{t(title)}</h3>
                 <ul className="text-[15px] xl:text-[16px] font-medium leading-snug">
                   {items.map(([key, href]) => (
                     <li key={key}><Link href={href} className={link}>{t(key)}</Link></li>

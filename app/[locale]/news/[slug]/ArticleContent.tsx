@@ -31,30 +31,30 @@ export default function ArticleContent({ article }: { article: LocalizedArticle 
 
   return (
     <PageShell>
-      <section className={`${GUTTER} pt-28 md:pt-36 md:pt-28 md:pt-36`}>
-        <div className="grid md:grid-cols-2 gap-8 md:gap-10 items-stretch">
-          <div className="flex flex-col justify-center pt-8 md:pt-0">
-            <Link href="/news" className="inline-flex w-fit items-center gap-2 text-[13px] font-medium text-foreground/60 hover:text-foreground transition-colors focus-ring">
+      <section className={`${GUTTER} pt-28 md:pt-36`}>
+        <div className="grid gap-10 md:gap-16">
+          <div className="flex flex-col items-center text-center pt-8 md:pt-0">
+            <Link href="/news" className="inline-flex w-fit items-center gap-2 type-action text-foreground/60 hover:text-foreground transition-colors focus-ring">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="rtl:-scale-x-100"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>
               {t('allInsights')}
             </Link>
             <div className="mt-10"><Label>{formatDate(article.date, locale)} · {article.category}</Label></div>
-            <h1 className={`${SERIF} mt-6 text-[clamp(2.25rem,4.2vw,6rem)] leading-[1.06] rtl:leading-tight max-w-[20ch] text-balance`}>
+            <h1 className={`${SERIF} mt-6 text-[clamp(2.25rem,4.2vw,6rem)] leading-[1.06] rtl:leading-tight max-w-[26ch] text-balance`}>
               <RevealWords text={article.title} />
             </h1>
           </div>
-          <Photo src={article.image} alt={article.imageAlt} className="aspect-[5/4] md:aspect-auto md:min-h-[640px]" sizes="(min-width: 768px) 50vw, 100vw" priority />
+          <Photo src={article.image} alt={article.imageAlt} className="aspect-[5/4] md:aspect-[2.2]" sizes="90vw" priority />
         </div>
       </section>
 
-      <section className={`${GUTTER} py-24 md:py-40`}>
-        <div className="max-w-[640px] mx-auto">
+      <section className={`${GUTTER} py-16 md:py-24`}>
+        <div className="max-w-[680px] mx-auto">
           <Rise><Label>{p('writtenBy')} · {article.readTime}</Label></Rise>
           <p className="mt-6 text-lg leading-relaxed text-foreground/80">{article.excerpt}</p>
-          {lead && <Rise delay={0.04}><p className="mt-8 text-[20px] md:text-[24px] leading-[1.35] font-medium tracking-[-0.01em]">{lead}</p></Rise>}
+          {lead && <Rise delay={0.04}><p className="mt-8 type-lead">{lead}</p></Rise>}
           <div className="mt-8 flex flex-col gap-5">
             {body.map((para, i) => (
-              <Rise key={i}><p className="text-[16px] leading-[26px] font-medium text-foreground/80">{para}</p></Rise>
+              <Rise key={i}><p className="type-copy text-foreground/80">{para}</p></Rise>
             ))}
           </div>
 

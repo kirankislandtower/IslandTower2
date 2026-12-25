@@ -2,13 +2,14 @@
 
 import { useWideViewport } from './Parallax';
 
+import { DisplayTitle } from './Editorial';
 import styles from './FilmControl.module.css';
 import flow from '../era/flow.module.css';
 import { useRef, useState, useEffect } from 'react';
 import { m as motion, useScroll, useTransform } from 'framer-motion';
 import Image from 'next/image';
 import { Label } from '@/components/home/ui';
-import { FRAME, HERO_CLIP, useReducedMotion } from '@/components/era/kit';
+import { FRAME, useReducedMotion } from '@/components/era/kit';
 
 export default function ScatterHero({
   label, title, line, linkLabel, linkHref, startPaused = false, playbackLabels, video, phoneVideo, poster, portraitPoster, avif = false, image, imagePosition = 'center', compact = false, headingClassName, hideTitle = false, fullBleed = false,
@@ -76,7 +77,7 @@ export default function ScatterHero({
 
   return (
     <section ref={ref} className="bg-white">
-      <div className={`relative isolate overflow-clip bg-foreground text-white ${fullBleed ? '' : HERO_CLIP}`}>
+      <div className="relative isolate overflow-clip bg-foreground text-white">
         <motion.div className="absolute inset-0 -z-20" style={reduce ? undefined : { y, scale }}>
           {portraitPoster && poster ? (
             <picture>
@@ -100,13 +101,16 @@ export default function ScatterHero({
             </video>
           )}
         </motion.div>
-        <div className={`absolute inset-0 -z-10 bg-gradient-to-t ${fullBleed ? 'from-black/45 via-transparent to-black/10' : 'from-black/85 via-black/35 to-black/20'}`} />
-        <div className={`${FRAME} min-h-[100svh] flex flex-col justify-end pt-32 ${controlled ? 'pb-28 md:pb-[max(7rem,13svh)]' : 'pb-10 md:pb-14 gap-10 md:gap-[5svh]'}`}>
-          <motion.div style={reduce ? undefined : { y: lift }}>
+        <div className={`absolute inset-0 -z-10 bg-gradient-to-t ${fullBleed && !paused ? 'from-black/30 via-transparent to-transparent' : 'from-black/85 via-black/35 to-black/20'}`} />
+        <div className={`${FRAME} min-h-[100svh] flex flex-col justify-center pt-32 ${controlled ? 'pb-28 md:pb-[max(7rem,13svh)]' : 'pb-10 md:pb-14 gap-10 md:gap-[5svh]'}`}>
+          <motion.div className={`flex flex-1 flex-col items-center justify-center text-center motion-safe:transition-opacity duration-500 ${controlled && !paused ? 'opacity-0' : ''}`} style={reduce ? undefined : { y: lift }}>
             <Label light>{label}</Label>
-            <h1 className={hideTitle ? 'sr-only' : `mt-6 font-deco uppercase font-light tracking-[-0.035em] leading-[0.95] rtl:leading-[1.3] ${headingClassName ?? (compact ? 'text-[11vw] md:text-[min(8vw,13svh)]' : 'text-[15vw] md:text-[min(10.5vw,15svh)] md:rtl:text-[min(10vw,12svh)]')}`}>
+            <h1 className={hideTitle ? 'sr-only' : `mt-6 type-display uppercase leading-[1.01] rtl:leading-[1.3] ${headingClassName ?? (compact ? 'text-[9vw] md:text-[min(7.6vw,12svh)]' : 'text-[12.7vw] md:text-[min(9vw,12svh)] md:rtl:text-[min(10vw,12svh)]')}`}>
               {title.split('|').map((part, i, parts) => (
-                <span key={i} className={`block ${flow.heading}`}>{part.trim() + (i < parts.length - 1 ? ' ' : '')}</span>
+                <span key={i} className={`block ${flow.heading}`}>
+                  {i === 0 ? <DisplayTitle text={part.trim().replace(/^[a-z]/, c => c.toUpperCase())} phrase={part.trim()} /> : part.trim()}
+                  {i < parts.length - 1 && ' '}
+                </span>
               ))}
             </h1>
           </motion.div>
@@ -125,7 +129,7 @@ export default function ScatterHero({
                     </svg>
                   </span>
                 </span>
-                <span className="text-xs font-medium uppercase tracking-widest">{paused ? playbackLabels.play : playbackLabels.pause}</span>
+                <span className="type-action">{paused ? playbackLabels.play : playbackLabels.pause}</span>
                 <span dir="ltr" className="hidden min-[400px]:inline border-s border-foreground/25 ps-3 text-xs tabular-nums text-muted-foreground">{playbackLabels.duration}</span>
               </button>
             </div>
@@ -134,7 +138,7 @@ export default function ScatterHero({
               <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-px bg-white/45 ${flow.rule}`} />
               <div className="flex items-center gap-5 empty:hidden md:empty:flex">
                 {linkHref && linkLabel && (
-                  <a href={linkHref} className="group inline-flex w-fit items-center gap-4 uppercase tracking-widest text-xs focus-ring">
+                  <a href={linkHref} className="group inline-flex w-fit items-center gap-4 type-action focus-ring">
                     <span aria-hidden="true" className="grid place-items-center size-12 rounded-full border border-white/60 group-hover:bg-white group-hover:text-black transition-colors">
                       <svg className="motion-safe:transition-transform group-hover:translate-y-1 group-focus-visible:translate-y-1" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M10 2v15m-6-6 6 6 6-6"/></svg>
                     </span>

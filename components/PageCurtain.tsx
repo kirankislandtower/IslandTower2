@@ -9,11 +9,8 @@ import { usePathname } from 'next/navigation';
 // the sheet lifts away to reveal it. Lives in the layout so it survives the
 // route change. Started by window event 'it:curtain'; see EraNav.
 type Phase = 'off' | 'cover' | 'lift';
-const COVER_MS = 380;
-
-export function coverThen(go: () => void) {
+export function showCurtain() {
   window.dispatchEvent(new Event('it:curtain'));
-  window.setTimeout(go, COVER_MS);
 }
 
 export default function PageCurtain() {
@@ -23,8 +20,13 @@ export default function PageCurtain() {
 
   useEffect(() => {
     const on = () => { from.current = window.location.pathname; setPhase('cover'); };
+    const restore = (event: PageTransitionEvent) => { if (event.persisted) setPhase('off'); };
     window.addEventListener('it:curtain', on);
-    return () => window.removeEventListener('it:curtain', on);
+    window.addEventListener('pageshow', restore);
+    return () => {
+      window.removeEventListener('it:curtain', on);
+      window.removeEventListener('pageshow', restore);
+    };
   }, []);
 
   // The new page is in: let it paint once, then lift the sheet
@@ -34,7 +36,7 @@ export default function PageCurtain() {
     const lift = () => { id = requestAnimationFrame(() => { id = requestAnimationFrame(() => setPhase('lift')); }); };
     if (from.current !== null && pathname !== from.current) lift();
     // never leave the visitor stuck behind the sheet
-    const guard = window.setTimeout(() => setPhase('lift'), 6000);
+    const guard = window.setTimeout(() => setPhase('lift'), 1800);
     return () => { cancelAnimationFrame(id); clearTimeout(guard); };
   }, [pathname, phase]);
 

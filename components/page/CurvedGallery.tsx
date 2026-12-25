@@ -126,7 +126,7 @@ export default function CurvedGallery({ items, labels }: { items: GalleryItem[];
 
         {/* What we are walking past, bottom centre */}
         <div className="absolute inset-x-0 bottom-[84px] md:bottom-10 flex flex-col items-center text-center px-6 pointer-events-none">
-          <span className="text-[11px] font-medium tracking-[0.12em] uppercase text-foreground/55">{labels.past}</span>
+          <span className="type-label text-foreground/55">{labels.past}</span>
           <motion.span
             key={current.title}
             initial={{ opacity: 0, y: 8 }}
@@ -136,7 +136,7 @@ export default function CurvedGallery({ items, labels }: { items: GalleryItem[];
           >
             {current.title}
           </motion.span>
-          <Link href={current.href} className="pointer-events-auto mt-3 text-[12px] font-medium tracking-[0.1em] uppercase border-b border-foreground/40 pb-0.5 hover:text-accent hover:border-accent transition-colors focus-ring">
+          <Link href={current.href} className="pointer-events-auto mt-3 type-action border-b border-foreground/40 pb-0.5 hover:text-accent hover:border-accent transition-colors focus-ring">
             {labels.view} →
           </Link>
         </div>
@@ -152,7 +152,7 @@ export default function CurvedGallery({ items, labels }: { items: GalleryItem[];
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="rtl:-scale-x-100" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
             </button>
           </div>
-          <span className="hidden md:block text-[11px] font-medium tracking-[0.1em] uppercase text-foreground/50">{labels.hint}</span>
+          <span className="hidden md:block type-label text-foreground/50">{labels.hint}</span>
         </div>
       </div>
     </section>

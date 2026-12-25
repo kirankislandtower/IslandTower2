@@ -1,5 +1,6 @@
 'use client';
 
+import Flange from '@/components/page/Flange';
 import { FRAME as GUTTER } from '@/components/era/kit';
 
 import { useState } from 'react';
@@ -26,62 +27,71 @@ export default function CareersContent() {
 
   return (
     <PageShell>
-      <TitleHero image="/images/home/site-walk-crew.jpg" label={t('eyebrow')} title={`${t('title1')} ${t('title2')}`} sub={t('subtitle')}>
-        <button type="button" onClick={scrollToForm} className="inline-flex items-center h-12 px-6 rounded-full bg-foreground text-white text-[14px] hover:bg-[#b91c1c] transition-colors cursor-pointer focus-ring">
+      <TitleHero phrase="Build" detail="/images/scenes/welding.webp" image="/images/home/site-walk-crew.jpg" label={t('eyebrow')} title={`${t('title1')} ${t('title2')}`} sub={t('subtitle')}>
+        <button type="button" onClick={scrollToForm} className="inline-flex items-center h-12 px-6 rounded-full bg-foreground text-white type-action hover:bg-[#b91c1c] transition-colors cursor-pointer focus-ring">
           {t('expressInterest')}
         </button>
       </TitleHero>
 
       {/* Why Island Tower */}
-      <section className={`${GUTTER} pb-28 md:pb-44`}>
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-stretch">
-          <div className="flex flex-col justify-between gap-12">
+      <section className={`${GUTTER} pb-20 md:pb-32`}>
+        <div className="grid lg:grid-cols-[.9fr_1fr] gap-10 lg:gap-[8vw] items-stretch">
+          <div className="flex flex-col justify-center gap-12 lg:order-last">
             <Head label={t('whyEyebrow')} title={t('whyHeadline')} />
             <ul className="flex flex-col gap-6">
               {values.map((v, i) => (
                 <li key={v.title}>
-                  <Rise delay={i * 0.05} className="flex gap-3.5">
-                    <span className="mt-0.5 shrink-0 w-8 h-8 rounded-[8px] bg-accent/10 flex items-center justify-center" aria-hidden="true"><span className="w-2 h-2 rounded-full bg-accent" /></span>
+                  <Rise delay={i * 0.05} className="flex gap-6 border-t border-foreground/20 pt-5">
+                    <span className="font-serif font-light text-3xl text-muted-foreground" dir="ltr">0{i+1}</span>
                     <div>
-                      <h3 className="text-[15px] font-semibold">{v.title}</h3>
-                      <p className="mt-1 text-[14px] leading-[1.55] font-medium text-foreground/70 max-w-[46ch]">{v.desc}</p>
+                      <h3 className="type-card-title">{v.title}</h3>
+                      <p className="mt-1 type-summary text-foreground/70 max-w-[46ch]">{v.desc}</p>
                     </div>
                   </Rise>
                 </li>
               ))}
             </ul>
           </div>
-          <Photo src="/images/site/scaffolding-piping-install.jpg" alt="" className="aspect-[4/5] lg:aspect-auto lg:min-h-[600px]" sizes="(min-width: 1024px) 50vw, 100vw" />
+          <Photo src="/images/site/district-cooling-welder.webp" alt="" className="aspect-[4/5] lg:aspect-auto lg:min-h-[600px]" sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
 
-        <Rise className="mt-16 flex flex-col items-center text-center">
-          <Label>{t('disciplinesEyebrow')}</Label>
-          <div className="mt-6 flex flex-wrap justify-center gap-2 max-w-[860px]">
-            {disciplines.map((d) => (
-              <span key={d} className="h-9 px-4 inline-flex items-center rounded-full border border-foreground/15 text-[14px]">{d}</span>
+      </section>
+
+      <section aria-labelledby="disciplines" className={`${GUTTER} bg-foreground text-card py-14 md:py-24 mb-20 md:mb-32 overflow-clip`}>
+        <div className="grid lg:grid-cols-2 items-center gap-x-[6vw]">
+          <h2 id="disciplines" className={`${SERIF} text-[clamp(34px,4vw,78px)] leading-[1.1] rtl:leading-[1.35] text-balance lg:col-start-2`}>{t('disciplinesEyebrow')}</h2>
+          <div className="lg:row-start-1 lg:row-span-2"><Flange /></div>
+          <ol className="lg:mt-10 border-b border-white/20">
+            {disciplines.map((d,i) => (
+              <li key={d}>
+                <Rise className="flex items-baseline gap-5 py-4 border-t border-white/20">
+                  <span dir="ltr" className="text-xs tracking-widest text-white/60">0{i+1}</span>
+                  <h3 className="text-lg md:text-xl leading-snug">{d}</h3>
+                </Rise>
+              </li>
             ))}
-          </div>
-        </Rise>
+          </ol>
+        </div>
       </section>
 
       {/* How we hire, stacked */}
-      <section className={`${GUTTER} pb-28 md:pb-44`}>
+      <section className={`${GUTTER} pb-20 md:pb-32`}>
         <div className="border-t border-foreground/[0.12] pt-5 grid md:grid-cols-2 gap-10 lg:gap-14 items-start">
           <div className="md:sticky md:top-28 flex flex-col gap-8">
             <div>
               <Rise><Label>{t('processEyebrow')}</Label></Rise>
               <Rise delay={0.04}><h2 className={`${SERIF} mt-6 text-[30px] md:text-[40px] leading-[1.15]`}>{t('processHeadline')}</h2></Rise>
             </div>
-            <Photo src="/images/project-illustrations/hse-safety-briefing-difc.webp" alt="" className="hidden md:block aspect-[4/3] max-h-[44vh]" sizes="50vw" />
+            <Photo src="/images/project-illustrations/hse-safety-briefing-difc.webp" alt="" className="aspect-[3/2] md:aspect-[4/3] max-h-[44vh]" sizes="(min-width:768px) 46vw, 90vw" />
           </div>
           <div>
             <ul className="flex flex-col gap-3">
               {steps.map((s, i) => (
                 <li key={s.title}>
                   <Rise delay={0.04} className={`rounded-[10px] ${CARD} p-5 md:p-6`}>
-                    <span className="text-[11px] tracking-[0.08em] uppercase font-medium text-muted-foreground">{t('processEyebrow')} · {i + 1}/{steps.length}</span>
-                    <h3 className="mt-3 text-[18px] md:text-[20px] font-medium tracking-[-0.01em]">{s.title}</h3>
-                    <p className="mt-2 text-[14px] leading-[1.55] font-medium text-foreground/70">{s.desc}</p>
+                    <span className="type-label text-muted-foreground">{t('processEyebrow')} · {i + 1}/{steps.length}</span>
+                    <h3 className="mt-3 type-card-title">{s.title}</h3>
+                    <p className="mt-2 type-summary text-foreground/70">{s.desc}</p>
                   </Rise>
                 </li>
               ))}
@@ -91,7 +101,7 @@ export default function CareersContent() {
       </section>
 
       {/* How we train */}
-      <section className={`${GUTTER} pb-28 md:pb-44`}>
+      <section className={`${GUTTER} pb-20 md:pb-32`}>
         <div className="border-t border-foreground/[0.12] pt-5">
           <Head label={t('trainingEyebrow')} title={t('trainingHeadline')} />
           <div className="mt-12 grid sm:grid-cols-3 gap-3">
@@ -101,8 +111,8 @@ export default function CareersContent() {
                   <span className="w-8 h-8 rounded-[8px] bg-accent text-white flex items-center justify-center" aria-hidden="true">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z" /><path d="M6 12v5c3 2 9 2 12 0v-5" /></svg>
                   </span>
-                  <h3 className="mt-8 text-[17px] font-semibold">{x.title}</h3>
-                  <p className="mt-2 text-[14px] leading-[1.55] font-medium text-foreground/70">{x.desc}</p>
+                  <h3 className="mt-8 type-card-title">{x.title}</h3>
+                  <p className="mt-2 type-summary text-foreground/70">{x.desc}</p>
                 </div>
               </Rise>
             ))}
@@ -111,7 +121,7 @@ export default function CareersContent() {
       </section>
 
       {/* Questions */}
-      <section className={`${GUTTER} pb-28 md:pb-44`}>
+      <section className={`${GUTTER} pb-20 md:pb-32`}>
         <div className="border-t border-foreground/[0.12] pt-5 grid lg:grid-cols-2 gap-10">
           <Head label={t('faqEyebrow')} title={t('faqHeadline')} />
           <ul>
@@ -122,7 +132,7 @@ export default function CareersContent() {
                     {f.q}
                     <span aria-hidden="true" className="grid place-items-center shrink-0 w-7 h-7 rounded-full bg-foreground/5 transition-transform group-open:rotate-45">+</span>
                   </summary>
-                  <p className="pb-5 text-[15px] leading-[1.6] font-medium text-foreground/70 max-w-[60ch]">{f.a}</p>
+                  <p className="pb-5 type-summary text-foreground/70 max-w-[60ch]">{f.a}</p>
                 </details>
               </li>
             ))}
@@ -131,12 +141,12 @@ export default function CareersContent() {
       </section>
 
       {/* Apply */}
-      <section id="apply" className={`${GUTTER} pb-28 md:pb-44 scroll-mt-28`}>
+      <section id="apply" className={`${GUTTER} pb-20 md:pb-32 scroll-mt-28`}>
         <div className="border-t border-foreground/[0.12] pt-5 grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-14">
           <div>
             <Head label={t('expressInterest')} title={t('formHeadline')} />
             <Rise delay={0.12}>
-              <p className="mt-6 text-[16px] leading-[24px] font-medium text-foreground/75 max-w-[44ch]">
+              <p className="mt-6 type-copy text-foreground/75 max-w-[44ch]">
                 {t('formDesc')} <a href="mailto:careers@islandtoweruae.ae" className="text-accent underline underline-offset-4 focus-ring">careers@islandtoweruae.ae</a>.
               </p>
             </Rise>
@@ -144,7 +154,7 @@ export default function CareersContent() {
           <Rise delay={0.08}>
             <div className={`rounded-[12px] ${CARD} p-5 md:p-8`}>
               {state === 'sent' ? (
-                <div className="py-16 text-center">
+                <div role="status" className="py-16 text-center">
                   <h3 className={`${SERIF} text-[28px]`}>{t('thanksTitle')}</h3>
                   <p className="mt-3 text-[15px] font-medium text-foreground/70 max-w-sm mx-auto">{t('thanksDesc')}</p>
                 </div>

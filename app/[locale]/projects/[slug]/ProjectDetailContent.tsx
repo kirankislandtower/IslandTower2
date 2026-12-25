@@ -40,7 +40,7 @@ function Detail({ project }: { project: LocalizedProject }) {
     <>
       <div className="bg-foreground text-card">
         <section className={`${GUTTER} pt-[132px] md:pt-[160px]`}>
-          <Link href="/projects" className="inline-flex items-center gap-2 text-[13px] font-medium text-card/70 hover:text-card transition-colors focus-ring">
+          <Link href="/projects" className="inline-flex items-center gap-2 type-action text-card/70 hover:text-card transition-colors focus-ring">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="rtl:-scale-x-100"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>
             {t('allProjects')}
           </Link>
@@ -49,15 +49,15 @@ function Detail({ project }: { project: LocalizedProject }) {
             <RevealWords text={project.title} />
           </h1>
 
-          <div className="mt-12 grid md:grid-cols-[1.2fr_1fr] gap-8 md:gap-12 items-start">
+          <div className="mt-12 grid gap-10 md:gap-16">
             <figure>
-              <Photo src={project.image} alt={project.title} className="aspect-[4/3]" sizes="(min-width: 768px) 50vw, 100vw" priority />
+              <Photo src={project.image} alt={project.title} className="aspect-[4/3] md:aspect-[2.15]" sizes="90vw" priority />
               <figcaption className="mt-3 text-sm text-card/70">{visuals('illustration')}</figcaption>
             </figure>
-            <dl className="grid grid-cols-2 md:grid-cols-1 xl:grid-cols-2 gap-x-6 gap-y-6">
+            <dl className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-6">
               {facts.map((f) => (
                 <div key={f.k} className="border-t border-white/25 pt-4">
-                  <dt className="text-[11px] tracking-[0.08em] uppercase font-medium text-card/55">{f.k}</dt>
+                  <dt className="type-label text-card/55">{f.k}</dt>
                   <dd className="mt-2 text-base lg:text-xl font-medium">{f.v}</dd>
                 </div>
               ))}
@@ -77,8 +77,8 @@ function Detail({ project }: { project: LocalizedProject }) {
               )}
             </div>
             <div className="max-w-[580px]">
-              <Rise delay={0.04}><p className="text-[20px] md:text-[22px] leading-[1.4] font-medium">{project.description}</p></Rise>
-              <Rise delay={0.08}><p className="mt-6 text-[16px] leading-[24px] font-medium text-card/75">{project.scope}</p></Rise>
+              <Rise delay={0.04}><p className="type-lead">{project.description}</p></Rise>
+              <Rise delay={0.08}><p className="mt-6 type-copy text-card/75">{project.scope}</p></Rise>
             </div>
           </div>
 

@@ -1,25 +1,11 @@
 .dock {
-  --curve: clamp(18px, 2vw, 32px);
   position: absolute;
-  bottom: 7px;
+  bottom: max(2rem, 6svh);
   left: 50%;
   transform: translateX(-50%);
-  padding: 14px clamp(18px, 2vw, 32px) 6px;
-  border-radius: var(--curve) var(--curve) 0 0;
-  background: white;
+  padding: 6px 24px 6px 6px;
+  border-radius: 100px;
+  background: var(--color-card);
   color: var(--color-foreground);
 }
-
-.dock::before,
-.dock::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  width: var(--curve);
-  height: var(--curve);
-  background: radial-gradient(circle var(--curve) at top left, transparent calc(100% - 1px), white 100%);
-  pointer-events: none;
-}
-
-.dock::before { right: calc(100% - .5px); }
-.dock::after { left: calc(100% - .5px); transform: scaleX(-1); }
+.dock:dir(rtl) { padding: 6px 6px 6px 24px; }

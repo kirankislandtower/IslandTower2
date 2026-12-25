@@ -1,5 +1,9 @@
 'use client';
 
+import { DisplayTitle, PhotoPair } from '@/components/page/Editorial';
+import editorial from '@/components/page/editorial.module.css';
+
+
 import GrowText from '@/components/page/GrowText';
 
 import { FRAME as GUTTER } from '@/components/era/kit';
@@ -27,7 +31,7 @@ export function PageShell({ children }: { children: ReactNode }) {
       <main className="bg-card text-foreground">
         <EraNav onQuote={openQuote} />
         {children}
-        <EvClosing onQuote={openQuote} />
+        <EvClosing home onQuote={openQuote} />
         <QuoteModal open={open} onClose={() => setOpen(false)} />
       </main>
     </QuoteCtx.Provider>
@@ -43,19 +47,17 @@ function Enter({ children, delay, className = '' }: { children: ReactNode; delay
 }
 
 export function TitleHero({
-  label, title, sub, children, image,
-}: { label: string; title: string; sub?: string; children?: ReactNode; image: string }) {
+  label, title, sub, children, image, detail, phrase,
+}: { label: string; title: string; sub?: string; children?: ReactNode; image: string; detail: string; phrase: string }) {
   return (
-    <section className={`${GUTTER} ${flow.splitHero} pt-28 md:pt-36 pb-14 md:pb-20 grid lg:grid-cols-2 gap-10 lg:gap-[5vw] items-center`}>
-      <div className={`${flow.copyLayer} min-w-0 border-t border-foreground/20 pt-6`}>
+    <section className={editorial.cover}>
+      <div className="min-w-0">
         <Label>{label}</Label>
-        <h1 className={`${SERIF} my-6 md:my-8 text-[clamp(2.6rem,5.2vw,7rem)] leading-[1.01] rtl:leading-[1.32] text-balance`}>
-          <GrowText text={title} />
-        </h1>
-        {sub && <Enter delay={0.25}><p className="text-lg md:text-xl leading-relaxed text-pretty max-w-[42ch] text-muted-foreground">{sub}</p></Enter>}
+        <h1><DisplayTitle text={title} phrase={phrase}/></h1>
+        {sub && <Enter delay={0.25}><p className="text-base md:text-lg leading-relaxed text-pretty max-w-[42ch] text-muted-foreground">{sub}</p></Enter>}
         {children && <div className="mt-8">{children}</div>}
       </div>
-      <Photo src={image} alt="" priority sizes="(min-width:1024px) 43vw, 100vw" className="aspect-[5/4] sm:aspect-[16/9] lg:aspect-auto lg:h-[clamp(460px,68svh,820px)]" />
+      <PhotoPair image={image} detail={detail}/>
     </section>
   );
 }
@@ -89,7 +91,7 @@ export function Head({ label, title, light = false, className = '', size = 'md' 
 // A photograph that drifts in slightly from a larger crop as it enters
 export function Photo({ src, alt, className = '', sizes = '100vw', priority = false }: { src: string; alt: string; className?: string; sizes?: string; priority?: boolean }) {
   return (
-    <div className={`relative overflow-clip rounded-[10px] bg-foreground/10 ${priority ? flow.lead : flow.unveil} ${className}`}>
+    <div className={`relative overflow-clip bg-foreground/10 ${priority ? flow.lead : flow.unveil} ${className}`}>
       <Drift amount={priority ? 12 : 10}>
         <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
       </Drift>
@@ -102,15 +104,15 @@ export function StoryCard({
   href, img, tag, title, meta, cta,
 }: { href: string; img: string; tag: string; title: string; meta?: string; cta: string }) {
   return (
-    <Link href={href} className={`group flex flex-col h-full rounded-[10px] ${CARD} overflow-clip focus-ring`}>
+    <Link href={href} className={`group flex flex-col h-full border-b border-foreground/20 overflow-clip focus-ring`}>
       <div className="relative aspect-[16/10] overflow-clip">
         <Drift amount={6}>
           <Image src={img} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
         </Drift>
       </div>
-      <div className="p-5 md:p-6 flex flex-col flex-1">
+      <div className="py-6 flex flex-col flex-1">
         <Label>{tag}</Label>
-        <h3 className="mt-4 text-[18px] md:text-[20px] leading-[1.3] font-medium tracking-[-0.01em] max-w-[36ch]">{title}</h3>
+        <h3 className="mt-4 type-card-title max-w-[36ch]">{title}</h3>
         <div className="mt-auto pt-6 flex items-center justify-between gap-4 text-[13px] font-medium">
           <span className="text-foreground/60">{meta}</span>
           <span className="inline-flex items-center gap-2 shrink-0">
@@ -124,12 +126,12 @@ export function StoryCard({
 }
 
 // Form fields in the reference's quiet style
-const FIELD = 'w-full h-11 px-3.5 rounded-[6px] bg-card border border-foreground/10 text-[14px] font-medium placeholder:text-foreground/40 focus:outline-none focus:border-accent focus-ring';
+const FIELD = 'w-full h-11 px-3.5 rounded-[6px] bg-card border border-foreground/10 type-field placeholder:text-foreground/40 focus:outline-none focus:border-accent focus-ring';
 
 export function Field({ id, label, name, type = 'text', required, placeholder }: { id: string; label: string; name: string; type?: string; required?: boolean; placeholder?: string }) {
   return (
     <div>
-      <label htmlFor={id} className="block mb-2 text-[11px] tracking-[0.08em] uppercase font-medium text-muted-foreground">{label}</label>
+      <label htmlFor={id} className="block mb-2 type-label text-muted-foreground">{label}</label>
       <input id={id} name={name} type={type} required={required} placeholder={placeholder} className={FIELD} />
     </div>
   );
@@ -138,7 +140,7 @@ export function Field({ id, label, name, type = 'text', required, placeholder }:
 export function Area({ id, label, name, required, placeholder }: { id: string; label: string; name: string; required?: boolean; placeholder?: string }) {
   return (
     <div>
-      <label htmlFor={id} className="block mb-2 text-[11px] tracking-[0.08em] uppercase font-medium text-muted-foreground">{label}</label>
+      <label htmlFor={id} className="block mb-2 type-label text-muted-foreground">{label}</label>
       <textarea id={id} name={name} required={required} placeholder={placeholder} rows={5} className={`${FIELD} h-auto py-3 resize-none`} />
     </div>
   );
@@ -147,7 +149,7 @@ export function Area({ id, label, name, required, placeholder }: { id: string; l
 export function Select({ id, label, name, placeholder, options }: { id: string; label: string; name: string; placeholder: string; options: string[] }) {
   return (
     <div>
-      <label htmlFor={id} className="block mb-2 text-[11px] tracking-[0.08em] uppercase font-medium text-muted-foreground">{label}</label>
+      <label htmlFor={id} className="block mb-2 type-label text-muted-foreground">{label}</label>
       <select id={id} name={name} defaultValue="" className={`${FIELD} cursor-pointer`}>
         <option value="">{placeholder}</option>
         {options.map((o) => <option key={o} value={o}>{o}</option>)}
@@ -158,7 +160,7 @@ export function Select({ id, label, name, placeholder, options }: { id: string; 
 
 export function SubmitButton({ children, disabled }: { children: ReactNode; disabled?: boolean }) {
   return (
-    <button type="submit" disabled={disabled} className="inline-flex items-center h-10 px-5 rounded-full bg-accent text-white text-[14px] hover:bg-[#b91c1c] transition-colors cursor-pointer focus-ring disabled:opacity-60 disabled:cursor-not-allowed">
+    <button type="submit" disabled={disabled} className="inline-flex items-center h-10 px-5 rounded-full bg-accent text-white type-action hover:bg-[#b91c1c] transition-colors cursor-pointer focus-ring disabled:opacity-60 disabled:cursor-not-allowed">
       {children}
     </button>
   );

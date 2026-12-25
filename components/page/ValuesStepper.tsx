@@ -30,8 +30,8 @@ export default function ValuesStepper({ label, title, steps }: { label: string; 
         <ul className="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-7">
           {steps.map((s) => (
             <li key={s.title}>
-              <h3 className="text-[16px] font-semibold">{s.title}</h3>
-              <p className="mt-1 text-[15px] leading-[1.55] font-medium text-foreground/70">{s.desc}</p>
+              <h3 className="type-card-title">{s.title}</h3>
+              <p className="mt-1 type-summary text-foreground/70">{s.desc}</p>
             </li>
           ))}
         </ul>
@@ -53,7 +53,7 @@ export default function ValuesStepper({ label, title, steps }: { label: string; 
                 <li key={s.title} className="border-t border-foreground/[0.12] last:border-b">
                   <div className={`flex items-baseline gap-4 py-2.5 md:py-3.5 transition-colors duration-500 ${on ? 'text-foreground' : 'text-foreground/30'}`}>
                     <span className="w-6 shrink-0 text-[12px] font-medium tabular-nums" dir="ltr">{String(i + 1).padStart(2, '0')}</span>
-                    <h3 className="text-[18px] md:text-[22px] font-medium tracking-[-0.01em]">{s.title}</h3>
+                    <h3 className="type-card-title">{s.title}</h3>
                   </div>
                   <AnimatePresence initial={false}>
                     {on && (
@@ -63,7 +63,7 @@ export default function ValuesStepper({ label, title, steps }: { label: string; 
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.45, ease: EASE }}
-                        className="overflow-hidden ps-10 text-[14px] md:text-[15px] leading-[1.55] font-medium text-foreground/70 max-w-[48ch]"
+                        className="overflow-hidden ps-10 type-summary text-foreground/70 max-w-[48ch]"
                       >
                         <span className="block pb-3 md:pb-4">{s.desc}</span>
                       </motion.p>

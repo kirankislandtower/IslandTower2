@@ -58,7 +58,8 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="relative w-full max-w-lg bg-card rounded-xl shadow-2xl p-8 md:p-10"
+            data-lenis-prevent
+            className="relative w-full max-w-lg max-h-[92dvh] overflow-y-auto bg-card rounded-xl shadow-2xl p-6 md:p-10"
           >
             <button
               onClick={onClose}
@@ -78,14 +79,14 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-normal text-foreground mb-2">Request received</h3>
+                <h3 className="type-display text-3xl text-foreground mb-2">Request received</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   Thank you. Our team will get back to you within one business day.
                 </p>
               </div>
             ) : (
               <>
-                <h3 id="quote-modal-title" className="text-2xl md:text-3xl font-normal text-foreground tracking-tight mb-2">
+                <h3 id="quote-modal-title" className="type-display text-3xl md:text-4xl pe-7 text-foreground mb-2">
                   Get a Quote
                 </h3>
                 <p className="text-muted-foreground text-sm mb-8">
@@ -121,7 +122,7 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
                   className="flex flex-col gap-4"
                 >
                   <div>
-                    <label htmlFor="quote-name" className="block text-xs font-mono uppercase tracking-widest text-muted-foreground mb-2">
+                    <label htmlFor="quote-name" className="block type-label text-muted-foreground mb-2">
                       Full Name
                     </label>
                     <input
@@ -129,12 +130,12 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
                       name="name"
                       type="text"
                       required
-                      className="w-full px-4 py-3 bg-background border border-border rounded-md text-foreground text-sm focus-ring focus:border-accent"
+                      className="w-full px-4 py-3 bg-background border border-border rounded-md text-foreground type-field focus-ring focus:border-accent"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="quote-email" className="block text-xs font-mono uppercase tracking-widest text-muted-foreground mb-2">
+                    <label htmlFor="quote-email" className="block type-label text-muted-foreground mb-2">
                       Email
                     </label>
                     <input
@@ -142,24 +143,24 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
                       name="email"
                       type="email"
                       required
-                      className="w-full px-4 py-3 bg-background border border-border rounded-md text-foreground text-sm focus-ring focus:border-accent"
+                      className="w-full px-4 py-3 bg-background border border-border rounded-md text-foreground type-field focus-ring focus:border-accent"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="quote-company" className="block text-xs font-mono uppercase tracking-widest text-muted-foreground mb-2">
+                    <label htmlFor="quote-company" className="block type-label text-muted-foreground mb-2">
                       Company (optional)
                     </label>
                     <input
                       id="quote-company"
                       name="company"
                       type="text"
-                      className="w-full px-4 py-3 bg-background border border-border rounded-md text-foreground text-sm focus-ring focus:border-accent"
+                      className="w-full px-4 py-3 bg-background border border-border rounded-md text-foreground type-field focus-ring focus:border-accent"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="quote-details" className="block text-xs font-mono uppercase tracking-widest text-muted-foreground mb-2">
+                    <label htmlFor="quote-details" className="block type-label text-muted-foreground mb-2">
                       Project Details
                     </label>
                     <textarea
@@ -167,7 +168,7 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
                       name="message"
                       rows={3}
                       required
-                      className="w-full px-4 py-3 bg-background border border-border rounded-md text-foreground text-sm resize-none focus-ring focus:border-accent"
+                      className="w-full px-4 py-3 bg-background border border-border rounded-md text-foreground type-field resize-none focus-ring focus:border-accent"
                     />
                   </div>
 
@@ -180,7 +181,7 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="mt-2 w-full bg-accent text-on-accent font-mono uppercase tracking-widest text-sm px-6 py-4 rounded-md hover:bg-accent/90 transition-colors cursor-pointer focus-ring disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="mt-2 w-full bg-accent text-on-accent type-action px-6 py-4 rounded-md hover:bg-accent/90 transition-colors cursor-pointer focus-ring disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {submitting ? 'Sending...' : 'Submit Request'}
                   </button>

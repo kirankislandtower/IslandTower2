@@ -49,6 +49,7 @@ export default function ServiceIndex({ items }: { items: ServiceItem[] }) {
           return (
             <li
               key={s.title}
+              data-fade="mobile"
               onMouseEnter={() => setOn(i)}
               className="group relative border-t border-foreground/15 py-7 md:py-9"
             >

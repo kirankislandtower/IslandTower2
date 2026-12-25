@@ -81,7 +81,7 @@ function Row({ a, i, spin, reduce }: { a: Approval; i: number; spin: MotionValue
       >
         <Seal text={a.seal} spin={spin} />
         <div>
-          {a.kind && <span className="block mb-2 text-[11px] tracking-[0.12em] uppercase font-medium text-foreground/55">{a.kind}</span>}
+          {a.kind && <span className="block mb-2 type-label text-foreground/55">{a.kind}</span>}
           <h3 className={`${SERIF} text-[30px] md:text-[44px] lg:text-[52px] leading-[1] tracking-[-0.02em] transition-colors duration-500 group-hover:text-accent`}>
             <span dir={a.ltr ? 'ltr' : undefined} className="inline-flex items-start gap-3">
               {a.title}

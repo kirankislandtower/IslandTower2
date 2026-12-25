@@ -23,7 +23,6 @@ const interTight = Inter_Tight({
 // Headings: Newsreader, a light variable serif. Its weight can animate, so
 // letters grow from thin to regular as headings appear (GrowText).
 const serif = Newsreader({
-  preload: false,
   subsets: ["latin"],
   variable: "--font-serif",
   display: "swap",
@@ -163,11 +162,6 @@ export default async function LocaleLayout({
       className={`${interTight.variable} ${serif.variable}`}
     >
       <head>
-        {/* Switch the serif on once the page has loaded (see globals.css) */}
-        <script
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: "(function(){function on(){document.documentElement.setAttribute('data-serif','')}if(document.readyState==='complete')on();else addEventListener('load',on)})()" }}
-        />
         {/* Without JavaScript, scroll reveals never run: show their text */}
         <noscript>
           <style>{'[style*=opacity\\:0]{opacity:1!important;transform:none!important}'}</style>

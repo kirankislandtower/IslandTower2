@@ -26,12 +26,12 @@ export default function EvClients() {
   const reduce = useReducedMotion();
   const t = useTranslations('Home2.clients');
   return (
-    <section data-section="clients" className={`bg-background text-foreground ${FRAME} pt-12 pb-20 md:pb-32`}>
-      <div className="border-t border-foreground/[0.12] pt-5 grid md:grid-cols-2 gap-6 md:gap-14 items-end">
+    <section data-section="clients" className={`bg-background text-foreground ${FRAME} pt-20 md:pt-32 pb-20 md:pb-32`}>
+      <div className="text-center flex flex-col gap-6 items-center">
         <div>
           <Rise><Label>{t('label')}</Label></Rise>
           <Rise delay={0.04}>
-            <h2 className={`${SERIF} mt-6 text-[30px] md:text-[clamp(40px,4vw,74px)] leading-[1.15] max-w-[21ch] text-balance`}>{t('title')}</h2>
+            <h2 className={`${SERIF} uppercase mt-6 text-[30px] md:text-[clamp(40px,4vw,74px)] leading-[1.15] max-w-[26ch] text-balance`}>{t('title')}</h2>
           </Rise>
         </div>
         <Rise delay={0.08}>

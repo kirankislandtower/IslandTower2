@@ -15,14 +15,14 @@ import { useArrive } from '../page/useArrive';
 export const CREAM = 'bg-card';
 export const INK = 'text-foreground';
 export const GUTTER = 'px-[18px] md:px-6 lg:px-8';
-export const SERIF = 'font-serif [font-weight:360] tracking-[-0.03em]';
+export const SERIF = 'type-display';
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
 // "● HOW WE WORK" — the small dotted label above each heading
 export function Label({ children, light = false, className = '' }: { children: ReactNode; light?: boolean; className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 text-[12px] rtl:text-sm leading-snug font-medium tracking-[0.12em] uppercase ${light ? 'text-card' : 'text-muted-foreground'} ${className}`}>
+    <span className={`inline-flex items-center gap-2.5 type-label ${light ? 'text-card' : 'text-muted-foreground'} ${className}`}>
       <span className="w-[5px] h-[5px] rounded-full bg-accent" aria-hidden="true" />
       {children}
     </span>
@@ -39,7 +39,7 @@ export function Pill({ children, href, onClick, variant = 'outline' }: PillProps
     'ghost-light': 'bg-white/10 text-card hover:bg-white/20 backdrop-blur-sm',
     dark: 'bg-foreground text-card hover:bg-accent',
   }[variant];
-  const cls = `group relative inline-flex items-center min-h-11 px-5 rounded-full text-[14px] font-medium leading-none overflow-hidden transition-colors duration-300 cursor-pointer focus-ring ${styles}`;
+  const cls = `group relative inline-flex items-center min-h-11 px-5 rounded-full type-action overflow-hidden transition-colors duration-300 cursor-pointer focus-ring ${styles}`;
   const inner = (
     <span className="relative block overflow-hidden leading-[1.55]">
       <span className="block transition-transform duration-500 ease-[cubic-bezier(.19,1,.22,1)] motion-safe:group-hover:-translate-y-full motion-safe:group-focus-visible:-translate-y-full">{children}</span>
@@ -67,8 +67,7 @@ export function SoftReveal({ children }: { children: ReactNode }) {
 }
 export const SOFT_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-// Starts as the scroll-linked rise; a block below the first screen switches
-// to the timed section reveal (whole block, 34px, .9s) when it arrives
+// Let the shared entrance take over from the initial CSS rise below the fold.
 function ScrollRise({ children, className, style, delay }: { children: ReactNode; className: string; style: CSSProperties; delay: number }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -110,7 +109,9 @@ export function Drift({ children, amount = 9 }: { children: ReactNode; amount?: 
   useEffect(() => {
     const el = frame.current;
     if (!el || CSS.supports('view-timeline-name: --image')) return;
-    // Earlier Safari and Firefox versions without CSS view timelines.
+    // On older touch browsers keep the crop static instead of registering
+    // a JavaScript scroll tracker for every photo on the page.
+    if (matchMedia('(pointer: coarse), (max-width: 767px)').matches) return;
     const motionOK = matchMedia('(prefers-reduced-motion: no-preference)');
     let stop: VoidFunction | undefined;
     const sync = () => {

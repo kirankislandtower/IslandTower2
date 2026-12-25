@@ -77,7 +77,7 @@ export function EraEntry() {
 export function EraClosing({ onQuote }: { onQuote: () => void }) {
   return (
     <div className="font-sans bg-card">
-      <EvClosing onQuote={onQuote} />
+      <EvClosing home onQuote={onQuote} />
     </div>
   );
 }

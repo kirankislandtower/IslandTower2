@@ -1,5 +1,8 @@
 'use client';
 
+import editorial from '@/components/page/editorial.module.css';
+
+
 import { FRAME as GUTTER } from '@/components/era/kit';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -50,7 +53,6 @@ export default function ProjectsContent() {
           video={siteVideos[0]?.src}
           poster={siteVideos[0]?.poster ?? '/images/projects/waterfront-cooling-mains.webp'}
           startPaused
-          hideTitle
           fullBleed
           playbackLabels={{ play: t('playFilm'), pause: t('pauseFilm'), duration: '00:27' }}
           headingClassName="text-[8.25vw] md:text-[min(5.6vw,9.4svh)]"
@@ -72,7 +74,7 @@ export default function ProjectsContent() {
         <section data-reveal="off" id="core" className={`${GUTTER} scroll-mt-[150px] pt-14 md:pt-20 pb-24 md:pb-36`}>
           <SectionHead label={t('coreLabel')} title={t('coreTitle')} text={t('coreText')} note={t('imageNote')} />
           {featured && <Featured x={featured} badge={t('featured')} valueLabel={d('contractValue')} cta={p('readCase')} />}
-          <div className="mt-14 md:mt-20 flex flex-col gap-14 md:gap-20">
+          <div className="mt-14 md:mt-20 flex flex-col gap-14 md:gap-[8vw]">
             {rows.map((row, r) => {
               return (
                 <div key={row[0].slug} className="grid md:grid-cols-12 gap-x-6 lg:gap-x-10 gap-y-16 items-start">
@@ -122,7 +124,7 @@ export default function ProjectsContent() {
                   type="button"
                   onClick={() => setOpen(i)}
                   aria-label={`${t('openPhoto')}: ${ph.caption[locale]}`}
-                  className="group relative block w-full h-full overflow-clip rounded-[10px] md:rounded-[14px] bg-foreground/10 cursor-zoom-in focus-ring"
+                  className="group relative block w-full h-full overflow-clip bg-foreground/10 cursor-zoom-in focus-ring"
                 >
                   <Drift amount={5}>
                     <Image src={ph.src} alt="" fill sizes={ph.shape === 'wide' ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 50vw'} className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
@@ -215,7 +217,7 @@ function SectionHead({ label, title, text, note }: { label: string; title: strin
     <div className="mb-10 md:mb-14 grid md:grid-cols-12 gap-x-6 gap-y-5 items-end">
       <div className="md:col-span-7">
         <Rise><Label>{label}</Label></Rise>
-        <h2 className={`${SERIF} mt-5 text-[clamp(2.1rem,3.6vw,4rem)] leading-[1.05] rtl:leading-[1.35] text-balance`}>
+        <h2 className={`${SERIF} mt-5 text-[clamp(2.25rem,4.5vw,6rem)] leading-[1.05] rtl:leading-[1.35] text-balance`}>
           <GrowText text={title} />
         </h2>
       </div>
@@ -238,8 +240,8 @@ function SmallCard({ x }: { x: LocalizedProject }) {
       </div>
       <div className="mt-4 flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <span className="text-[11px] tracking-[0.08em] uppercase font-medium text-foreground/55">{x.category}</span>
-          <h3 className="mt-1.5 text-[18px] md:text-[19px] leading-[1.3] font-medium tracking-[-0.01em]">{x.title}</h3>
+          <span className="type-label text-foreground/55">{x.category}</span>
+          <h3 className="mt-1.5 type-card-title">{x.title}</h3>
           {x.client && <p className="mt-1 text-[13px] font-medium text-foreground/60">{x.client}</p>}
         </div>
         <ArrowCircle className="shrink-0 mt-1 bg-foreground text-card transition-colors duration-300 group-hover:bg-accent" />
@@ -312,7 +314,7 @@ function Lightbox({
 function Featured({ x, badge, valueLabel, cta }: { x: LocalizedProject; badge: string; valueLabel: string; cta: string }) {
   return (
     <Rise>
-      <Link href={`/projects/${x.slug}`} className="group relative block overflow-clip rounded-[16px] md:rounded-[22px] aspect-[4/5] sm:aspect-[16/10] lg:aspect-[21/9] bg-foreground text-card focus-ring">
+      <Link href={`/projects/${x.slug}`} className={`${editorial.expand} group relative block overflow-clip aspect-[4/5] sm:aspect-[16/10] lg:aspect-[1.95] bg-foreground text-card focus-ring`}>
         <Drift amount={8}>
           <Image src={x.image} alt="" fill sizes="100vw" className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.03]" />
         </Drift>
@@ -330,11 +332,11 @@ function Featured({ x, badge, valueLabel, cta }: { x: LocalizedProject; badge: s
           <div className="flex items-end gap-5 shrink-0">
             {x.contractValue && (
               <div className="text-start md:text-end">
-                <span className="block text-[11px] tracking-[0.12em] uppercase font-medium text-card/60">{valueLabel}</span>
+                <span className="block type-label text-card/60">{valueLabel}</span>
                 <span className={`${SERIF} block mt-1 text-[30px] md:text-[40px] leading-none`} dir="ltr">{x.contractValue}</span>
               </div>
             )}
-            <span className="inline-flex items-center gap-3 h-11 ps-5 pe-1.5 rounded-full bg-card text-foreground text-[14px] font-medium">
+            <span className="inline-flex items-center gap-3 h-11 ps-5 pe-1.5 rounded-full bg-card text-foreground type-action">
               {cta}
               <ArrowCircle className="bg-accent text-white transition-transform duration-500 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
             </span>
@@ -379,7 +381,7 @@ function Card({ x, n, tall, valueLabel }: { x: LocalizedProject; n: number; tall
           {x.contractValue && (
             <span className="text-end">
               <span className="sr-only">{valueLabel}: </span>
-              <span className="text-[13px] md:text-[14px] font-semibold whitespace-nowrap" dir="ltr">{x.contractValue}</span>
+              <span className="text-[13px] md:text-[14px] font-medium whitespace-nowrap" dir="ltr">{x.contractValue}</span>
             </span>
           )}
           <ArrowCircle className="bg-foreground text-card transition-colors duration-300 group-hover:bg-accent" />
