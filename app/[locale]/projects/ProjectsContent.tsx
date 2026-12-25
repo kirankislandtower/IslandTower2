@@ -5,21 +5,23 @@ import editorial from '@/components/page/editorial.module.css';
 
 import { FRAME as GUTTER } from '@/components/era/kit';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import ScatterHero from '@/components/page/ScatterHero';
+import PipeRoute from '@/components/projects/PipeRoute';
+import DrawnToBuilt from '@/components/projects/DrawnToBuilt';
 import GrowText from '@/components/page/GrowText';
 import Image from 'next/image';
-import { AnimatePresence, m as motion, useInView } from 'framer-motion';
+import { AnimatePresence, m as motion } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ArrowCircle, Drift, EASE, Label, Rise, SERIF, SoftReveal } from '@/components/home/ui';
 import { BigQuote, PageShell } from '@/components/page/kit';
 import { projects as allProjects, localizeProject, type LocalizedProject, type Locale } from '@/lib/projects';
-import { isPortraitIllustration } from '@/lib/projectIllustrations';
 import { sitePhotos, siteVideos } from '@/lib/media';
 
 // Jump links follow the core projects, other projects and photo gallery.
 const MARKS = ['empower', 'emicool', 'emaar', 'rta', 'dubai-municipality'];
+const DRAWN = ['al-shindagha-corridor-chilled-water', 'dubai-beachfront-chilled-water-network', 'jumeirah-village-triangle-district-cooling-phase-3', 'cleveland-clinic-abu-dhabi-steam-piping'];
 
 export default function ProjectsContent() {
   const t = useTranslations('ProjectsPage');
@@ -34,9 +36,10 @@ export default function ProjectsContent() {
   const other = all.filter((x) => x.tier === 'other');
   // The largest contract leads the core projects
   const featured = core[0];
-  const rest = core.slice(1);
-  const rows: LocalizedProject[][] = [];
-  for (let i = 0; i < rest.length; i += 2) rows.push(rest.slice(i, i + 2));
+  // Four core projects become drawing-to-photo stages (their photographs
+  // trace cleanly); the rest are stops on the pipe route.
+  const drawn = DRAWN.map((s) => core.find((x) => x.slug === s)).filter((x): x is LocalizedProject => !!x);
+  const rest = core.slice(1).filter((x) => !DRAWN.includes(x.slug));
 
   const sections = [
     { id: 'core', label: t('navCore'), count: core.length },
@@ -75,26 +78,11 @@ export default function ProjectsContent() {
         <section data-reveal="off" id="core" className={`${GUTTER} scroll-mt-[150px] pt-14 md:pt-20 pb-24 md:pb-36`}>
           <SectionHead label={t('coreLabel')} title={t('coreTitle')} text={t('coreText')} note={t('imageNote')} />
           {featured && <Featured x={featured} badge={t('featured')} valueLabel={d('contractValue')} cta={p('readCase')} />}
-          <div className="mt-14 md:mt-20 flex flex-col gap-14 md:gap-[8vw]">
-            {rows.map((row, r) => {
-              return (
-                <div key={row[0].slug} className="grid md:grid-cols-12 gap-x-6 lg:gap-x-10 gap-y-16 items-start">
-                  {row.map((x, i) => {
-                    const wide = !isPortraitIllustration(x.image);
-                    const n = 2 + r * 2 + i;
-                    return (
-                      <div key={x.slug} className={wide ? 'md:col-span-7' : `md:col-span-5 ${row.length > 1 ? 'md:mt-20' : ''}`}>
-                        <Rise>
-                          <Card x={x} n={n} tall={!wide} valueLabel={d('contractValue')} />
-                        </Rise>
-                      </div>
-                    );
-                  })}
-                </div>
-              );
-            })}
-          </div>
+          <PipeRoute projects={rest} valueLabel={d('contractValue')} cta={p('readCase')} />
         </section>
+
+        {/* From drawing to handover */}
+        <DrawnToBuilt projects={drawn} copy={{ label: t('drawnLabel'), title: t('drawnTitle'), text: t('drawnText'), fig: t('drawnFig'), valueLabel: d('contractValue'), cta: p('readCase') }} />
 
         {/* Our other projects */}
         <section data-reveal="off" id="other" className="scroll-mt-[150px] bg-muted">
@@ -345,49 +333,5 @@ function Featured({ x, badge, valueLabel, cta }: { x: LocalizedProject; badge: s
         </div>
       </Link>
     </Rise>
-  );
-}
-
-// One project: the picture (wide or tall), then its number, title, client
-// and value on a hairline
-function Card({ x, n, tall, valueLabel }: { x: LocalizedProject; n: number; tall: boolean; valueLabel: string }) {
-  // Reserve the full card height while the image is still far off screen.
-  const frame = useRef<HTMLDivElement>(null);
-  const near = useInView(frame, { once: true, margin: '1100px 0px' });
-  const image = (
-    <Image
-      src={x.image}
-      alt=""
-      fill
-      sizes={tall ? '(min-width: 768px) 40vw, 100vw' : '(min-width: 768px) 58vw, 100vw'}
-      className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]"
-    />
-  );
-  return (
-    <Link href={`/projects/${x.slug}`} className="group block focus-ring rounded-[14px]">
-      <div ref={frame} className={`relative overflow-clip rounded-[12px] md:rounded-[16px] bg-muted ${tall ? 'aspect-[4/5]' : 'aspect-[3/2]'}`}>
-        {near ? <Drift>{image}</Drift> : <noscript>{image}</noscript>}
-        <span className="absolute top-4 start-4 inline-flex items-center gap-2 h-7 px-2.5 rounded-full bg-black/35 backdrop-blur-md border border-white/15 text-[11px] font-medium text-card">
-          <span className="w-[5px] h-[5px] rounded-full bg-accent" aria-hidden="true" />
-          {x.category}
-        </span>
-      </div>
-      <div className="mt-5 pt-4 border-t border-foreground/15 grid grid-cols-[auto_1fr_auto] gap-x-4 md:gap-x-6 items-start">
-        <span className="font-mono text-[12px] tabular-nums text-foreground/50 pt-1.5" dir="ltr">{String(n).padStart(2, '0')}</span>
-        <div className="min-w-0">
-          <h3 className={`${SERIF} text-[22px] md:text-[28px] leading-[1.12] tracking-[-0.01em] transition-colors group-hover:text-foreground/75`}>{x.title}</h3>
-          <p className="mt-2 text-[13px] md:text-[14px] font-medium text-foreground/60">{[x.client, x.location].filter(Boolean).join(' · ')}</p>
-        </div>
-        <div className="flex flex-col items-end gap-3 pt-1">
-          {x.contractValue && (
-            <span className="text-end">
-              <span className="sr-only">{valueLabel}: </span>
-              <span className="text-[13px] md:text-[14px] font-medium whitespace-nowrap" dir="ltr">{x.contractValue}</span>
-            </span>
-          )}
-          <ArrowCircle className="bg-foreground text-card transition-colors duration-300 group-hover:bg-accent" />
-        </div>
-      </div>
-    </Link>
   );
 }

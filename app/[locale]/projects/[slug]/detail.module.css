@@ -1,0 +1,76 @@
+/* Project detail. The opening plays once on load: the drawing draws in,
+   then the photograph sweeps across behind a red scan line. --k (0..1, set
+   on scroll) settles the photograph and lifts the title away. */
+.hero { --k: 0; }
+
+.media {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgb(239 237 228 / .05) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgb(239 237 228 / .05) 1px, transparent 1px) 0 0 / 56px 56px;
+  transform: scale(calc(1.08 - var(--k) * .06)) translateY(calc(var(--k) * 8%));
+  transform-origin: 50% 40%;
+}
+
+.wire { mix-blend-mode: screen; opacity: .9; }
+
+.scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 100%;
+  width: 2px;
+  margin-inline-start: -1px;
+  background: var(--color-accent);
+  box-shadow: 0 0 22px 3px rgb(237 28 37 / .65);
+  opacity: 0;
+}
+
+.title { transform: translateY(calc(var(--k) * -60px)); opacity: calc(1 - var(--k) * 1.3); }
+
+@keyframes drawIn { from { clip-path: inset(0 0 100% 0); opacity: .2; } to { clip-path: inset(0); opacity: .9; } }
+@keyframes sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes sweepRtl { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes scanRun {
+  0% { inset-inline-start: 0; opacity: 0; }
+  6% { opacity: 1; }
+  94% { opacity: 1; }
+  100% { inset-inline-start: 100%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wire { animation: drawIn 1.1s cubic-bezier(.3, .7, .2, 1) .1s both; }
+  .photo { animation: sweep 1.5s cubic-bezier(.65, 0, .25, 1) 1.15s both; }
+  [dir='rtl'] .photo { animation-name: sweepRtl; }
+  .scan { animation: scanRun 1.5s cubic-bezier(.65, 0, .25, 1) 1.15s both; }
+}
+
+/* Scope: a rail beside the text, filled in red as the reader goes */
+.scope { --fill: 0; }
+
+.rail::before,
+.rail::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 2px;
+}
+.rail::before { background: repeating-linear-gradient(to bottom, rgb(239 237 228 / .2) 0 5px, transparent 5px 12px); width: 1px; }
+.rail::after {
+  background: var(--color-accent);
+  transform-origin: top;
+  transform: scaleY(var(--fill));
+}
+
+/* Gallery photographs settle from a slight turn */
+.tilted { transition: transform 1.2s cubic-bezier(.16, .84, .3, 1), opacity .9s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .tiltLeft { transform: translateY(40px) rotate(-2.4deg); opacity: .4; }
+  .tiltRight { transform: translateY(40px) rotate(2.4deg); opacity: .4; }
+  .tilted[data-in] { transform: none; opacity: 1; }
+}
+
+.next { isolation: isolate; }

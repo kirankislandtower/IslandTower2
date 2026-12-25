@@ -1,0 +1,108 @@
+/* DrawnToBuilt. --w draws the line drawing in (top to bottom), --q sweeps
+   the photograph across it, --c brings the details up. Set by the script;
+   the defaults show the finished state. */
+.section { overflow: clip; }
+
+.stage {
+  --w: 1;
+  --q: 1;
+  --c: 1;
+  position: relative;
+  height: 210svh;
+}
+
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 150px 18px 28px;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    linear-gradient(rgb(239 237 228 / .045) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgb(239 237 228 / .045) 1px, transparent 1px) 0 0 / 48px 48px,
+    #171816;
+  box-shadow: 0 40px 90px -40px rgb(0 0 0 / .8);
+}
+
+.wide { width: min(92vw, calc((100svh - 190px) * 1.5)); aspect-ratio: 3 / 2; }
+.tall { height: calc(100svh - 190px); aspect-ratio: 4 / 5; }
+
+.wire {
+  mix-blend-mode: screen;
+  opacity: calc(.25 + .75 * var(--w));
+  clip-path: inset(0 0 calc((1 - var(--w)) * 100%) 0);
+  filter: brightness(1.25);
+}
+
+.photo {
+  clip-path: inset(0 calc((1 - var(--q)) * 100%) 0 0);
+}
+[dir='rtl'] .photo { clip-path: inset(0 0 0 calc((1 - var(--q)) * 100%)); }
+
+/* the scan line rides the edge of the sweep, and leaves once it is done */
+.scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: calc(var(--q) * 100%);
+  width: 2px;
+  margin-inline-start: -1px;
+  background: var(--color-accent);
+  box-shadow: 0 0 18px 2px rgb(237 28 37 / .65);
+  opacity: calc(min(var(--q) * 12, (1 - var(--q)) * 12, 1));
+}
+
+.fig {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 16px;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgb(239 237 228 / .7);
+  mix-blend-mode: difference;
+}
+
+.card {
+  position: absolute;
+  inset-inline-end: clamp(18px, 5vw, 96px);
+  bottom: clamp(24px, 7svh, 80px);
+  width: min(400px, calc(100vw - 36px));
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: rgb(18 19 17 / .78);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgb(239 237 228 / .12);
+  opacity: var(--c);
+  transform: translateY(calc((1 - var(--c)) * 24px));
+}
+
+.counter {
+  position: absolute;
+  inset-inline-start: clamp(18px, 3vw, 40px);
+  bottom: clamp(20px, 4svh, 40px);
+  font-size: 12px;
+  letter-spacing: .14em;
+}
+
+@media (max-width: 767px) {
+  .stage { height: 175svh; }
+  .pin { place-items: start center; padding-top: 148px; }
+  .wide { width: calc(100vw - 36px); }
+  .tall { height: auto; width: calc(100vw - 36px); }
+  .card { inset-inline: 18px; width: auto; bottom: 22px; }
+  .counter { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage { height: auto; }
+  .pin { position: relative; height: auto; padding-block: 40px; gap: 16px; }
+  .card { position: relative; inset: auto; }
+}

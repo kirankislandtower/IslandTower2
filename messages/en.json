@@ -223,6 +223,10 @@
     "imageNote": "Project images are AI recreations of our site photos.",
     "illustration": "AI illustration",
     "heroTitle": "District cooling|across the UAE",
+    "drawnLabel": "From drawing to handover",
+    "drawnTitle": "Every network starts as a drawing",
+    "drawnText": "Four of our core contracts, from the first line on the drawing to the finished works on site.",
+    "drawnFig": "Fig.",
     "playFilm": "Play film",
     "pauseFilm": "Pause film",
     "eyebrow": "Our projects",
@@ -262,6 +266,7 @@
     "nextPhoto": "Next image"
   },
   "ProjectDetail": {
+    "nextProject": "Next project",
     "allProjects": "All Projects",
     "illustration": "AI illustration of the work",
     "scopeOfWork": "Scope of Work",
