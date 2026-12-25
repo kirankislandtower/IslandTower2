@@ -1,0 +1,112 @@
+/* DigDown. --p (0..1) is progress through the whole dig; --open (0..1)
+   how far the current step's photograph has opened. Both set by the script. */
+.track { --p: 0; --open: 0; position: relative; }
+
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: center;
+  padding-top: 96px;
+}
+
+/* the ruler */
+.ruler { position: relative; height: 66svh; align-self: center; }
+.road {
+  position: absolute;
+  top: -28px;
+  inset-inline-start: 0;
+  white-space: nowrap;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgb(26 26 23 / .55);
+}
+.scale {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 6px;
+  width: 22px;
+  border-inline-start: 1px solid rgb(26 26 23 / .3);
+  background:
+    repeating-linear-gradient(to bottom, rgb(26 26 23 / .35) 0 1px, transparent 1px 10%) top left / 22px 100% no-repeat,
+    repeating-linear-gradient(to bottom, rgb(26 26 23 / .18) 0 1px, transparent 1px 2%) top left / 10px 100% no-repeat;
+}
+[dir='rtl'] .scale { background-position: top right; }
+.marker {
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(var(--p) * 100%);
+  width: 34px;
+  height: 2px;
+  background: var(--color-accent);
+  box-shadow: 0 0 14px rgb(237 28 37 / .5);
+}
+.marker::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: -6px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+/* the steps, in the order the work happens */
+.steps { display: grid; gap: 4px; align-self: center; }
+.step {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-top: 1px solid rgb(26 26 23 / .12);
+  color: rgb(26 26 23 / .35);
+  transition: color .5s ease;
+}
+.stepTitle { font-family: var(--font-serif), Georgia, serif; font-size: clamp(18px, 1.5vw, 24px); line-height: 1.2; }
+.done { color: rgb(26 26 23 / .6); }
+.on { color: var(--color-foreground); }
+.on span:first-child { color: var(--color-accent); }
+
+/* the photograph, under a strip of road */
+.stage { align-self: center; }
+.asphalt {
+  position: relative;
+  height: 22px;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(#3a3a37, #2a2a27);
+  overflow: hidden;
+}
+.asphalt span {
+  position: absolute;
+  inset-inline: 4%;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: repeating-linear-gradient(90deg, #efede4 0 28px, transparent 28px 52px);
+  opacity: .8;
+}
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  max-height: 54svh;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0 0 14px 14px;
+  background:
+    repeating-linear-gradient(0deg, rgb(120 96 64 / .1) 0 2px, transparent 2px 9px),
+    #d9cdb8;
+}
+.shot { position: absolute; inset: 0; clip-path: inset(0 0 100% 0); }
+.past { clip-path: inset(0); }
+.current { clip-path: inset(0 0 calc((1 - var(--open)) * 100%) 0); }
+.caption { margin-top: 22px; min-height: 7.5em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .current { clip-path: inset(0); }
+}

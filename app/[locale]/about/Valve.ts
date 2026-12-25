@@ -2,7 +2,8 @@ import * as T from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 export function mountValve(canvas: HTMLCanvasElement) {
-  const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+  // phones skip multisampling: the part is small and the GPU is shared with the page
+  const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: !matchMedia('(pointer: coarse)').matches, powerPreference: 'low-power' });
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(32, 1, .1, 40);
   camera.position.z = 11;

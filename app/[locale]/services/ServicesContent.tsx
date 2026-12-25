@@ -15,6 +15,7 @@ import ScatterHero from '@/components/page/ScatterHero';
 import GrowText, { LIGHT } from '@/components/page/GrowText';
 import MepTrack from '@/components/services/MepTrack';
 import StackCards from '@/components/services/StackCards';
+import DigDown from '@/components/services/DigDown';
 import SoftForm from '@/components/page/SoftForm';
 import ServiceIndex from '@/components/page/ServiceIndex';
 import DistrictStory from '@/components/page/DistrictStory';
@@ -175,7 +176,8 @@ export default function ServicesContent({ children }: { children: React.ReactNod
           <Rise delay={0.1}><p className="text-[16px] md:text-[17px] leading-[1.6] font-medium text-foreground/75 max-w-[52ch]">{t('infraDescription')}</p></Rise>
         </div>
         <div className="mt-14 md:mt-20">
-          <ServiceIndex items={infra} />
+          {/* in the order the work happens: find, dig, work around, build, lay */}
+          <DigDown items={[infra[3], infra[0], infra[4], infra[1], infra[2]]} roadLabel={t('infraRoad')} />
         </div>
       </section>
 

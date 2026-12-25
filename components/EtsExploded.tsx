@@ -56,8 +56,10 @@ export default function EtsExploded() {
 
     import('three').then((THREE) => {
       if (disposed) return;
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      // phones: no multisampling and a lower pixel ratio keep the GPU cool
+      const lite = window.matchMedia('(pointer: coarse), (max-width: 767px)').matches;
+      const renderer = new THREE.WebGLRenderer({ antialias: !lite, alpha: true, powerPreference: lite ? 'low-power' : 'default' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, lite ? 1.5 : 2));
       renderer.localClippingEnabled = true;
       stage.prepend(renderer.domElement);
       renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;';
