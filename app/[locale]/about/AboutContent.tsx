@@ -9,6 +9,7 @@ import { m as motion } from 'framer-motion';
 import { FRAME as GUTTER, useReducedMotion } from '@/components/era/kit';
 
 import Image from 'next/image';
+import { useId, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Label, Rise, SERIF, SoftReveal } from '@/components/home/ui';
 import { PageShell } from '@/components/page/kit';
@@ -52,6 +53,8 @@ export default function AboutContent() {
   const p = useTranslations('Pages');
   const locale = useLocale();
   const reduce = useReducedMotion();
+  // the director's biography; while it is open, a letterhead sheet rises behind his letter
+  const [bioOpen, setBioOpen] = useState(false);
   const directorReveal = {
     initial: reduce ? false as const : { opacity: 0, y: 20 },
     whileInView: { opacity: 1, y: 0 },
@@ -219,10 +222,7 @@ export default function AboutContent() {
                 <figcaption className="mt-5 ps-4 border-s-2 border-accent">
                   <p className="text-xl font-medium">{t('chairmanName')}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{t('chairmanTitle')} · {t('chairmanOrg')}</p>
-                  <details className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                    <summary className="cursor-pointer w-fit focus-ring py-2 font-medium text-foreground hover:text-accent">{t('bioLabel')}</summary>
-                    <p className="pt-2">{t('chairmanBio')}</p>
-                  </details>
+                  <Biography label={t('bioLabel')} text={t('chairmanBio')} open={bioOpen} onToggle={() => setBioOpen((v) => !v)} />
                 </figcaption>
               </figure>
             </motion.div>
@@ -230,7 +230,9 @@ export default function AboutContent() {
               {...directorReveal}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ ...directorReveal.transition, delay: reduce ? 0 : 0.25, duration: reduce ? 0 : 0.85 }}
+              className="relative isolate"
             >
+              <LetterSheet open={bioOpen} />
               <Label>{p('fromChairman')}</Label>
               <h2 className={`${TITLE} mt-6 max-w-[16ch]`}><span className="text-accent">&ldquo;</span>{t('chairmanMotto')}<span className="text-accent">&rdquo;</span></h2>
               <blockquote className="mt-7 space-y-4 text-foreground/75 leading-relaxed max-w-[60ch]">
@@ -272,5 +274,36 @@ export default function AboutContent() {
       </SoftReveal>
       </div>
     </PageShell>
+  );
+}
+
+// The director's biography opens slowly: the panel eases open, then the text
+// fades and rises into place. Closing reverses it. Reduced motion: instant.
+function Biography({ label, text, open, onToggle }: { label: string; text: string; open: boolean; onToggle: () => void }) {
+  const id = useId();
+  return (
+    <div className="mt-3 text-sm text-muted-foreground leading-relaxed">
+      <button type="button" aria-expanded={open} aria-controls={id} onClick={onToggle}
+        className="group inline-flex items-center gap-2 w-fit focus-ring py-2 font-medium text-foreground hover:text-accent">
+        <svg aria-hidden="true" viewBox="0 0 10 10" className={`w-2.5 h-2.5 fill-current motion-safe:transition-transform motion-safe:duration-700 ease-[cubic-bezier(.22,1,.36,1)] rtl:-scale-x-100 ${open ? 'rotate-90' : ''}`}><path d="M2 0.5 9 5 2 9.5z" /></svg>
+        {label}
+      </button>
+      <div id={id} role="region" aria-hidden={!open}
+        className={`grid motion-safe:transition-[grid-template-rows] motion-safe:duration-[1100ms] ease-[cubic-bezier(.22,1,.36,1)] ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+        <div className="overflow-hidden">
+          <p className={`pt-2 motion-safe:transition-[opacity,transform] ease-[cubic-bezier(.22,1,.36,1)] ${open ? 'opacity-100 translate-y-0 motion-safe:duration-[1000ms] motion-safe:delay-200' : 'opacity-0 -translate-y-3 motion-safe:duration-500'}`}>{text}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// The tower from the company letterhead, laid faintly behind the director's
+// letter like a watermark. It rises slowly into view while the biography is
+// open and fades away when it closes.
+function LetterSheet({ open }: { open: boolean }) {
+  return (
+    <div aria-hidden="true"
+      className={`pointer-events-none absolute -z-10 top-1/2 end-0 md:end-[4%] w-[min(62vw,420px)] aspect-[770/925] bg-[url('/images/logo/island-tower-mark.webp')] bg-contain bg-no-repeat bg-center motion-safe:transition-[opacity,transform] ease-[cubic-bezier(.22,1,.36,1)] ${open ? 'opacity-[.045] -translate-y-1/2 motion-safe:duration-[1600ms]' : 'opacity-0 -translate-y-[44%] motion-safe:duration-700'}`} />
   );
 }
