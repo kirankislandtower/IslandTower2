@@ -1,5 +1,6 @@
 'use client';
 
+import { formatDate as formatDateFixed } from '@/lib/dates';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { m as motion, AnimatePresence } from 'framer-motion';
@@ -12,11 +13,7 @@ import { articles, localizeArticle, type Locale } from '@/lib/news';
 const AUTO_ROTATE_MS = 6000;
 
 function formatDate(dateStr: string, locale: Locale) {
-  return new Date(dateStr).toLocaleDateString(locale === 'ar' ? 'ar' : 'en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
+  return formatDateFixed(dateStr, locale);
 }
 
 export default function InsightsPreview() {

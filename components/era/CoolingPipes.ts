@@ -1,22 +1,21 @@
 import * as T from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { compileScene, quietShaders, studioLight } from '@/lib/studio-light';
+import { whenIdle } from '@/lib/idle';
 
-export function mountPipes(canvas: HTMLCanvasElement, progress: () => number) {
+// onShown: called once the first live frame is on the canvas, so the page can
+// fade the 3D in over its still picture.
+export function mountPipes(canvas: HTMLCanvasElement, progress: () => number, onShown?: () => void) {
   const startSide = canvas.closest('[dir]')?.getAttribute('dir') === 'rtl' ? 1 : -1;
   const lite = matchMedia('(pointer: coarse), (max-width: 767px)').matches;
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: !lite, powerPreference: 'low-power' });
+  quietShaders(renderer);
   // Roll off bright reflections on polished steel.
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = .84;
   const scene = new T.Scene();
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, .1, 20);
   camera.position.z = 6;
-  const studio = new RoomEnvironment();
-  const generator = new T.PMREMGenerator(renderer);
-  const environment = generator.fromScene(studio, .04);
-  studio.dispose();
-  generator.dispose();
-  scene.environment = environment.texture;
+  let environment: T.WebGLRenderTarget | undefined;
   const key = new T.DirectionalLight(0xffffff, 2);
   key.position.set(-2, 4, 3);
   const rim = new T.DirectionalLight(0xffffff, 3);
@@ -211,12 +210,12 @@ export function mountPipes(canvas: HTMLCanvasElement, progress: () => number) {
   }
   let frame = 0, previous = 0, angle = 0;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let firstFrame = true;
+  let firstFrame = true, prepared = false, disposed = false;
   function render() {
     renderer.render(scene, camera);
     if (firstFrame) {
-      canvas.classList.remove('cooling-preview');
       firstFrame = false;
+      onShown?.();
     }
   }
   function draw(time: number) {
@@ -231,13 +230,15 @@ export function mountPipes(canvas: HTMLCanvasElement, progress: () => number) {
   function sync() {
     cancelAnimationFrame(frame);
     previous = 0;
-    if (!visible || document.hidden || document.documentElement.dataset.menu) return;
+    if (!prepared || !visible || document.hidden || document.documentElement.dataset.menu) return;
     if (!motion.matches) frame = requestAnimationFrame(draw);
     else {
       pose(angle);
       render();
     }
   }
+  let measured: () => void;
+  const sized = new Promise<void>((resolve) => { measured = resolve; });
   const resize = new ResizeObserver(() => {
     const {clientWidth: w, clientHeight: h} = canvas;
     if (!w || !h) return;
@@ -251,6 +252,8 @@ export function mountPipes(canvas: HTMLCanvasElement, progress: () => number) {
     camera.updateProjectionMatrix();
     build(w/h);
     pose(angle);
+    measured();
+    // a rebuilt pipe has new shapes but the same finishes, already compiled
     sync();
   });
   const view = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
@@ -260,20 +263,40 @@ export function mountPipes(canvas: HTMLCanvasElement, progress: () => number) {
   view.observe(canvas);
   document.addEventListener('visibilitychange',sync);
   motion.addEventListener('change',sync);
+  // In stages, between frames: the studio light, then every finish compiled
+  // in the background, then the first frame. Nothing here waits on the GPU.
+  const ready = (async () => {
+    environment = await studioLight(renderer);
+    if (disposed) return;
+    scene.environment = environment.texture;
+    await sized;
+    await whenIdle(600);
+    if (disposed) return;
+    await compileScene(renderer, scene, camera);
+    if (disposed) return;
+    prepared = true;
+    pose(angle);
+    sync();
+  })();
   return () => {
+    disposed = true;
+    measured();
     menu.disconnect();
     view.disconnect();
     resize.disconnect();
     document.removeEventListener('visibilitychange',sync);
     motion.removeEventListener('change',sync);
     cancelAnimationFrame(frame);
-    clearPipes();
-    const resources = new Set<T.BufferGeometry>();
-    scene.traverse(obj => { if (obj instanceof T.Mesh) resources.add(obj.geometry); });
-    scene.traverse(obj => { if (obj instanceof T.InstancedMesh) obj.dispose(); });
-    resources.forEach(shape => shape.dispose());
-    finishes.forEach(m => m.dispose());
-    environment.dispose();
-    renderer.dispose();
+    // let a background compile finish before freeing what it reads
+    ready.catch(() => {}).finally(() => {
+      clearPipes();
+      const resources = new Set<T.BufferGeometry>();
+      scene.traverse(obj => { if (obj instanceof T.Mesh) resources.add(obj.geometry); });
+      scene.traverse(obj => { if (obj instanceof T.InstancedMesh) obj.dispose(); });
+      resources.forEach(shape => shape.dispose());
+      finishes.forEach(m => m.dispose());
+      environment?.dispose();
+      renderer.dispose();
+    });
   };
 }

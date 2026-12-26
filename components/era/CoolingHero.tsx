@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { afterPaint, whenIdle } from '@/lib/idle';
 
 export default function CoolingHero() {
   const t = useTranslations('Era.hero');
@@ -20,27 +21,42 @@ export default function CoolingHero() {
   const progress = useRef(0);
   const card = useRef<HTMLAnchorElement>(null);
   const [scene, setScene] = useState<'loading' | 'ready' | 'fallback'>('loading');
+  // the live 3D has drawn its first frame and fades in over the still picture
+  const [live, setLive] = useState(false);
+  // the two later photographs mount once the 3D starts or the visitor scrolls,
+  // so they never compete with the first paint
+  const [extras, setExtras] = useState(false);
   const [opening, setOpening] = useState(true);
   const dismiss = useCallback(() => setOpening(false), []);
-  const ready = scene === 'ready';
+  const fallback = scene === 'fallback';
+  // The headline and the hero picture paint first. Only once the intro has
+  // gone and the browser is idle does the 3D load and set up (in stages, see
+  // CoolingPipes), then fade in.
   useEffect(() => {
+    if (opening) return;
     let disposed = false;
     let release: (() => void) | undefined;
-    import('./CoolingPipes').then(({ mountPipes }) => {
-      if (!disposed && canvas.current) {
-        release = mountPipes(canvas.current, () => progress.current);
-        setScene('ready');
-      }
-    }).catch(() => {
+    (async () => {
+      await afterPaint();
+      await whenIdle(1200);
+      if (disposed) return;
+      const { mountPipes } = await import('./CoolingPipes');
+      if (disposed || !canvas.current) return;
+      release = mountPipes(canvas.current, () => progress.current, () => { if (!disposed) setLive(true); });
+      setScene('ready');
+      setExtras(true);
+    })().catch(() => {
       if (!disposed) setScene('fallback');
     });
     return () => { disposed = true; release?.(); };
-  }, []);
+  }, [opening]);
+  // The headings follow the scroll from the start; they do not wait for the 3D.
   useEffect(() => {
-    if (!ready) return;
+    if (fallback) return;
     const section = track.current!;
     const panel = canvas.current!.parentElement!;
     const clamp = (v: number) => Math.min(1, Math.max(0, v));
+    let last = -1;
     function update() {
       const rect = section.getBoundingClientRect();
       const distance = rect.height - panel.offsetHeight;
@@ -48,20 +64,22 @@ export default function CoolingHero() {
       // headings and models on the same reversible scroll timeline.
       const fraction = distance > 0 ? clamp(-rect.top / distance) : 0;
       const p = clamp((fraction - .06) / .80);
+      if (p > 0 && !interiorPhoto.current) setExtras(true);
       // the projects card bows out before the next section's sheet slides over it
       if (card.current) {
         const out = clamp((1 - fraction) / .07);
         card.current.style.opacity = String(out);
         // Keep the link beside the fan, then clear the rotating model.
-        if (p !== progress.current) card.current.style.setProperty('--card-drop', (10 * clamp((p - .12) / .16)) + '%');
+        if (p !== last) card.current.style.setProperty('--card-drop', (10 * clamp((p - .12) / .16)) + '%');
         card.current.style.visibility = out ? '' : 'hidden';
       }
-      if (p === progress.current) return;
+      if (p === last) return;
+      last = p;
       progress.current = p;
       const ducts = clamp((p - .12) / .25);
       const city = clamp((p - .54) / .28);
-      interiorPhoto.current!.style.opacity = String(ducts);
-      cityPhoto.current!.style.opacity = String(city);
+      if (interiorPhoto.current) interiorPhoto.current.style.opacity = String(ducts);
+      if (cityPhoto.current) cityPhoto.current.style.opacity = String(city);
       backdrop.current!.style.transform = `scale(1.07) translateY(${3 - p * 6}%)`;
       cooling.current!.style.transform = `translateY(${-24*clamp(p/.26)}px)`;
       mep.current!.style.translate = `0 ${22*(clamp((.4-p)/.14)-clamp((p-.54)/.14))}px`;
@@ -89,22 +107,25 @@ export default function CoolingHero() {
       resize.disconnect();
       window.removeEventListener('scroll',update);
     };
-  }, [ready]);
+  }, [fallback, extras]);
   return (
     <section ref={track} data-section="home" data-scene={scene}>
       <noscript><style>{`[data-section=home][data-scene] { height:auto !important; }`}</style></noscript>
       {opening && <Opening onDismiss={dismiss} />}
       <div className="sticky top-0 isolate grid h-screen supports-[height:100dvh]:h-[100dvh] min-h-[440px] place-items-center overflow-hidden bg-[#505055] text-background">
       <div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden">
-        <div ref={backdrop} className="absolute inset-0 [transform:scale(1.07)_translateY(3%)] saturate-[.55]">
-          <Image src="/images/scenes/dubai.webp" alt="" fill priority sizes="(orientation: portrait) 150svh, 107vw" className="object-cover object-[31%_center]" />
-          {ready && <>
-            <Image ref={interiorPhoto} src="/images/project-illustrations/mep-corridor-interior.webp" alt="" fill sizes="(orientation: portrait) 150svh, 107vw" className="object-cover object-[50%_55%] brightness-75 opacity-0" />
-            <Image ref={cityPhoto} src="/images/scenes/daylight.webp" alt="" fill sizes="(orientation: portrait) 150svh, 107vw" className="object-cover opacity-0" />
+        {/* the photographs carry their muted colour baked in (the *-hero copies), so no live filter */}
+        <div ref={backdrop} className="absolute inset-0 [transform:scale(1.07)_translateY(3%)]">
+          <Image src="/images/scenes/dubai-hero.webp" alt="" fill priority sizes="(orientation: portrait) 150svh, 107vw" className="object-cover object-[31%_center]" />
+          {extras && <>
+            <Image ref={interiorPhoto} src="/images/project-illustrations/mep-corridor-interior-hero.webp" alt="" fill sizes="(orientation: portrait) 150svh, 107vw" className="object-cover object-[50%_55%] opacity-0" />
+            <Image ref={cityPhoto} src="/images/scenes/daylight-hero.webp" alt="" fill sizes="(orientation: portrait) 150svh, 107vw" className="object-cover opacity-0" />
           </>}
         </div>
       </div>
-      <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full cooling-preview" />
+      {/* the still picture of the 3D; the live canvas fades in over it, then it goes */}
+      <div aria-hidden="true" className={`absolute inset-0 -z-10 cooling-preview ${live ? 'opacity-0 motion-safe:transition-opacity motion-safe:delay-700 motion-safe:duration-0' : ''}`} />
+      <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 -z-10 h-full w-full motion-safe:transition-opacity motion-safe:duration-700 ${live ? '' : 'opacity-0'}`} />
       <div aria-hidden="true" className="absolute inset-0 -z-[15] bg-[linear-gradient(180deg,#24272d77,#24272dbc_46%,#24272dba_62%,#24272d70)]">
         <svg viewBox="0 0 1440 840" preserveAspectRatio="xMidYMid slice" className="w-full h-full" fill="none" stroke="#efede4" strokeWidth=".75">
           <g opacity=".22">

@@ -111,7 +111,7 @@ export default function EraNav({ onQuote, transparent = false }: { onQuote: () =
 
   return (
     <>
-      <header className={`fixed ${navTop} inset-x-3 md:inset-x-8 z-50 rounded-2xl transition-[transform,background-color] duration-300 ease-out motion-reduce:transition-none focus-within:translate-y-0 ${hidden && !open ? '-translate-y-[calc(100%+2rem)]' : 'translate-y-0'} ${overlay ? 'bg-transparent [&_a[dir]]:hidden [&_button]:border-white/40 [&_button>span]:border-white/40' : solid && !open ? 'bg-background/95 shadow-sm backdrop-blur-md' : 'bg-muted'}`}>
+      <header className={`fixed ${navTop} inset-x-3 md:inset-x-8 z-50 rounded-2xl transition-[transform,background-color] duration-300 ease-out motion-reduce:transition-none focus-within:translate-y-0 ${hidden && !open ? '-translate-y-[calc(100%+2rem)]' : 'translate-y-0'} ${overlay ? 'bg-transparent [&_a[dir]]:hidden [&_button]:border-white/40 [&_button>span]:border-white/40' : solid && !open ? 'bg-background shadow-sm' : 'bg-muted'}`}>
         <div className={`h-[56px] md:h-[60px] px-3 md:px-5 grid grid-cols-[1fr_auto_1fr] items-center ${overlay ? "text-white" : "text-foreground"}`}>
           <button
             ref={menuBtn}

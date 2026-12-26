@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { whenIdle } from '@/lib/idle';
 
 type Props = { kind: 'elbow' | 'fan' | 'joint'; className: string };
 
@@ -58,25 +59,39 @@ export default function Part({ kind, className }: Props) {
       requestDraw();
     }
 
+    // Get the part ready well before it arrives: two screens ahead, in the
+    // browser's idle time, with its shaders compiled in the background. It
+    // only draws while it is on screen.
+    async function start() {
+      await whenIdle(2000);
+      if (disposed) return;
+      const { mount } = await import('./models');
+      if (disposed) return;
+      const mounted = mount(canvas, kind);
+      await mounted.ready;
+      if (disposed) { mounted.dispose(); return; }
+      part = mounted;
+      requestDraw();
+    }
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || started) return;
+      started = true;
+      near.disconnect();
+      start().catch(() => { if (!disposed) canvas.parentElement!.hidden = true; });
+    }, { rootMargin: '200% 0px' });
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (visible && !started) {
-        started = true;
-        import('./models').then(({ mount }) => {
-          if (disposed) return;
-          part = mount(canvas, kind);
-          requestDraw();
-        }).catch(() => { if (!disposed) canvas.parentElement!.hidden = true; });
-      }
       sync();
-    }, { rootMargin: '240px 0px' });
+    }, { rootMargin: '60px 0px' });
     const resize = new ResizeObserver(requestDraw);
     resize.observe(canvas);
+    near.observe(canvas);
     observer.observe(canvas);
     motion.addEventListener('change', sync);
     return () => {
       disposed = true;
       resize.disconnect();
+      near.disconnect();
       observer.disconnect();
       motion.removeEventListener('change', sync);
       detach();
@@ -95,7 +110,9 @@ export default function Part({ kind, className }: Props) {
         <circle r="91" pathLength="100" strokeDasharray="12 88" stroke="#ff464b" strokeWidth="1" />
         <circle cx="91" cy="0" r="2" fill="#ff464b" stroke="none" />
       </svg>
-      <canvas ref={ref} className="relative w-full aspect-square drop-shadow-[0_12px_12px_rgba(0,0,0,.38)]" />
+      {/* soft shadow under the part: a plain gradient, not a live filter on the canvas */}
+      <div className="absolute inset-x-[14%] top-[22%] bottom-[6%] translate-y-[12px] rounded-full bg-[radial-gradient(closest-side,rgba(0,0,0,.36),rgba(0,0,0,.14)_60%,transparent)]" />
+      <canvas ref={ref} className="relative w-full aspect-square" />
     </div>
   );
 }

@@ -98,7 +98,7 @@ export default function ProjectsContent() {
 
         {/* Our other projects */}
         <section data-reveal="off" id="other" className="scroll-mt-[150px] bg-muted relative isolate overflow-clip">
-          <SoftForm variant="sweep" side="left" tint="red" />
+          <SoftForm variant="sweep" side="left" tint="red" ground="muted" />
           <div className={`${GUTTER} py-20 md:py-28`}>
             <SectionHead label={t('otherLabel')} title={t('otherTitle')} text={t('otherText')} note={t('imageNote')} />
             <OtherList projects={other} />

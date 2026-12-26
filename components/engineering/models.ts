@@ -1,18 +1,15 @@
 import * as T from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { compileScene, quietShaders, studioLight } from '@/lib/studio-light';
 
 export function mount(canvas: HTMLCanvasElement, kind: 'elbow' | 'fan' | 'joint') {
   // phones skip multisampling: the part is small and the GPU is shared with the page
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: !matchMedia('(pointer: coarse)').matches, powerPreference: 'low-power' });
+  quietShaders(renderer);
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(32, 1, .1, 30);
   camera.position.z = 10;
-  const studio = new RoomEnvironment();
-  const generator = new T.PMREMGenerator(renderer);
-  const env = generator.fromScene(studio, .04);
-  scene.environment = env.texture;
-  studio.dispose();
-  generator.dispose();
+  let env: T.WebGLRenderTarget | undefined;
+  let disposed = false;
   const key = new T.DirectionalLight(0xfff4e2, 2.2);
   key.position.set(4, 6, 3);
   const rim = new T.DirectionalLight(0xafddff, 3);
@@ -101,7 +98,17 @@ export function mount(canvas: HTMLCanvasElement, kind: 'elbow' | 'fan' | 'joint'
     root.children.forEach(child => { child.position.x -= 1.3; child.position.y -= 1.3; });
   }
 
+  // the studio light and every shader get ready in the background, so the
+  // part never stalls the page when it first draws
+  const ready = (async () => {
+    env = await studioLight(renderer);
+    if (disposed) return;
+    scene.environment = env.texture;
+    await compileScene(renderer, scene, camera);
+  })();
+
   return {
+    ready,
     render(width: number, t: number, x: number, y: number) {
       pivot.rotation.set(y * .36, x * .42, 0);
       const size = Math.min(850, Math.round(width * devicePixelRatio));
@@ -120,12 +127,16 @@ export function mount(canvas: HTMLCanvasElement, kind: 'elbow' | 'fan' | 'joint'
       renderer.render(scene, camera);
     },
     dispose() {
-      const geometries = new Set<T.BufferGeometry>([bolt]);
-      root.traverse(obj => { if (obj instanceof T.Mesh) geometries.add(obj.geometry); });
-      geometries.forEach(g => g.dispose());
-      [steel, navy, red, graphite].forEach(m => m.dispose());
-      env.dispose();
-      renderer.dispose();
+      disposed = true;
+      // let any background compile finish before freeing what it reads
+      ready.catch(() => {}).finally(() => {
+        const geometries = new Set<T.BufferGeometry>([bolt]);
+        root.traverse(obj => { if (obj instanceof T.Mesh) geometries.add(obj.geometry); });
+        geometries.forEach(g => g.dispose());
+        [steel, navy, red, graphite].forEach(m => m.dispose());
+        env?.dispose();
+        renderer.dispose();
+      });
     },
   };
 }

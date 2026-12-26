@@ -1,5 +1,6 @@
 'use client';
 
+import { formatDate as formatDateFixed } from '@/lib/dates';
 import { FRAME as GUTTER } from '@/components/era/kit';
 
 import { useState } from 'react';
@@ -15,7 +16,7 @@ import { articles, localizeArticle, type Locale, type LocalizedArticle } from '@
 const siteUrl = 'https://www.islandtoweruae.ae';
 
 function formatDate(d: string, locale: Locale) {
-  return new Date(d).toLocaleDateString(locale === 'ar' ? 'ar' : 'en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
+  return formatDateFixed(d, locale);
 }
 
 export default function ArticleContent({ article }: { article: LocalizedArticle }) {

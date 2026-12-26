@@ -116,7 +116,7 @@ export default function AboutContent() {
 
       <SoftReveal>
         <section className={`${LIGHT_SECTION} ${SPLIT} relative isolate overflow-clip`}>
-          <SoftForm variant="arc" side="right" />
+          <SoftForm variant="arc" side="right" ground="card" />
           <Rise>
             <Label>{t('buildLabel')}</Label>
             <h2 className={`${TITLE} mt-5 first-letter:uppercase`}><DisplayTitle text={t('buildTitle').replace('|', ' ')} phrase="every link"/></h2>
@@ -206,7 +206,7 @@ export default function AboutContent() {
         <ProjectRail />
 
         <section className={`${LIGHT_SECTION} relative isolate overflow-clip`}>
-          <SoftForm variant="sweep" side="left" />
+          <SoftForm variant="sweep" side="left" ground="card" />
           <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-[7vw]">
             <motion.div
               {...directorReveal}

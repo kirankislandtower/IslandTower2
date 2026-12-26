@@ -1,5 +1,6 @@
 'use client';
 
+import { formatDate as formatDateFixed } from '@/lib/dates';
 import SoftForm from '@/components/page/SoftForm';
 import { DisplayTitle } from '@/components/page/Editorial';
 import editorial from '@/components/page/editorial.module.css';
@@ -15,7 +16,7 @@ import { PageShell, Photo } from '@/components/page/kit';
 import { articles, localizeArticle, type Locale } from '@/lib/news';
 
 function formatDate(d: string, locale: Locale) {
-  return new Date(d).toLocaleDateString(locale === 'ar' ? 'ar' : 'en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
+  return formatDateFixed(d, locale);
 }
 
 export default function NewsContent() {

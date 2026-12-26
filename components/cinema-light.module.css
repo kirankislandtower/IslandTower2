@@ -1,41 +1,37 @@
-/* Cinema light: fixed over the page, below the menu (z 40/50), multiplied so
-   it shades only light grounds. Both shapes are heavily blurred: window
-   mullions slanting across the page, and one long curved shadow. */
+/* Cinema light: fixed over the page, below the menu (z 40/50). The shapes
+   are pre-blurred transparent images (public/images/light, rendered from
+   the original gradients): no live filter, mask or blend, so scrolling only
+   moves two textures. They are faint warm darks, which on the cream reads
+   the same as the multiply it replaces, and vanishes on the dark grounds. */
 .light {
   position: fixed;
   inset: 0;
   z-index: 35;
   pointer-events: none;
-  mix-blend-mode: multiply;
   overflow: hidden;
   contain: strict;
 }
 
-/* slanted window light: bright panes between soft mullion shadows */
+/* slanted window light: bright panes between soft mullion shadows, faded out
+   toward the right (the old mask, baked into the image) */
 .beams {
   position: absolute;
   inset: -30% -40%;
-  background: repeating-linear-gradient(
-    105deg,
-    transparent 0 9vw,
-    rgb(40 38 32 / .085) 11vw 14vw,
-    transparent 16vw 27vw
-  );
-  filter: blur(34px);
+  background: url('/images/light/cinema-beams.webp') center / 100% 100% no-repeat;
   transform: translate3d(0, 0, 0) rotate(0deg);
-  mask-image: linear-gradient(100deg, #000 0%, #000 38%, transparent 70%);
+  will-change: transform;
 }
 
-/* the long curved shadow, like the edge of a chair or a vault, out of focus */
+/* the long curved shadow, out of focus; the image carries the blur's spill,
+   so the box is 1.2x the old ring's box and shifted to keep the same centre */
 .curve {
   position: absolute;
-  width: 120vmax;
-  height: 120vmax;
-  right: -62vmax;
-  top: -18vmax;
-  border-radius: 50%;
-  border: 9vmax solid rgb(40 38 32 / .07);
-  filter: blur(46px);
+  width: 144vmax;
+  height: 144vmax;
+  right: -74vmax;
+  top: -30vmax;
+  background: url('/images/light/cinema-curve.webp') center / 100% 100% no-repeat;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: no-preference) {

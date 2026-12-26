@@ -1,5 +1,6 @@
 'use client';
 
+import { formatDate } from '@/lib/dates';
 import HomeHeading from '@/components/era/HomeHeading';
 
 import flow from '../era/flow.module.css';
@@ -24,16 +25,13 @@ export default function EvInsights() {
   const t = useTranslations('Home2.insights');
   const locale = useLocale() as Locale;
   const stories = articles.slice(0, 4).map(article => localizeArticle(article, locale));
-  const date = new Intl.DateTimeFormat(locale === 'ar' ? 'ar-AE' : 'en-GB', {
-    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
-  });
 
   function metadata(article: typeof stories[number]) {
     return (
       <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1 text-[12px] rtl:text-[14px] leading-snug text-muted-foreground">
         <span className="uppercase tracking-[.06em] font-medium">{article.category}</span>
         <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent" />
-        <time dateTime={article.date}>{date.format(new Date(article.date))}</time>
+        <time dateTime={article.date}>{formatDate(article.date, locale, true)}</time>
       </div>
     );
   }
