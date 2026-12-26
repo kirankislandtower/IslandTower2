@@ -55,7 +55,7 @@ export function TitleHero({
         <Label>{label}</Label>
         <h1><DisplayTitle text={title} phrase={phrase}/></h1>
         {sub && <Enter delay={0.25}><p className="text-base md:text-lg leading-relaxed text-pretty max-w-[42ch] text-muted-foreground">{sub}</p></Enter>}
-        {children && <div className="mt-8">{children}</div>}
+        {children && <div className={`mt-8 ${editorial.coverAction}`}>{children}</div>}
       </div>
       <PhotoPair image={image} detail={detail}/>
     </section>

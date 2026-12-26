@@ -4,7 +4,7 @@ import { routing } from './i18n/routing';
 
 const localize = createMiddleware(routing);
 const posters = new Map([
-  ['/', '/images/scenes/daylight-phone-light.webp'],
+  ['/', '/images/home/cooling-phone.webp'],
   ['/services', '/images/services-poster-phone.avif'],
 ]);
 

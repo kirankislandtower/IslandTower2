@@ -31,7 +31,7 @@ export function PhotoPair({image, detail}: {image:string; detail:string}) {
       </m.div>
     </div>
     <m.div className={styles.detail} style={reduce ? undefined : {y}}>
-      <Image src={detail} alt="" fill sizes="(min-width:1024px) 16vw, 32vw" className="object-cover"/>
+      <Image src={detail} alt="" fill priority sizes="(min-width:1024px) 16vw, 32vw" className="object-cover"/>
     </m.div>
   </div>;
 }

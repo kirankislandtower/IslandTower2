@@ -24,7 +24,7 @@
 .cover h1:dir(rtl),.masthead:dir(rtl) { line-height:1.3; }
 .cover h1 .script { display:block; margin-bottom:.1em; }
 .pair { position:relative; height:clamp(480px,69svh,900px); }
-.mainFrame,.detail { position:absolute; overflow:hidden; }
+.mainFrame,.detail { position:absolute; overflow:hidden; background:var(--color-muted); }
 .mainFrame { inset:0; }
 .detail {
   width:39%;
@@ -56,6 +56,7 @@
   .disciplines h3 { margin-top:6px; }
 }
 @media(prefers-reduced-motion:no-preference) {
+  .coverAction { animation:intro .85s .22s cubic-bezier(.19,1,.22,1) backwards; }
   .mainFrame { animation:openFrame 1.05s cubic-bezier(.19,1,.22,1) both; }
   .detail { animation:openFrame 1.2s .18s cubic-bezier(.19,1,.22,1) both; }
   .cover h1,.masthead { animation:intro .95s .1s cubic-bezier(.19,1,.22,1) both; }

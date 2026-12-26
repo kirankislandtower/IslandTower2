@@ -76,7 +76,7 @@ export default function ScatterHero({
   const lift = useTransform(scrollYProgress, [0, 1], [0, wide ? -82 : -26]);
 
   return (
-    <section ref={ref} className="bg-white">
+    <section ref={ref} className="bg-foreground">
       <div className="relative isolate overflow-clip bg-foreground text-white">
         <motion.div className="absolute inset-0 -z-20" style={reduce ? undefined : { y, scale }}>
           {portraitPoster && poster ? (
@@ -95,14 +95,15 @@ export default function ScatterHero({
                 progress.current.style.strokeDashoffset = String(1 - currentTarget.currentTime / currentTarget.duration);
               }
             }} muted loop playsInline preload="none" poster={portraitPoster ? undefined : poster || image}
-              className="absolute inset-0 w-full h-full object-cover" aria-hidden="true">
+              onPlaying={event => { event.currentTarget.style.opacity = '1'; }}
+              className="absolute inset-0 w-full h-full object-cover opacity-0 motion-safe:transition-opacity duration-500" aria-hidden="true">
               {phoneVideo && <source src={phoneVideo} media="(max-width: 767px)" type="video/mp4" />}
               <source src={video} type="video/mp4" />
             </video>
           )}
         </motion.div>
         <div className={`absolute inset-0 -z-10 bg-gradient-to-t ${fullBleed && !paused ? 'from-black/30 via-transparent to-transparent' : 'from-black/85 via-black/35 to-black/20'}`} />
-        <div className={`${FRAME} min-h-[100svh] flex flex-col justify-center pt-32 ${controlled ? 'pb-28 md:pb-[max(7rem,13svh)]' : 'pb-10 md:pb-14 gap-10 md:gap-[5svh]'}`}>
+        <div className={`${FRAME} min-h-[100svh] supports-[height:100dvh]:min-h-[100dvh] flex flex-col justify-center pt-32 ${controlled ? 'pb-28 md:pb-[max(7rem,13svh)]' : 'pb-10 md:pb-14 gap-10 md:gap-[5svh]'}`}>
           <motion.div className={`flex flex-1 flex-col items-center justify-center text-center motion-safe:transition-opacity duration-500 ${controlled && !paused ? 'opacity-0' : ''}`} style={reduce ? undefined : { y: lift }}>
             <Label light>{label}</Label>
             <h1 className={hideTitle ? 'sr-only' : `mt-6 type-display uppercase leading-[1.01] rtl:leading-[1.3] ${headingClassName ?? (compact ? 'text-[9vw] md:text-[min(7.6vw,12svh)]' : 'text-[12.7vw] md:text-[min(9vw,12svh)] md:rtl:text-[min(10vw,12svh)]')}`}>

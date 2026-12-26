@@ -11,9 +11,8 @@ import styles from './opening.module.css';
 // hero that has been there all along, the lockup fades, and the headline
 // rises into view.
 //
-// Phones get a slightly shorter version. Reduced motion, data saver, a
-// #link or a page already scrolled: no intro. A hard refresh replays it;
-// internal trips back home do not.
+// Replay on reload even if the browser restores a scroll position.
+// Leave deep links and internal trips back home unobstructed.
 let played = false;
 
 export default function Opening({ onDismiss: dismiss }: { onDismiss: () => void }) {
@@ -24,7 +23,9 @@ export default function Opening({ onDismiss: dismiss }: { onDismiss: () => void 
   useLayoutEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if ((!claimed.current && played) || reduced.matches || location.hash || window.scrollY > 0) {
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    const reload = navigation?.type === 'reload';
+    if ((!claimed.current && played) || reduced.matches || location.hash || (!reload && window.scrollY > 0)) {
       dismiss();
       return;
     }
@@ -39,8 +40,8 @@ export default function Opening({ onDismiss: dismiss }: { onDismiss: () => void 
     played = true;
 
 
-    // Let wheel, touch and keyboard input continue to the page normally.
-    const events = ['wheel', 'touchmove', 'scroll', 'keydown', 'pagehide'];
+    // Scroll restoration can fire a scroll event without user input.
+    const events = ['wheel', 'touchmove', 'keydown', 'pagehide'];
     events.forEach((event) => window.addEventListener(event, dismiss, { passive: true }));
     reduced.addEventListener('change', dismiss);
     const timeout = window.setTimeout(dismiss, 3000);
